@@ -242,6 +242,44 @@ def run3():
     print("ALL OK 3")
 
 
+def run4():
+    """News log feeds the ticker/radar: every story gets a decision label, nothing private."""
+    s, b = st.new(), FakeBroker()
+    b.snapshot = lambda sym: {"price": 10.5, "bid": 10.49, "ask": 10.51, "prev_close": 10.0, "prev_volume": 1e6}
+    t0 = dt.datetime(2026, 12, 16, 15, 0, tzinfo=dt.timezone.utc)
+    items = [item(1, "AAA", now=t0), item(2, "BBB", now=t0), item(3, "CCC", now=t0)]
+    fetch = lambda broker, cfg, since: (items, [])
+    def screen(its, held, cfg):
+        out = []
+        for it in its[:2]:
+            buy = it["tickers"][0] == "AAA"
+            out.append({"item": it, "ticker": it["tickers"][0], "action": "buy" if buy else "skip", "confidence": 0.9 if buy else 0.2,
+                        "expected_move_pct": 3, "reason": "Company beat earnings and raised full-year guidance, a classic post-earnings drift setup." if buy else "Vague promotional item."})
+        return out, 0, 0, 0
+    deps = engine.Deps(fetch, screen, lambda *a: [])
+    cfgx = dict(config.DEFAULTS); 
+    import agent.engine as E
+    E_cfg = E.config.DEFAULTS["max_items_per_cycle"]
+    E.config.DEFAULTS["max_items_per_cycle"] = 2        # third item is read but not screened
+    try:
+        engine.run_cycle(s, b, deps, t0)
+    finally:
+        E.config.DEFAULTS["max_items_per_cycle"] = E_cfg
+    by = {e["tk"][0]: e for e in s["news_log"]}
+    assert by["AAA"]["dec"] == "bought" and by["BBB"]["dec"] == "skip" and by["CCC"]["dec"] == "read", by
+    assert s["quotes"]["AAA"]["p"] == 10.5 and s["quotes"]["AAA"]["pc"] == 10.0
+    assert "mr" in by["BBB"] and by["AAA"]["url"]
+    from agent import dashboard
+    d = dashboard.build_data(s, config.effective(s))
+    assert d["news"] and d["quotes"]
+    engine.run_cycle(s, b, deps, t0 + dt.timedelta(minutes=30))     # re-run: no duplicates, decision not downgraded
+    assert len([e for e in s["news_log"] if e["id"] == by["AAA"]["id"]]) == 1
+    assert {e["tk"][0]: e["dec"] for e in s["news_log"]}["AAA"] == "bought"
+    print("news log ok")
+    print("ALL OK 4")
+
+
 run()
 run2()
 run3()
+run4()

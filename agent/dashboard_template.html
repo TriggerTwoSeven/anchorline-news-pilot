@@ -170,6 +170,61 @@ tbody tr[data-trade]:focus-visible{outline:2px solid var(--accent);outline-offse
 .steps b{display:block}.steps span{color:var(--ink2);font-size:14px}
 .foot{margin-top:20px;color:#9b95c4;font-size:12.5px;padding:0 6px}
 
+
+/* news tape, radar, fidget tools */
+.tape{display:flex;align-items:center;gap:12px;padding:9px 10px 9px 18px;margin-bottom:14px;background:var(--deep);color:#fff;border-radius:99px;overflow:hidden}
+.tape-lbl{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;flex:none}
+.tape-lbl .dot{background:#2fbf71;animation:pulse 1.8s ease-in-out infinite}
+.tape-win{flex:1;min-width:0;overflow:hidden}
+.tape-track{display:flex;width:max-content;animation:tape linear infinite}
+.tape-win:hover .tape-track,.tape-win:focus-within .tape-track,.tape.paused .tape-track{animation-play-state:paused}
+@keyframes tape{to{transform:translateX(-50%)}}
+.ti{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:6px 14px;margin-right:8px;border-radius:99px;background:rgba(255,255,255,.1);white-space:nowrap;font-size:13.5px;transition:background .15s}
+.ti:hover{background:rgba(255,255,255,.22)}
+.ti:focus-visible{outline:2px solid #fff}
+.ti b{font-weight:700}.ti .px{opacity:.8}
+.ti .up{color:#7be3a8}.ti .dn{color:#ffa49c}
+.ti .hl{max-width:420px;overflow:hidden;text-overflow:ellipsis;opacity:.92}
+.ti .tag{font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:99px;background:rgba(255,255,255,.16)}
+.ti.bought .tag{background:#2fbf71;color:#08311d}
+.ti.sell .tag{background:#ff8a80;color:#4a0f0b}
+.ti.read{opacity:.7}
+.tape-ctl{all:unset;cursor:pointer;flex:none;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:10px}
+.tape-ctl:hover{background:rgba(255,255,255,.28)}
+.tape-ctl:focus-visible{outline:2px solid #fff}
+.tape-empty{color:#cfc8f5;font-size:14px}
+.pill.bought{background:var(--gain-soft);color:var(--gain)}
+.pill.sell{background:var(--loss-soft);color:var(--loss)}
+.pill.read{background:transparent;color:var(--ink3);box-shadow:inset 0 0 0 1px var(--line)}
+tbody tr[data-news]{cursor:pointer;transition:background .12s}
+tbody tr[data-news]:hover{background:var(--accent-soft)}
+tbody tr[data-news]:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.nl{list-style:none;padding:0;display:grid;gap:2px}
+.nl li{display:grid;grid-template-columns:54px 1fr auto;gap:12px;align-items:start;padding:10px;border-radius:14px;cursor:pointer;transition:background .12s}
+.nl li:hover{background:rgba(255,255,255,.65)}
+.nl li:focus-visible{outline:2px solid var(--accent)}
+.nl time{color:var(--ink3);font-size:12.5px;padding-top:2px}
+.nl p{font-size:14px;line-height:1.35}
+.nl p b{font-weight:700;margin-right:4px}
+.nl small{display:block;color:var(--ink2);margin-top:2px}
+.gauge{display:block;margin:4px auto 0;width:min(100%,300px)}
+.gauge .trk{stroke:#fff}.gauge .fill{stroke:var(--accent);transition:stroke-dasharray .8s cubic-bezier(.2,.8,.2,1)}
+.gauge .needle{transform-origin:110px 110px;transition:transform .8s cubic-bezier(.2,.8,.2,1);stroke:var(--ink)}
+.gv{font-size:30px;font-weight:750;letter-spacing:-.02em;text-align:center;line-height:1.1}
+.gs{text-align:center;color:var(--ink2);font-size:13.5px;margin-top:4px}
+.tm-v{font-size:clamp(30px,3.4vw,44px);font-weight:750;letter-spacing:-.03em;line-height:1.1}
+.rng{width:100%;accent-color:#fff;margin:8px 0}
+.t.la .rng,.t.wh .rng{accent-color:var(--accent)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chips span{padding:3px 11px;border-radius:99px;background:rgba(255,255,255,.16);font-size:13px;font-weight:600}
+.pb{all:unset;cursor:pointer;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.2);font-weight:650;font-size:13px}
+.pb:hover{background:rgba(255,255,255,.32)}.pb:focus-visible{outline:2px solid #fff}
+.wi-v{font-size:34px;font-weight:750;letter-spacing:-.02em;line-height:1.1}
+kbd{font:inherit;font-weight:700;background:var(--tone);border-radius:6px;padding:1px 9px}
+.kl{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;margin-top:14px;align-items:center}
+@media (prefers-reduced-motion:reduce){.tape-win{overflow-x:auto}.tape-track{width:auto}.tape-track [aria-hidden]{display:none}}
+@media (max-width:560px){.tape{border-radius:22px}.ti .hl{max-width:220px}.nl li{grid-template-columns:44px 1fr}.nl li .pill{grid-column:2;justify-self:start}}
+
 @media (max-width:1000px){
   .bento{grid-template-columns:repeat(6,minmax(0,1fr))}
   .bento>.s2,.bento>.s3{grid-column:span 3}.bento>.s4,.bento>.s5,.bento>.s6,.bento>.s7,.bento>.s8,.bento>.s9{grid-column:1/-1}
@@ -188,6 +243,7 @@ tbody tr[data-trade]:focus-visible{outline:2px solid var(--accent);outline-offse
 <body>
 <div class="wrap">
   <header class="bento" id="head"></header>
+  <div id="tape"></div>
   <main id="main" tabindex="-1"></main>
 </div>
 <div class="scrim" id="scrim"></div>
@@ -349,7 +405,11 @@ function vAnand() {
     <div class="t wh s3"><span class="lbl">Win rate</span><span class="num">${cl.length ? fm(w / cl.length * 100) + '%' : '–'}</span><span class="sub">${w} of ${cl.length} closed trades</span></div>
     <button class="t wh s3" data-scroll="hold"><span class="arrow">↓</span><span class="lbl">Open positions</span><span class="num">${open_().length}</span><span class="sub">Jump to holdings</span></button>
     <div class="t la s3"><span class="lbl">Cash available</span><span class="num">${esc(usd(D.live.cash || 0))}</span><span class="sub">${fm((D.live.cash || 0) / eq() * 100)}% of portfolio</span></div>
+    ${radarTile()}
+    ${pulseTile()}
     ${benchTiles()}
+    ${tmTile()}
+    ${wiTile()}
     <section class="t wh s6" id="hold"><header><h2>What we own today</h2><p>Click a stock for the story</p></header>${holdings()}</section>
     <section class="t la s6"><header><h2>What the system is doing</h2><p>Live log</p></header>${feed(8)}${whyQuiet()}</section>
     ${best.length ? `<section class="t wh s12"><header><h2>Best and worst trades so far</h2></header><div class="tw">${tradeTable(best.filter((_, i, a) => i < 3 || i >= a.length - 3), true)}</div></section>` : ''}
@@ -385,8 +445,8 @@ function tradeTable(list, compact) {
 }
 function vKarthik() {
   const cl = closed(), w = cl.filter(t => t.pnl > 0).length, pnl = eq() - cap(), nov = Object.keys(D.overrides).length;
-  const tabs = [['trades', 'Trades'], ['sources', 'Sources & learning'], ['costs', 'Running cost'], ['rules', 'Rules & inbox'], ['activity', 'Activity'], ['report', 'Pilot report']];
-  const body = {trades: tTrades, sources: tSources, costs: tCosts, rules: tRules, activity: tActivity, report: tReport}[S.tab]();
+  const tabs = [['trades', 'Trades'], ['sources', 'Sources & learning'], ['costs', 'Running cost'], ['rules', 'Rules & inbox'], ['news', 'News'], ['activity', 'Activity'], ['report', 'Pilot report']];
+  const body = {trades: tTrades, sources: tSources, costs: tCosts, rules: tRules, news: tNews, activity: tActivity, report: tReport}[S.tab]();
   return `<div class="view">
   <div class="title"><h1>Full picture</h1><p>Every trade, the reason behind it, the news it came from, and what it costs to run.</p></div>
   <div class="bento">
@@ -411,7 +471,7 @@ function tTrades() {
   l.sort(sorts[S.sort]);
   const chip = (k, n) => `<button data-filter="${k}" aria-pressed="${f === k}">${n}</button>`;
   return `<div class="panel"><div class="toolbar"><div class="seg" role="group" aria-label="Filter trades">${chip('all', 'All ' + D.trades.length)}${chip('open', 'Open ' + open_().length)}${chip('closed', 'Closed ' + closed().length)}${chip('wins', 'Wins')}${chip('losses', 'Losses')}</div>
-    <input type="search" id="q" placeholder="Search stock, news or reason" value="${esc(S.q)}" aria-label="Search trades">
+    <input type="search" id="q" placeholder="Search stock, news or reason" value="${esc(S.q)}" aria-label="Search trades"><button class="pb" data-csv style="background:var(--tone);color:var(--ink)">Download CSV</button>
     <select id="sort" aria-label="Sort"><option value="new" ${S.sort === 'new' ? 'selected' : ''}>Newest first</option><option value="pnl" ${S.sort === 'pnl' ? 'selected' : ''}>Best result</option><option value="loss" ${S.sort === 'loss' ? 'selected' : ''}>Worst result</option><option value="conf" ${S.sort === 'conf' ? 'selected' : ''}>Highest confidence</option></select></div>
     <div class="tw">${D.trades.length ? tradeTable(l) : '<div class="empty"><b>No trades yet</b>The first one appears here when the market opens and a news event passes every check.</div>'}</div>${whyQuiet()}</div>`;
 }
@@ -452,6 +512,7 @@ function tReport() {
    <div class="t wh s3"><span class="lbl">Average win / loss</span><span class="num m"><span class="up">${pc(f.avg_win, 1)}</span> <small>/</small> <span class="dn">${pc(f.avg_loss, 1)}</span></span><span class="sub">${f.profit_factor ? 'Profit factor ' + fm(f.profit_factor, 2) : 'Per closed trade'}</span></div>
    <div class="t wh s3"><span class="lbl">Cost to run</span><span class="num m">${esc(usd(f.cost_total, 2))}</span><span class="sub">${f.cost_per_trade != null ? esc(usd(f.cost_per_trade, 2)) + ' per trade' : 'No completed trades'}</span></div>
    <div class="t la s3"><span class="lbl">Rule changes by email</span><span class="num m">${f.rule_changes}</span><span class="sub">all applied or explained</span></div>
+   <section class="t la s12"><p class="sentence"><b>Did the AI earn its keep?</b> Trading is ${esc(usd(eq() - cap()))} so far; running the pilot has cost ${esc(usd(totalCost(), 2))}. After costs that is <b>${esc(usd(eq() - cap() - totalCost(), 2))}</b>.</p></section>
    <section class="t wh s7"><header><h2>Did we follow the committee's rules?</h2><p>${ok} of ${f.compliance.length} met</p></header>
      <table><tbody>${f.compliance.map(c => `<tr><td><span class="pill ${c.ok ? 'win' : 'loss'}">${c.ok ? 'Met' : 'Not met'}</span></td><td>${esc(c.rule)}</td><td class="mut">${esc(c.detail)}</td></tr>`).join('')}</tbody></table></section>
    <section class="t la s5"><header><h2>Best and worst call</h2></header>${f.best ? `<table><tbody>${tradeRow('Best', f.best)}${tradeRow('Worst', f.worst)}</tbody></table>` : '<div class="empty"><b>No completed trades yet</b></div>'}</section>
@@ -464,9 +525,163 @@ function tActivity() {
 }
 
 /* ---------- drawer ---------- */
+
+/* ---------- news: ticker tape, radar, drawer ---------- */
+const DEC = {bought: ['Bought', 'bought'], blocked: ['Passed', 'blocked'], skip: ['Passed', 'skip'], sell: ['Sell signal', 'sell'], read: ['Read only', 'read']};
+const decPill = d => `<span class="pill ${(DEC[d] || DEC.read)[1]}">${(DEC[d] || DEC.read)[0]}</span>`;
+const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '#';
+function ago(iso) {
+  const m = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60000));
+  return isNaN(m) ? '–' : m < 1 ? 'now' : m < 60 ? m + 'm ago' : m < 1440 ? Math.floor(m / 60) + 'h ago' : Math.floor(m / 1440) + 'd ago';
+}
+const moveOf = sym => { const q = D.quotes && D.quotes[sym]; return q && q.pc ? {p: q.p, ch: q.p / q.pc - 1} : q ? {p: q.p, ch: null} : null; };
+try { S.tapePaused = localStorage.getItem('tapePaused') === '1'; } catch (_) {}
+function renderTape() {
+  const host = $('#tape'); if (!host) return;
+  const ns = (D.news || []).slice(0, 28);
+  const sig = ns.map(n => n.id + n.dec).join() + '|' + D.generated + '|' + (S.tapePaused ? 'p' : '');
+  if (host.dataset.sig === sig) return; host.dataset.sig = sig;
+  if (!ns.length) { host.innerHTML = `<div class="tape"><div class="tape-lbl"><i class="dot"></i>News</div><div class="tape-win"><span class="tape-empty">Headlines the system reads scroll here from the next market-hours run.</span></div></div>`; return; }
+  const one = (n, dup) => { const mv = moveOf(n.tk[0]);
+    return `<button class="ti ${esc(n.dec)}" data-news="${esc(n.id)}" ${dup ? 'aria-hidden="true" tabindex="-1"' : ''}><b>${esc(n.tk[0] || '')}</b>${mv ? `<span class="px">${esc(usd(mv.p, 2))}</span>` : ''}${mv && mv.ch != null ? `<span class="${sg(mv.ch)}">${mv.ch >= 0 ? '▲' : '▼'} ${fm(Math.abs(mv.ch) * 100, 2)}%</span>` : ''}<span class="hl">${esc(n.h)}</span><span class="tag">${(DEC[n.dec] || DEC.read)[0]}</span></button>`; };
+  host.innerHTML = `<div class="tape ${S.tapePaused ? 'paused' : ''}" role="region" aria-label="Live news ticker"><div class="tape-lbl"><i class="dot"></i>News</div>
+    <div class="tape-win"><div class="tape-track" style="animation-duration:${Math.max(40, ns.length * 8)}s">${ns.map(n => one(n)).join('')}${ns.map(n => one(n, 1)).join('')}</div></div>
+    <button class="tape-ctl" data-tape aria-label="${S.tapePaused ? 'Play' : 'Pause'} ticker">${S.tapePaused ? '▶' : '❚❚'}</button></div>`;
+}
+function newsList(list, n) {
+  if (!list.length) return '<div class="empty"><b>No stories yet</b>The feed fills at the first market-hours run.</div>';
+  return '<ul class="nl">' + list.slice(0, n).map(x => { const mv = moveOf(x.tk[0]);
+    return `<li data-news="${esc(x.id)}" tabindex="0"><time>${esc(ago(x.pub))}</time><p><b>${esc(x.tk[0] || '')}</b>${mv && mv.ch != null ? `<span class="${sg(mv.ch)}">${mv.ch >= 0 ? '▲' : '▼'}${fm(Math.abs(mv.ch) * 100, 1)}%</span> ` : ''}${esc(x.h)}${x.dec === 'bought' || x.dec === 'blocked' || x.dec === 'skip' || x.dec === 'sell' ? `<small>${esc(x.why || x.mr || '')}</small>` : ''}</p>${decPill(x.dec)}</li>`; }).join('') + '</ul>';
+}
+const nfilter = (list, f) => f === 'all' ? list : f === 'passed' ? list.filter(n => n.dec === 'blocked' || n.dec === 'skip') : list.filter(n => n.dec === f);
+const nseg = f => `<div class="seg" role="group" aria-label="Filter news">${[['all', 'All'], ['bought', 'Bought'], ['passed', 'Passed'], ['read', 'Read only']].map(([k, l]) => `<button data-nf="${k}" aria-pressed="${f === k}">${l}</button>`).join('')}</div>`;
+function openNews(id) {
+  const n = (D.news || []).find(x => x.id === id); if (!n) return;
+  const tr = D.trades.find(t => t.news_id === n.id), mv = moveOf(n.tk[0]);
+  const note = {read: 'The system read this headline but ranked it below the stories it sent to the AI, so no decision was made.', skip: 'No decision recorded.', blocked: '', sell: '', bought: ''}[n.dec];
+  $('#drawer').setAttribute('aria-label', 'News details');
+  $('#drawer').innerHTML = `<button class="x" data-close>Close</button>${decPill(n.dec)}
+    <h3>${esc(n.h)}</h3><p class="mut">${esc(n.src)} · ${esc(when(n.pub))} IST</p>
+    <p style="margin-top:10px">${n.tk.map(t => `<span class="pill">${esc(t)}</span>`).join(' ')}${mv ? ` <span class="pill">${esc(usd(mv.p, 2))}${mv.ch != null ? ' · ' + pc(mv.ch) + ' today' : ''}</span>` : ''}</p>
+    <div class="why"><b>What the system thought</b><br>${esc(n.mr || note || '–')}</div>
+    ${n.why ? `<div class="why" style="background:var(--warn-soft)"><b>Why it was not bought</b><br>${esc(n.why)}</div>` : ''}
+    ${n.conf != null ? `<div class="kv"><div><span>Model confidence</span><b>${fm(n.conf * 100)}%</b></div><div><span>First seen</span><b style="font-size:15px">${esc(when(n.seen))}</b></div></div>` : ''}
+    <p style="margin-top:14px"><a class="btn" href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener noreferrer">Read the original →</a></p>
+    ${tr ? `<p style="margin-top:12px"><button class="btn" data-trade="${esc(tr.id)}" style="border:0;cursor:pointer;font:inherit;font-weight:650">See the trade it led to</button></p>` : ''}`;
+  lastFocus = document.activeElement;
+  $('#scrim').classList.add('on'); $('#drawer').classList.add('on'); $('#drawer').focus();
+}
+function openHelp() {
+  $('#drawer').setAttribute('aria-label', 'Keyboard shortcuts');
+  const row = (k, t) => `<kbd>${k}</kbd><span>${t}</span>`;
+  $('#drawer').innerHTML = `<button class="x" data-close>Close</button><h3>Keyboard shortcuts</h3><p class="mut">Works anywhere except while typing in a box.</p>
+    <div class="kl">${row('1', 'Karthik: full detail')}${row('2', 'Client family')}${row('3', 'Mr Anand: the summary')}${row('N', 'News tab')}${row('/', 'Search trades')}${row('P', 'Pause or play the ticker')}${row('?', 'This list')}${row('Esc', 'Close any panel')}</div>
+    <p class="note" style="margin-top:18px">Hover the ticker to pause it. Click any headline for what the system decided and why.</p>`;
+  lastFocus = document.activeElement;
+  $('#scrim').classList.add('on'); $('#drawer').classList.add('on'); $('#drawer').focus();
+}
+
+/* mood gauge: how picky is the AI right now */
+const PW = [['3h', 3 * 36e5], ['24h', 864e5], ['All', Infinity]];
+function pulseCalc(k) {
+  const lim = Date.now() - PW[k][1], ns = (D.news || []).filter(n => n.dec !== 'read' && Date.parse(n.seen) >= lim);
+  const acted = ns.filter(n => ['bought', 'blocked', 'sell'].includes(n.dec)).length;
+  return {n: ns.length, acted, pct: ns.length ? acted / ns.length * 100 : 0};
+}
+const pulseWord = p => p < 8 ? 'Very picky' : p < 22 ? 'Picky' : p < 40 ? 'Balanced' : 'Eager';
+function pulsePaint(k) {
+  S.pw = k; const c = pulseCalc(k), g = $('#gauge'); if (!g) return;
+  g.querySelector('.fill').setAttribute('stroke-dasharray', Math.min(100, c.pct * 2) + ' 100');   // 50% of stories = full arc
+  g.querySelector('.needle').style.transform = 'rotate(' + (Math.min(100, c.pct * 2) - 50) * 1.8 + 'deg)';
+  $('#gv').textContent = c.n ? pulseWord(c.pct) : 'Waiting'; $('#gs').textContent = c.n ? c.acted + ' of ' + c.n + ' stories were worth acting on' : 'No stories screened in this window yet';
+  document.querySelectorAll('[data-pw]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.pw === k));
+}
+function pulseTile() {
+  const k = S.pw == null ? 1 : S.pw;
+  return `<section class="t la s5"><header><h2>How picky is the AI?</h2><div class="seg" role="group" aria-label="Time window">${PW.map((w, i) => `<button data-pw="${i}" aria-pressed="${i === k}">${w[0]}</button>`).join('')}</div></header>
+    <svg id="gauge" class="gauge" viewBox="0 0 220 130" role="img" aria-label="Share of stories the AI wanted to act on"><path class="trk" d="M20,110 A90,90 0 0 1 200,110" fill="none" stroke-width="16" stroke-linecap="round"/>
+    <path class="fill" d="M20,110 A90,90 0 0 1 200,110" fill="none" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
+    <line class="needle" x1="110" y1="110" x2="110" y2="38" stroke-width="4" stroke-linecap="round" style="transform:rotate(-90deg)"/><circle cx="110" cy="110" r="8" fill="var(--ink)"/></svg>
+    <div class="gv" id="gv"></div><div class="gs" id="gs"></div><p class="note" style="text-align:center;margin-top:8px">Most stories are rightly ignored. Few trades means the filter is working, not that it is broken.</p></section>`;
+}
+function radarTile() {
+  const f = S.nf || 'all', l = nfilter(D.news || [], f);
+  return `<section class="t wh s7"><header><h2>In the news now</h2>${nseg(f)}</header>${newsList(l, 7)}<p class="note" style="margin-top:8px"><button data-go="karthik/news" style="all:unset;cursor:pointer;color:var(--accent);font-weight:650">All ${(D.news || []).length} stories →</button> · updated each run, about every 30 minutes</p></section>`;
+}
+
+/* time machine: scrub through the pilot */
+function tmTile() {
+  const E = D.equity, n = E.length;
+  if (n < 2) return `<section class="t dp s8"><header><h2>Time machine</h2></header><div class="empty" style="color:#c9c3ee"><b style="color:#fff">Nothing to replay yet</b>Drag through the pilot once it has a few runs.</div></section>`;
+  const W = 600, H = 84, lo = Math.min(...E.map(e => e.equity)), hi = Math.max(...E.map(e => e.equity)), rg = (hi - lo) || 1;
+  const xs = E.map((_, i) => i / (n - 1) * W), ys = E.map(e => 8 + (1 - (e.equity - lo) / rg) * (H - 16));
+  S.tmg = {xs, ys};
+  return `<section class="t dp s8"><header><h2>Time machine</h2><button class="pb" data-tmplay aria-label="Replay the pilot">▶ Replay</button></header>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" aria-hidden="true"><path d="${xs.map((x, i) => (i ? 'L' : 'M') + x.toFixed(1) + ',' + ys[i].toFixed(1)).join('')}" fill="none" stroke="#c9bfff" stroke-width="2" stroke-linejoin="round"/>
+    <line id="tm-mk" y1="0" y2="${H}" stroke="#fff" stroke-width="1.5" opacity=".6"/><circle id="tm-dot" r="5" fill="#fff"/></svg>
+    <input class="rng" id="tm" type="range" min="0" max="${n - 1}" value="${n - 1}" aria-label="Drag to see the portfolio at any moment">
+    <div id="tm-out" aria-live="polite"></div></section>`;
+}
+function tmPaint(i) {
+  const o = $('#tm-out'); if (!o || !D.equity[i]) return;
+  const e = D.equity[i], t0 = D.equity[0];
+  const held = D.trades.filter(x => x.status !== 'failed' && x.opened_at <= e.t && (x.status !== 'closed' || x.closed_at > e.t));
+  const ret = e.equity / cap() - 1, spy = e.spy && t0.spy ? e.spy / t0.spy - 1 : null;
+  o.innerHTML = `<div class="tm-v">${esc(usd(e.equity))}</div><span class="delta ${ret > 0 ? 'up' : ret < 0 ? 'dn' : 'flat'}">${pc(ret)} since start</span>${spy != null ? `<span class="delta flat">S&amp;P 500 ${pc(spy)}</span>` : ''}
+    <div class="sub" style="margin-top:6px">${esc(when(e.t))} IST</div>
+    <div class="chips">${held.length ? held.map(x => `<span>${esc(x.ticker)} · ${fm(x.qty)} sh</span>`).join('') : '<span>All cash</span>'}</div>`;
+  const g = S.tmg; if (g) { const mk = $('#tm-mk'), dot = $('#tm-dot'); mk.setAttribute('x1', g.xs[i]); mk.setAttribute('x2', g.xs[i]); dot.setAttribute('cx', g.xs[i]); dot.setAttribute('cy', g.ys[i]); }
+}
+function tmPlay(btn) {
+  const r = $('#tm'); if (!r) return;
+  if (S.tmT) { clearInterval(S.tmT); S.tmT = null; btn.textContent = '▶ Replay'; return; }
+  let i = +r.value >= D.equity.length - 1 ? 0 : +r.value; btn.textContent = '❚❚ Pause';
+  S.tmT = setInterval(() => { i++; r.value = i; tmPaint(i); if (i >= D.equity.length - 1) { clearInterval(S.tmT); S.tmT = null; btn.textContent = '▶ Replay'; } }, reduce ? 20 : 80);
+}
+
+/* what-if: resize every trade */
+function sizeOf(t) { return t.size_pct || (t.qty * t.entry_price / cap()); }
+function tradePnl(t) { const live = posOf(t.ticker); return t.status === 'closed' ? t.pnl : (live ? live.pl : 0); }
+function wiPaint(v) {
+  const o = $('#wi-out'); if (!o) return;
+  const ts = D.trades.filter(t => t.status !== 'failed'), actual = ts.reduce((a, t) => a + tradePnl(t), 0);
+  const est = ts.reduce((a, t) => a + (sizeOf(t) > 0 ? tradePnl(t) * (v / 100) / sizeOf(t) : 0), 0);
+  o.innerHTML = ts.length ? `<div class="wi-v ${sg(est)}">${esc(usd(est))}</div><p class="sub">at <b>${fm(v, 1)}%</b> of the portfolio per trade, versus <b>${esc(usd(actual))}</b> as actually traded.</p>
+    <p class="note">Straight-line estimate on the trades so far. It ignores the cash reserve and the cap, so it is for play, not for planning.</p>` : '<p class="sub">Slide once the first trade is made.</p>';
+}
+function wiTile() {
+  return `<section class="t wh s4"><header><h2>What if we sized differently?</h2></header><span class="lbl">Each trade as a share of the portfolio</span>
+    <input class="rng" id="wi" type="range" min="1" max="10" step="0.5" value="5" aria-label="Trade size as a percentage of the portfolio"><div id="wi-out" aria-live="polite"></div></section>`;
+}
+
+/* CSV export */
+function csvTrades() {
+  const cols = ['id', 'ticker', 'status', 'opened_at', 'qty', 'entry_price', 'exit_price', 'closed_at', 'pnl', 'pnl_pct', 'confidence', 'source', 'source_url', 'entry_order', 'exit_order', 'exit_reason', 'reason'];
+  const cell = v => { if (v == null) return ''; if (typeof v === 'number') return String(v); let t = String(v).replace(/\r?\n/g, ' '); if (/^[=+\-@\t]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };
+  const body = [cols.join(',')].concat(D.trades.map(t => cols.map(c => cell(t[c])).join(','))).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], {type: 'text/csv'})); a.download = 'anchorline-trades.csv';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+/* Karthik: News tab with the passed-on list */
+function tNews() {
+  const all = D.news || [], day = Date.now() - 864e5, rec = all.filter(n => Date.parse(n.seen) > day);
+  const scr = rec.filter(n => n.dec !== 'read'), acted = rec.filter(n => ['bought', 'blocked', 'sell'].includes(n.dec)), passed = rec.filter(n => n.dec === 'blocked' || n.dec === 'skip');
+  const f = S.nf || 'all'; let l = nfilter(all, f);
+  if (S.nq) { const q = S.nq.toLowerCase(); l = l.filter(n => (n.tk.join(' ') + ' ' + n.h + ' ' + (n.mr || '') + ' ' + (n.why || '') + ' ' + n.src).toLowerCase().includes(q)); }
+  const rows = l.length ? `<table><thead><tr><th>Seen</th><th>Stock</th><th>Headline</th><th>Decision</th><th class="n">Confidence</th><th>Reason</th></tr></thead><tbody>${l.slice(0, 120).map(n => `<tr data-news="${esc(n.id)}" tabindex="0"><td class="mut" style="white-space:nowrap">${esc(ago(n.pub))}</td><td class="tk">${esc(n.tk[0] || '')}</td><td><div class="clip" style="max-width:340px">${esc(n.h)}</div></td><td>${decPill(n.dec)}</td><td class="n">${n.conf != null ? fm(n.conf * 100) + '%' : '–'}</td><td><div class="clip">${esc(n.why || n.mr || '')}</div></td></tr>`).join('')}</tbody></table>` : '<div class="empty"><b>No stories match</b>The feed fills at each market-hours run.</div>';
+  return `<div class="bento" style="margin-bottom:14px">
+    <div class="t la s3"><span class="lbl">Stories seen · 24h</span><span class="num m">${rec.length}</span><span class="sub">headlines and filings read</span></div>
+    <div class="t wh s3"><span class="lbl">Sent to the AI</span><span class="num m">${scr.length}</span><span class="sub">ranked most promising</span></div>
+    <div class="t dp s3"><span class="lbl">Worth acting on</span><span class="num m">${acted.length}</span><span class="sub">${scr.length ? fm(acted.length / scr.length * 100) + '% of those sent' : 'none yet'}</span></div>
+    <div class="t la s3"><span class="lbl">Passed on</span><span class="num m">${passed.length}</span><span class="sub">with a reason for each</span></div></div>
+    <div class="panel"><div class="toolbar">${nseg(f)}<input type="search" id="nq" placeholder="Search stock, headline or reason" value="${esc(S.nq || '')}" aria-label="Search news"></div><div class="tw">${rows}</div></div>`;
+}
+
 let lastFocus = null;
 function openTrade(id) {
   const t = D.trades.find(x => x.id === id); if (!t) return;
+  $('#drawer').setAttribute('aria-label', 'Trade details');
   const st = tradeStatus(t), live = posOf(t.ticker), r = t.status === 'closed' ? t.pnl_pct : (live ? live.plpc : null), amt = t.status === 'closed' ? t.pnl : (live ? live.pl : null);
   const lesson = D.lessons.find(l => l.note.startsWith(t.ticker + ' ') && l.at === t.closed_at);
   const sc = D.sources[t.source];
@@ -497,6 +712,7 @@ function renderShell() {
   <nav class="t la s5 nav" aria-label="Views">${N.map(([k, a, b]) => `<button data-go="${k}" ${S.view === k ? 'aria-current="page"' : ''}><b>${a}</b><small>${b}</small></button>`).join('')}</nav>
   <div class="t wh s2"><span class="lbl">US market</span><span class="chip ${m.open ? 'open' : ''}" style="margin-top:8px"><i class="dot"></i>${m.open ? 'Open' : 'Closed'}</span><div class="sub" style="margin-top:6px">${m.sub}</div></div>
   <div class="t dp s2"><span class="lbl">Pilot day</span><span class="num m" style="margin:4px 0 2px">${pd.day || '–'}<small> of ${pd.total}</small></span><div class="bar"><i style="width:${Math.min(100, done / D.cfg.target_trades * 100)}%"></i></div><div class="sub" style="margin-top:6px">${done} of ${D.cfg.target_trades} trades</div></div>`;
+  renderTape();
 }
 function health() {
   const now = Date.now(), ok = D.last_ok ? Date.parse(D.last_ok) : (D.generated ? Date.parse(D.generated) : 0), m = marketState();
@@ -509,8 +725,10 @@ function render(keepScroll) {
   const y = scrollY;
   renderShell();
   $('#main').innerHTML = health() + ({anand: vAnand, family: vFamily, karthik: vKarthik})[S.view]() +
-    `<p class="foot">Times in IST. Paper-trading account, pretend money, real market prices. A learning exercise, not investment advice.</p>`;
+    `<p class="foot">Times in IST. Paper-trading account, pretend money, real market prices. A learning exercise, not investment advice. Press <kbd style="background:rgba(255,255,255,.12);color:#cfc8f5">?</kbd> for shortcuts.</p>`;
+  if (S.tmT) { clearInterval(S.tmT); S.tmT = null; }
   bindCharts(); countUp();
+  if (S.view === 'anand') { pulsePaint(S.pw == null ? 1 : S.pw); if ($('#tm')) tmPaint(D.equity.length - 1); wiPaint(5); }
   if (keepScroll) scrollTo(0, y);
 }
 function countUp() {
@@ -522,7 +740,7 @@ function countUp() {
 function route() {
   const h = location.hash.slice(1).split('/');
   S.view = ['karthik', 'family', 'anand'].includes(h[0]) ? h[0] : 'anand';
-  if (S.view === 'karthik' && ['trades', 'sources', 'costs', 'rules', 'activity', 'report'].includes(h[1])) S.tab = h[1];
+  if (S.view === 'karthik' && ['trades', 'sources', 'costs', 'rules', 'news', 'activity', 'report'].includes(h[1])) S.tab = h[1];
   if (S.view === 'family' && /^\d+$/.test(h[1] || '') && +h[1] < D.families.length) S.fam = +h[1];
   render(); scrollTo(0, 0);
 }
@@ -532,6 +750,12 @@ document.addEventListener('click', e => {
   const q = s => e.target.closest(s);
   let el;
   if ((el = q('[data-close]')) || q('#scrim')) return closeDrawer();
+  if ((el = q('[data-tape]'))) { S.tapePaused = !S.tapePaused; try { localStorage.setItem('tapePaused', S.tapePaused ? '1' : '0'); } catch (_) {} return renderTape(); }
+  if ((el = q('[data-news]'))) return openNews(el.dataset.news);
+  if ((el = q('[data-pw]'))) return pulsePaint(+el.dataset.pw);
+  if ((el = q('[data-tmplay]'))) return tmPlay(el);
+  if ((el = q('[data-csv]'))) return csvTrades();
+  if ((el = q('[data-nf]'))) { S.nf = el.dataset.nf; return render(true); }
   if ((el = q('[data-trade]'))) return openTrade(el.dataset.trade);
   if ((el = q('[data-sym]'))) { const t = D.trades.filter(x => x.ticker === el.dataset.sym).pop(); if (t) openTrade(t.id); return; }
   if ((el = q('[data-go]'))) return go(el.dataset.go);
@@ -541,10 +765,23 @@ document.addEventListener('click', e => {
   if ((el = q('[data-filter]'))) { S.filter = el.dataset.filter; return render(true); }
   if ((el = q('[data-scroll]'))) { const t = document.getElementById(el.dataset.scroll); if (t) t.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'}); }
 });
-document.addEventListener('input', e => { if (e.target.id === 'q') { S.q = e.target.value; render(true); const q = $('#q'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); } });
+document.addEventListener('input', e => {
+  if (e.target.id === 'tm') return tmPaint(+e.target.value);
+  if (e.target.id === 'wi') return wiPaint(+e.target.value);
+  if (e.target.id === 'nq') { S.nq = e.target.value; render(true); const q = $('#nq'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); return; }
+  if (e.target.id === 'q') { S.q = e.target.value; render(true); const q = $('#q'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); } });
 document.addEventListener('change', e => { if (e.target.id === 'sort') { S.sort = e.target.value; render(true); } });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeDrawer();
+  const typing = /INPUT|SELECT|TEXTAREA/.test(e.target.tagName);
+  if (!typing && !e.metaKey && !e.ctrlKey && !e.altKey) {
+    const k = e.key.toLowerCase();
+    if (k === '1') go('karthik/' + S.tab); else if (k === '2') go('family/' + S.fam); else if (k === '3') go('anand');
+    else if (k === 'n') go('karthik/news'); else if (k === 'p') { S.tapePaused = !S.tapePaused; renderTape(); }
+    else if (k === '?') openHelp();
+    else if (k === '/') { e.preventDefault(); S.tab = 'trades'; go('karthik/trades'); setTimeout(() => { const q = $('#q'); if (q) q.focus(); }, 60); }
+  }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-news]')) { e.preventDefault(); openNews(e.target.dataset.news); }
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-trade]')) { e.preventDefault(); openTrade(e.target.dataset.trade); }
 });
 addEventListener('hashchange', route);

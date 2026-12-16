@@ -188,6 +188,9 @@ def run_cycle(state, broker, deps, now=None, log=print):
                 if len(cand) >= cfg["max_items_per_cycle"]:
                     break
             sm["screened"] = len(cand)
+            cand_ids = {c["id"] for c in cand}
+            others = [x for x in fresh if x["id"] not in cand_ids][:40]
+            decisions = []
             if cand:
                 try:
                     decisions, usd, tin, tout = deps.screen(cand, held, cfg)
@@ -199,6 +202,10 @@ def run_cycle(state, broker, deps, now=None, log=print):
                 for i in cand:
                     state["seen_news"][i["id"]] = st.iso(now)
                 _act(state, broker, cfg, decisions, now, today, in_window, last_day, sm, breaker)
+            try:
+                _log_news(state, broker, cand, decisions, others, held, now)
+            except Exception as e:       # the news feed is a display feature: never let it break trading
+                sm["errors"].append("news log: " + str(e)[:80])
     else:
         sm["skips"]["market closed"] = 1
 
@@ -234,15 +241,16 @@ def _act(state, broker, cfg, decisions, now, today, in_window, last_day, sm, bre
     for d in decisions:
         if d["action"] == "skip":
             skips["model judged not tradable"] += 1
+    def block_all(why):
+        for d in buys:
+            d["outcome"], d["why"] = "blocked", why
+        skips[why] += len(buys)
     if not in_window:
-        skips["outside pilot window"] += len(buys)
-        buys = []
+        block_all("outside pilot window"); buys = []
     if last_day and now.strftime("%H:%M") >= cfg["final_day_entry_cutoff_utc"]:
-        skips["final-day entry cutoff"] += len(buys)
-        buys = []
+        block_all("final-day entry cutoff"); buys = []
     if breaker:
-        skips["daily loss limit reached"] += len(buys)
-        buys = []
+        block_all("daily loss limit reached"); buys = []
     behind = _pace(state, cfg, broker, today)
     for d in buys:
         acct = broker.account(); positions = broker.positions()
@@ -259,11 +267,13 @@ def _act(state, broker, cfg, decisions, now, today, in_window, last_day, sm, bre
                 ok, why = False, "asset not tradable"
         if not ok:
             skips[why] += 1
+            d["outcome"], d["why"] = "blocked", why
             continue
         try:
             o = broker.submit(d["ticker"], qty, "buy")
         except Exception as e:
             skips["order rejected: " + str(e)[:50]] += 1
+            d["outcome"], d["why"] = "blocked", "order rejected"
             continue
         o = broker.wait_fill(o["id"])
         filled = o["status"] == "filled"
@@ -277,5 +287,44 @@ def _act(state, broker, cfg, decisions, now, today, in_window, last_day, sm, bre
             "expected_move_pct": d["expected_move_pct"], "behind_pace_mode": behind,
             "news_id": it["id"], "news_published": it["published"], "model": brain.model_name(cfg),
         })
+        d["outcome"] = "bought"
         sm["bought"] += 1
     sm["skips"] = dict(skips)
+
+
+def _log_news(state, broker, cand, decisions, others, held, now):
+    """Keep a public, bounded feed of the stories the system read and what it decided about each.
+    Powers the dashboard's ticker tape and news radar. Headlines and links only (all public)."""
+    by_item = {}
+    for d in decisions:
+        by_item.setdefault(d["item"]["id"], d)
+    log = {e["id"]: e for e in state.get("news_log", [])}
+    for i in cand + others:
+        e = {"id": i["id"], "seen": st.iso(now), "pub": i["published"], "h": i["headline"][:160], "tk": i["tickers"][:3],
+             "src": i["source"], "url": i["url"], "dec": "read"}
+        if i in cand:
+            d = by_item.get(i["id"])
+            if d is None:
+                e.update(dec="skip", mr="Not judged worth acting on.")
+            else:
+                out = d.get("outcome") or {"buy": "blocked", "sell": "sell", "skip": "skip"}.get(d["action"], "skip")
+                e.update(dec=out, conf=round(d["confidence"], 2), mr=(d["reason"] or "No reason given.")[:220])
+                if d.get("why"):
+                    e["why"] = d["why"][:120]
+                if d["ticker"] and d["ticker"] in i["tickers"]:
+                    e["tk"] = [d["ticker"]] + [t for t in i["tickers"] if t != d["ticker"]][:2]
+        prev = log.get(i["id"])
+        if not prev or prev["dec"] == "read":
+            log[i["id"]] = e
+    keep = sorted(log.values(), key=lambda x: x["pub"] or "", reverse=True)
+    cutoff = st.iso(now - dt.timedelta(days=5))
+    state["news_log"] = [x for x in keep if (x["pub"] or "") >= cutoff][:300]
+    # latest price and prior close for the names in the feed, so the tape can show a move
+    if hasattr(broker, "snapshot"):
+        q = state.setdefault("quotes", {})
+        syms = list(dict.fromkeys([t for e in state["news_log"][:25] for t in e["tk"][:1]] + sorted(held)))[:40]
+        for sym in syms:
+            sn = broker.snapshot(sym)
+            if sn and sn.get("price"):
+                q[sym] = {"p": sn["price"], "pc": sn.get("prev_close") or None, "t": st.iso(now)}
+        state["quotes"] = dict(sorted(q.items(), key=lambda kv: kv[1]["t"], reverse=True)[:80])

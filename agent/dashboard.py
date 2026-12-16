@@ -17,6 +17,7 @@ def build_data(state, cfg):
         "rule_log": state["rule_log"], "mail_log": state["mail_log"][-30:], "lessons": state["lessons"][-40:],
         "families": config.FAMILIES, "cycles": state["cycles"][-30:],
         "ignored_mail_total": state.get("ignored_mail_total", 0),
+        "news": state.get("news_log", [])[:120], "quotes": state.get("quotes", {}),
         "final": final.stats(state, cfg), "last_ok": state.get("last_ok_at"), "last_error": state.get("last_error"),
     }
 
