@@ -22,7 +22,7 @@ DEFAULTS = {
     "no_entry_first_minutes": 5,     # opening auction noise
     # liquidity guards (Alpaca free data is the IEX feed, ~3% of volume, so thresholds are scaled down)
     "min_dollar_volume": 150000.0,   # prior-day IEX $ volume (~ $5M consolidated)
-    "max_spread_pct": 0.01,
+    "max_spread_pct": 0.03,
     "max_gap_pct": 0.15,             # don't chase a stock already up/down this much vs prior close
     # signal quality
     "min_confidence": 0.62,
