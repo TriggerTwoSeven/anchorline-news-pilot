@@ -1,0 +1,105 @@
+{
+ "costs": {
+  "2026-12-16": {
+   "calls": 0,
+   "infra_usd": 0.0,
+   "llm_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0
+  }
+ },
+ "cycles": [
+  {
+   "at": "2026-12-16T12:20:56Z",
+   "bought": 0,
+   "errors": [],
+   "market_open": false,
+   "scanned": 0,
+   "screened": 0,
+   "skips": {
+    "market closed": 1
+   },
+   "sold": 0
+  },
+  {
+   "at": "2026-12-16T12:24:27Z",
+   "bought": 0,
+   "errors": [],
+   "market_open": false,
+   "scanned": 0,
+   "screened": 0,
+   "skips": {
+    "market closed": 1
+   },
+   "sold": 0
+  }
+ ],
+ "equity": [
+  {
+   "cash": 100000.0,
+   "equity": 100000.0,
+   "t": "2026-12-16T12:20:56Z"
+  },
+  {
+   "cash": 100000.0,
+   "equity": 100000.0,
+   "t": "2026-12-16T12:20:56Z"
+  },
+  {
+   "cash": 100000.0,
+   "equity": 100000.0,
+   "t": "2026-12-16T12:24:27Z"
+  },
+  {
+   "cash": 100000.0,
+   "equity": 100000.0,
+   "t": "2026-12-16T12:24:27Z"
+  }
+ ],
+ "ignored_mail_total": 30,
+ "last_report_at": null,
+ "lessons": [],
+ "live": {
+  "at": "2026-12-16T12:24:27Z",
+  "cash": 100000.0,
+  "equity": 100000.0,
+  "positions": []
+ },
+ "mail_log": [],
+ "overrides": {},
+ "report_events": [],
+ "rule_log": [],
+ "seen_mail": [
+  "<Y7RONVgGS-O1j0932db9Jw@geopod-ismtpd-7>",
+  "<GshHTgw0SlCUh5lnktORXw@geopod-ismtpd-22>",
+  "<autogen-java-533c0cfb-61a5-4102-855e-f9032c3bbe8b@google.com>",
+  "<6b1f80bd290c5_301fe6358826822@ip-172-16-10-77.us-west-2.compute.internal.mail>",
+  "<6b1fb7a4d0661_2e66a8e00336592@ip-172-16-11-130.us-west-2.compute.internal.mail>",
+  "<6b20019d36eaf_28b8f74903841137@ip-172-16-12-165.us-west-2.compute.internal.mail>",
+  "<39701300.108403.1797305568325@jwm-fcff47ddf-f99pm>",
+  "<S6R2EZUETIetaZ8_5ul-xg@geopod-ismtpd-84>",
+  "<60D7UF5HRUGIcZLKaJPhCQ@geopod-ismtpd-5>",
+  "<x7_Xa3ZTTomdW4QGcK6xPQ@geopod-ismtpd-81>",
+  "<yse4cIkMQU6FkYB5ym6uvQ@geopod-ismtpd-26>",
+  "<2Wb2MevaT0KoS__ZR20prw@geopod-ismtpd-119>",
+  "<rrYiQ8fIRNqicpw3tRHILA@geopod-ismtpd-40>",
+  "<6b20e278570a9_2e75dfc0280645@ip-172-16-10-184.us-west-2.compute.internal.mail>",
+  "<calendar-7d896a1d-5f17-4492-9d38-4e9dfaa9f099@google.com>",
+  "<calendar-1ef3fa30-df5b-4f92-b284-5b88aefc17a0@google.com>",
+  "<995f14b9d837bd25fe29167c7d1dd327549b88aa-20336349-111923512@google.com>",
+  "<F0PSesutRzi2BBtd5IVqAw@geopod-ismtpd-91>",
+  "<9js8TvKZTfale1bu9VKOpA@geopod-ismtpd-17>",
+  "<6b22786d9e9eb_15bd125845689@accountsecurityworker-654f85995d-w9dq2.mail>",
+  "<aQcfas-OTIST0cpRct95Ag@geopod-ismtpd-49>",
+  "<6b223fa0b2274_2c48d1278189513c@ip-172-16-14-78.us-west-2.compute.internal.mail>",
+  "<tutJ5Vb7SG-UEya_ZzKyqA@geopod-ismtpd-47>",
+  "<calendar-0688804e-71b1-4d0f-a730-09e36521fc0e@google.com>",
+  "<autogen-java-94433718-8217-4e54-aaaf-7d6a2ca5229d@google.com>",
+  "<010001a27ec57849-750e6c97-eb6f-4224-81db-88c92c90264c-000000@email.amazonses.com>",
+  "<1b39eeb7-79087bf8-1797423230-215477325720132-1022350@outbound.intercom.mail.alpaca.markets>",
+  "<Rsnwqdtj-S0vb84--oS38A@notifications.google.com>"
+ ],
+ "seen_news": {},
+ "sources": {},
+ "trades": []
+}

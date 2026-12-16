@@ -1,0 +1,142 @@
+"""Offline end-to-end test: fake Alpaca + fake LLM, no network, no keys."""
+import os, sys, datetime as dt, tempfile
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from agent import engine, state as st, config, inbox, report, dashboard, risk, learner
+
+
+class FakeBroker:
+    def __init__(s):
+        s.cash, s.pos, s.px, s.orders, s.open = 100000.0, {}, {"AAA": 50.0, "BBB": 20.0, "CCC": 100.0}, {}, True
+    def account(s):
+        v = sum(q * s.px[k] for k, q in s.pos.items()); return {"equity": str(s.cash + v), "cash": str(s.cash)}
+    def positions(s):
+        out = []
+        for k, (q, avg) in {k: (q, s.avg[k]) for k, q in s.pos.items()}.items():
+            px = s.px[k]; out.append({"symbol": k, "qty": str(q), "avg_entry_price": str(avg), "current_price": str(px),
+                "market_value": str(q * px), "unrealized_pl": str(q * (px - avg)), "unrealized_plpc": str(px / avg - 1)})
+        return out
+    avg = {}
+    def clock(s): return {"is_open": s.open}
+    def calendar(s, a, b):
+        d, out = dt.date.fromisoformat(a), []
+        while d <= dt.date.fromisoformat(b):
+            if d.weekday() < 5: out.append({"date": d.isoformat()})
+            d += dt.timedelta(days=1)
+        return out
+    def asset(s, k): return {"tradable": True, "status": "active"}
+    def latest_price(s, k): return s.px[k]
+    def submit(s, sym, qty, side):
+        oid = "o%d" % (len(s.orders) + 1); px = s.px[sym]
+        if side == "buy":
+            s.cash -= qty * px; s.avg[sym] = px; s.pos[sym] = s.pos.get(sym, 0) + qty
+        else:
+            s.cash += qty * px; s.pos[sym] -= qty
+            if s.pos[sym] == 0: del s.pos[sym]
+        s.orders[oid] = {"id": oid, "status": "filled", "filled_avg_price": str(px), "filled_qty": str(qty)}
+        return s.orders[oid]
+    def order(s, oid): return s.orders[oid]
+    def wait_fill(s, oid, seconds=0): return s.orders[oid]
+
+
+def item(i, tk, src="alpaca:benzinga", hours_ago=1, now=None):
+    pub = (now - dt.timedelta(hours=hours_ago)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return {"id": "n%d" % i, "headline": "%s beats earnings, raises guidance" % tk, "summary": "x", "url": "https://example.com/%d" % i,
+            "source": src, "tickers": [tk], "published": pub}
+
+
+def run():
+    tmp = tempfile.mkdtemp(); os.environ["STATE_PATH"] = os.path.join(tmp, "s.json")
+    state, b = st.new(), FakeBroker()
+    t0 = dt.datetime(2026, 12, 16, 15, 0, tzinfo=dt.timezone.utc)
+    calls = {"n": 0}
+
+    def fetch(broker, cfg, since): return [item(1, "AAA", now=t0), item(2, "BBB", now=t0), item(3, "CCC", "wire:x", now=t0)], []
+    def screen(items, held, cfg):
+        calls["n"] += 1
+        return [
+            {"item": items[0], "ticker": items[0]["tickers"][0], "action": "buy", "confidence": 0.85, "expected_move_pct": 3,
+             "reason": "Company beat earnings and raised full-year guidance, a classic post-earnings drift setup."},
+            {"item": items[1], "ticker": items[1]["tickers"][0], "action": "buy", "confidence": 0.40, "expected_move_pct": 1,
+             "reason": "Minor news with unclear price impact for the stock overall today."},
+            {"item": items[2], "ticker": items[2]["tickers"][0], "action": "buy", "confidence": 0.9, "expected_move_pct": 4,
+             "reason": "x"},
+        ], 0.01, 1000, 500
+    mail_events = ["RULE CHANGE applied (simulated)"]
+    deps = engine.Deps(fetch, screen, lambda s, c, d: mail_events)
+
+    sm = engine.run_cycle(state, b, deps, t0)
+    tr = state["trades"]
+    assert len(tr) == 1 and tr[0]["ticker"] == "AAA", tr
+    cap = float(b.account()["equity"]) * 0.10
+    assert tr[0]["qty"] * 50 <= cap, "position cap breached"
+    assert b.cash > 100000 * 0.05, "cash reserve breached"
+    print("cycle1 ok:", sm["skips"])
+
+    # price rises past take-profit -> exit + learning
+    b.px["AAA"] = 52.5
+    engine.run_cycle(state, b, deps, t0 + dt.timedelta(hours=1))
+    assert state["trades"][0]["status"] == "closed", state["trades"][0]
+    assert state["sources"]["alpaca:benzinga"]["trust"] > 1.0
+    print("exit+learn ok:", state["lessons"][-1]["note"])
+
+    # losing trade lowers trust
+    t1 = t0 + dt.timedelta(days=1)
+    state["seen_news"].clear()
+    fetch2 = lambda broker, cfg, since: ([item(9, "BBB", "wire:x", now=t1)], [])
+    def screen2(items, held, cfg):
+        return [{"item": items[0], "ticker": "BBB", "action": "buy", "confidence": 0.9, "expected_move_pct": 3,
+                 "reason": "Contract win announced worth 20% of annual revenue per the filing."}], 0.01, 10, 10
+    d2 = engine.Deps(fetch2, screen2, lambda s, c, d: [])
+    engine.run_cycle(state, b, d2, t1)
+    b.px["BBB"] = 19.0
+    engine.run_cycle(state, b, engine.Deps(lambda *a: ([], []), screen2, lambda s, c, d: []), t1 + dt.timedelta(hours=1))
+    assert state["sources"]["wire:x"]["trust"] < 1.0
+    print("loss lowers trust ok:", state["sources"]["wire:x"]["trust"])
+
+    # max-hold exit: buy day 1, forced sell day 3
+    state["seen_news"].clear(); b.px["CCC"] = 100.0
+    t2 = dt.datetime(2026, 12, 15, 15, 0, tzinfo=dt.timezone.utc)
+    fetch3 = lambda broker, cfg, since: ([item(11, "CCC", now=t2)], [])
+    def screen3(items, held, cfg):
+        return [{"item": items[0], "ticker": "CCC", "action": "buy", "confidence": 0.9, "expected_move_pct": 3,
+                 "reason": "FDA approval announced for lead product; analysts raised targets sharply."}], 0.0, 0, 0
+    s3 = st.new(); b3 = FakeBroker()
+    engine.run_cycle(s3, b3, engine.Deps(fetch3, screen3, lambda *a: []), t2)
+    nofetch = engine.Deps(lambda *a: ([], []), screen3, lambda *a: [])
+    engine.run_cycle(s3, b3, nofetch, t2 + dt.timedelta(days=1))
+    assert s3["trades"][0]["status"] == "open"
+    engine.run_cycle(s3, b3, nofetch, t2 + dt.timedelta(days=2))
+    assert s3["trades"][0]["status"] == "closed" and "max hold" in s3["trades"][0]["exit_reason"], s3["trades"][0]
+    print("max-hold exit ok")
+
+    # inbox validation
+    clean, notes = inbox.validate({"max_position_pct": 0.05, "max_hold_days": 99, "blocked_tickers": ["tsla"], "evil": 1, "paused": "true"})
+    assert clean == {"max_position_pct": 0.05, "blocked_tickers": ["TSLA"], "paused": True}, clean
+    assert len(notes) == 2, notes
+    assert not inbox.sender_ok({"from": "anand@x.com", "auth": ""})
+    assert not inbox.sender_ok({"from": "squad_1@pg27.mesaschool.co", "auth": "spf=fail"})
+    assert inbox.sender_ok({"from": "squad_1@pg27.mesaschool.co", "auth": "dkim=pass"})
+    inbox.apply(state, clean); assert config.effective(state)["max_position_pct"] == 0.05
+    # new cap respected
+    s4, b4 = st.new(), FakeBroker(); s4["overrides"]["max_position_pct"] = 0.05
+    engine.run_cycle(s4, b4, engine.Deps(fetch, screen, lambda *a: []), t0)
+    assert s4["trades"][0]["qty"] * 50 <= 100000 * 0.05, s4["trades"][0]
+    print("rule change enforced ok: qty", s4["trades"][0]["qty"])
+
+    # paused => no buys
+    s5 = st.new(); s5["overrides"]["paused"] = True
+    engine.run_cycle(s5, FakeBroker(), engine.Deps(fetch, screen, lambda *a: []), t0)
+    assert not s5["trades"]
+
+    # report + dashboard render
+    subj, text, html = report.build(state, config.effective(state), t1)
+    print(subj); print(text[:900])
+    q = st.new(); q["live"] = {"equity": 100000, "cash": 100000, "positions": []}
+    subj2, text2, _ = report.build(q, config.DEFAULTS, t0); assert "No trades" in text2; print("quiet-day text ok")
+    dashboard.DOCS = tmp; dashboard.write(state, config.effective(state))
+    assert os.path.getsize(os.path.join(tmp, "index.html")) > 5000
+    print("dashboard written to", tmp)
+    print("ALL OK")
+
+
+run()
