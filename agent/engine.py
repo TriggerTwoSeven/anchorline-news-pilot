@@ -2,7 +2,7 @@
 from __future__ import annotations
 import datetime as dt
 from collections import Counter
-from . import config, risk, learner, news as newsmod, state as st
+from . import config, risk, learner, brain, news as newsmod, state as st
 
 
 class Deps:
@@ -124,6 +124,12 @@ def run_cycle(state, broker, deps, now=None, log=print):
 
     if sm["market_open"]:
         pos_by = {p["symbol"]: p for p in positions}
+        # ---- operator flatten (email: "sell everything") ----
+        if state.get("flatten_pending"):
+            for t in [x for x in state["trades"] if x["status"] == "open"]:
+                sell(state, broker, t, "operator instruction: flatten all positions", now, sm)
+            state["flatten_pending"] = False
+            state["report_events"].append("FLATTEN executed: all open positions sold on operator instruction. Trading stays paused until told to resume.")
         # ---- exits ----
         for t in [x for x in state["trades"] if x["status"] == "open"]:
             p = pos_by.get(t["ticker"])
@@ -142,9 +148,17 @@ def run_cycle(state, broker, deps, now=None, log=print):
                 if t:
                     sell(state, broker, t, "position exceeded %.0f%% cap" % (cfg["max_position_pct"] * 100), now, sm)
 
+        breaker = _breaker(state, cfg, float(broker.account()["equity"]), today)
+        sm["breaker"] = breaker
+        if breaker and state.get("breaker_day") != today:
+            state["breaker_day"] = today
+            state["report_events"].append("CIRCUIT BREAKER: portfolio is down more than %.1f%% today, so no new buys until tomorrow (exits still run)." % (cfg["daily_loss_limit_pct"] * 100))
         # ---- news ----
         held = {t["ticker"] for t in state["trades"] if t["status"] == "open"}
-        if in_window and not cfg["paused"] or held:
+        opening = now.hour * 60 + now.minute < 14 * 60 + 30 + cfg["no_entry_first_minutes"]
+        if opening:
+            sm["skips"]["opening-minutes pause"] = 1     # news is not consumed, so nothing is lost
+        elif in_window and not cfg["paused"] or held:
             since = (now - dt.timedelta(hours=cfg["max_news_age_hours"])).strftime("%Y-%m-%dT%H:%M:%SZ")
             items, errs = deps.fetch_news(broker, cfg, since)
             sm["errors"] += errs
@@ -174,7 +188,7 @@ def run_cycle(state, broker, deps, now=None, log=print):
                     cand = []   # don't mark unscreened items as seen
                 for i in cand:
                     state["seen_news"][i["id"]] = st.iso(now)
-                _act(state, broker, cfg, decisions, now, today, in_window, last_day, sm)
+                _act(state, broker, cfg, decisions, now, today, in_window, last_day, sm, breaker)
     else:
         sm["skips"]["market closed"] = 1
 
@@ -185,6 +199,11 @@ def run_cycle(state, broker, deps, now=None, log=print):
     return sm
 
 
+def _breaker(state, cfg, equity_now, today):
+    first = next((e for e in state["equity"] if e["t"][:10] == today), None)
+    return bool(first and first["equity"] and equity_now / first["equity"] - 1 <= -cfg["daily_loss_limit_pct"])
+
+
 def _pace(state, cfg, broker, today):
     started = len([t for t in state["trades"] if t["status"] != "failed"])
     days = trading_days(broker, cfg["pilot_start"], cfg["pilot_end"]) or [today]
@@ -193,7 +212,7 @@ def _pace(state, cfg, broker, today):
     return started < 0.8 * expected
 
 
-def _act(state, broker, cfg, decisions, now, today, in_window, last_day, sm):
+def _act(state, broker, cfg, decisions, now, today, in_window, last_day, sm, breaker=False):
     skips = Counter()
     held = {t["ticker"]: t for t in state["trades"] if t["status"] == "open"}
     # sells on negative news for held names
@@ -211,13 +230,19 @@ def _act(state, broker, cfg, decisions, now, today, in_window, last_day, sm):
     if last_day and now.strftime("%H:%M") >= cfg["final_day_entry_cutoff_utc"]:
         skips["final-day entry cutoff"] += len(buys)
         buys = []
+    if breaker:
+        skips["daily loss limit reached"] += len(buys)
+        buys = []
     behind = _pace(state, cfg, broker, today)
     for d in buys:
         acct = broker.account(); positions = broker.positions()
         trades_today = len([t for t in state["trades"] if t["entry_date"] == today and t["status"] != "failed"])
         tr = learner.trust(state, d["item"]["source"])
-        price = broker.latest_price(d["ticker"])
+        snap = broker.snapshot(d["ticker"]) if hasattr(broker, "snapshot") else None
+        price = (snap or {}).get("price") or broker.latest_price(d["ticker"])
         ok, why, qty = risk.check_entry(d, cfg, acct, positions, trades_today, tr, price, behind)
+        if ok:
+            ok, why = risk.check_liquidity(snap, cfg)
         if ok:
             a = broker.asset(d["ticker"])
             if not a or not a.get("tradable") or a.get("status") != "active":
@@ -240,6 +265,7 @@ def _act(state, broker, cfg, decisions, now, today, in_window, last_day, sm):
             "entry_order": o["id"], "source": it["source"], "source_url": it["url"], "headline": it["headline"],
             "reason": d["reason"], "confidence": d["confidence"], "trust": tr,
             "expected_move_pct": d["expected_move_pct"], "behind_pace_mode": behind,
+            "news_id": it["id"], "news_published": it["published"], "model": brain.model_name(cfg),
         })
         sm["bought"] += 1
     sm["skips"] = dict(skips)

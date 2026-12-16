@@ -40,6 +40,12 @@ def _anthropic(cfg, system, user, max_tokens):
     return text, cfg["model"], resp.usage.input_tokens, resp.usage.output_tokens
 
 
+def model_name(cfg):
+    if os.environ.get("OPENROUTER_API_KEY"):
+        return os.environ.get("OPENROUTER_MODEL") or cfg["openrouter_model"]
+    return cfg["model"]
+
+
 def _call(cfg, system, user, max_tokens=6000):
     """OpenRouter (Gemini) if OPENROUTER_API_KEY is set, else Anthropic. Returns (text, usd, tin, tout)."""
     if os.environ.get("OPENROUTER_API_KEY"):

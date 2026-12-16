@@ -21,11 +21,25 @@ def deps():
     return engine.Deps(fetch_news=news.fetch_all, screen=brain.screen, inbox=inbox.process)
 
 
+def _alert(state, subject, detail):
+    """Tell the operator (the system's own mailbox by default, never the instructors). Max one alert per hour."""
+    try:
+        last = state.get("last_alert_at")
+        if last and (st.utcnow() - st.dt.datetime.strptime(last, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=st.dt.timezone.utc)).total_seconds() < 3600:
+            return
+        if mailer.configured():
+            mailer.send("[ALERT] Anchorline pilot: " + subject, detail, to=os.environ.get("ALERT_TO") or os.environ["MAIL_ADDRESS"])
+            state["last_alert_at"] = st.iso()
+    except Exception:
+        pass
+
+
 def main(cmd):
     state = st.load()
     broker = alpaca.Alpaca()
     now = st.utcnow()
     try:
+        state["last_started_at"] = st.iso(now)
         if cmd == "cycle":
             sm = engine.run_cycle(state, broker, deps(), now)
             print(sm)
@@ -43,7 +57,17 @@ def main(cmd):
                 report.mark_sent(state, now)
             else:
                 print("(mail not configured: report not sent)")
+        state["last_ok_at"] = st.iso()
+        state["last_error"] = None
         dashboard.write(state, config.effective(state))
+    except Exception as e:
+        state["last_error"] = {"at": st.iso(), "msg": "%s: %s" % (type(e).__name__, str(e)[:240])}
+        _alert(state, "run failed (%s)" % cmd, state["last_error"]["msg"])
+        try:
+            dashboard.write(state, config.effective(state))
+        except Exception:
+            pass
+        raise
     finally:
         st.save(state)
 

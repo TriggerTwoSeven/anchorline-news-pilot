@@ -18,6 +18,12 @@ DEFAULTS = {
     "stop_loss_pct": 0.03,
     "take_profit_pct": 0.04,
     "min_price": 3.0,
+    "daily_loss_limit_pct": 0.03,    # circuit breaker: no new buys once the day is down this much
+    "no_entry_first_minutes": 5,     # opening auction noise
+    # liquidity guards (Alpaca free data is the IEX feed, ~3% of volume, so thresholds are scaled down)
+    "min_dollar_volume": 150000.0,   # prior-day IEX $ volume (~ $5M consolidated)
+    "max_spread_pct": 0.01,
+    "max_gap_pct": 0.15,             # don't chase a stock already up/down this much vs prior close
     # signal quality
     "min_confidence": 0.62,
     "min_confidence_floor": 0.55,    # lowest bar when behind the 20-trade pace
@@ -50,9 +56,10 @@ BOUNDS = {
     "stop_loss_pct": (0.005, 0.20),
     "take_profit_pct": (0.005, 0.50),
     "min_confidence": (0.30, 0.95),
+    "daily_loss_limit_pct": (0.005, 0.20),
 }
 LIST_KEYS = ("blocked_tickers", "avoid_themes")
-BOOL_KEYS = ("paused",)
+BOOL_KEYS = ("paused", "flatten_now")
 TEXT_KEYS = {"operator_notes": 600}
 
 FAMILIES = [  # assumed ownership shares (documented assumption; sums to 100)

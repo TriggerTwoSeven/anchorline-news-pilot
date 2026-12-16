@@ -50,6 +50,7 @@ def fetch_recent(days=4):
             "body": _body(msg),
             "auth": msg.get("Authentication-Results", "").lower(),
             "date": msg.get("Date", ""),
+            "auto": (msg.get("Auto-Submitted", "") + " " + msg.get("Precedence", "") + " " + msg.get("X-Autoreply", "")).lower(),
         })
     M.logout()
     return out

@@ -63,3 +63,21 @@ def exit_reason(trade, pos, cfg, held_days, now_utc, last_day):
     if last_day and now_utc.strftime("%H:%M") >= cfg["final_day_flatten_utc"]:
         return "pilot ending: flatten"
     return None
+
+
+def check_liquidity(snap, cfg):
+    """Return (ok, why). Skips thin, wide-spread or already-run-away stocks. None snapshot = no data = allowed."""
+    if not snap:
+        return True, "ok"
+    px = snap.get("price") or 0
+    if snap.get("prev_close") and snap.get("prev_volume") is not None:
+        if snap["prev_close"] * snap["prev_volume"] < cfg["min_dollar_volume"]:
+            return False, "thin trading (low prior-day volume)"
+    if snap.get("bid") and snap.get("ask") and snap["ask"] >= snap["bid"] > 0:
+        mid = (snap["ask"] + snap["bid"]) / 2
+        if (snap["ask"] - snap["bid"]) / mid > cfg["max_spread_pct"]:
+            return False, "bid-ask spread too wide"
+    if px and snap.get("prev_close"):
+        if abs(px / snap["prev_close"] - 1) > cfg["max_gap_pct"]:
+            return False, "already moved %.0f%% vs prior close (not chasing)" % ((px / snap["prev_close"] - 1) * 100)
+    return True, "ok"

@@ -11,12 +11,13 @@ def build_data(state, cfg):
         "generated": state.get("live", {}).get("at"),
         "cfg": {k: cfg[k] for k in ("starting_capital", "target_trades", "max_position_pct", "max_hold_days",
                                     "stop_loss_pct", "take_profit_pct", "cash_reserve_pct", "paused", "blocked_tickers",
-                                    "avoid_themes", "pilot_start", "pilot_end", "min_confidence")},
+                                    "avoid_themes", "pilot_start", "pilot_end", "min_confidence", "daily_loss_limit_pct")},
         "overrides": state["overrides"], "live": state.get("live", {}), "equity": state["equity"],
         "trades": state["trades"], "sources": state["sources"], "costs": state["costs"],
         "rule_log": state["rule_log"], "mail_log": state["mail_log"][-30:], "lessons": state["lessons"][-40:],
         "families": config.FAMILIES, "cycles": state["cycles"][-30:],
         "ignored_mail_total": state.get("ignored_mail_total", 0),
+        "last_ok": state.get("last_ok_at"), "last_error": state.get("last_error"),
     }
 
 

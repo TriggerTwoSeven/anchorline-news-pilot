@@ -420,7 +420,7 @@ function tCosts() {
 function tRules() {
   const c = D.cfg, o = D.overrides, row = (k, l, v) => `<div class="${k in o ? 'chg' : ''}"><span>${l}${k in o ? ' · changed by email' : ''}</span><b>${v}</b></div>`;
   return `<div class="grid g2"><section class="panel"><header><h2>Rules in force</h2><p>Highlighted = changed by an email</p></header><div class="kv">
-    ${row('max_position_pct', 'Max per stock', fm(c.max_position_pct * 100) + '%')}${row('max_hold_days', 'Sell within', c.max_hold_days + ' trading days')}${row('stop_loss_pct', 'Stop-loss', fm(c.stop_loss_pct * 100, 1) + '%')}${row('take_profit_pct', 'Take-profit', '+' + fm(c.take_profit_pct * 100, 1) + '%')}${row('cash_reserve_pct', 'Cash reserve', fm(c.cash_reserve_pct * 100) + '%')}${row('min_confidence', 'Min confidence', c.min_confidence)}${row('paused', 'Trading', c.paused ? 'Paused' : 'Active')}${row('blocked_tickers', 'Blocked stocks', c.blocked_tickers.length ? esc(c.blocked_tickers.join(', ')) : 'None')}</div></section>
+    ${row('max_position_pct', 'Max per stock', fm(c.max_position_pct * 100) + '%')}${row('max_hold_days', 'Sell within', c.max_hold_days + ' trading days')}${row('stop_loss_pct', 'Stop-loss', fm(c.stop_loss_pct * 100, 1) + '%')}${row('take_profit_pct', 'Take-profit', '+' + fm(c.take_profit_pct * 100, 1) + '%')}${row('cash_reserve_pct', 'Cash reserve', fm(c.cash_reserve_pct * 100) + '%')}${row('min_confidence', 'Min confidence', c.min_confidence)}${row('daily_loss_limit_pct', 'Daily loss limit', fm((c.daily_loss_limit_pct || .03) * 100, 1) + '%')}${row('paused', 'Trading', c.paused ? 'Paused' : 'Active')}${row('blocked_tickers', 'Blocked stocks', c.blocked_tickers.length ? esc(c.blocked_tickers.join(', ')) : 'None')}</div></section>
     <section class="panel"><header><h2>Rule-change emails</h2></header>${D.rule_log.length ? '<ul class="feed">' + D.rule_log.slice().reverse().map(r => `<li><time>${esc(when(r.at))}</time><p><b>${esc(r.subject)}</b><small>${esc(JSON.stringify(r.applied))}</small></p></li>`).join('') + '</ul>' : '<div class="empty"><b>No changes received</b>Emails from the investment head are applied automatically, within safe limits.</div>'}</section></div>
     <section class="panel" style="margin-top:16px"><header><h2>Inbox</h2><p>Only mail from the authorised sender is read. Everything else is counted, never stored.</p></header>
     ${D.mail_log.length ? '<table><tbody>' + D.mail_log.slice().reverse().map(m => `<tr><td class="mut">${esc(when(m.at))}</td><td>${esc(m.subject)}</td><td>${esc(m.result)}</td></tr>`).join('') + '</tbody></table>' : '<div class="empty"><b>No emails from the investment head yet</b></div>'}
@@ -448,6 +448,8 @@ function openTrade(id) {
     <ol class="steps"><li><b>Bought ${fm(t.qty)} shares at ${esc(usd(t.entry_price, 2))}</b><span>${esc(when(t.opened_at))} IST · about ${esc(usd(t.qty * t.entry_price))}</span></li>
     ${t.status === 'closed' ? `<li class="end"><b>Sold at ${esc(usd(t.exit_price, 2))}</b><span>${esc(when(t.closed_at))} IST · ${esc(t.exit_reason)}</span></li>` : `<li class="end"><b>Still held</b><span>Sold by trading day ${D.cfg.max_hold_days}, or sooner if the stop (${fm(D.cfg.stop_loss_pct * 100, 1)}%) or target (+${fm(D.cfg.take_profit_pct * 100, 1)}%) is hit.</span></li>`}</ol>
     <div class="kv"><div><span>Model confidence</span><b>${fm(t.confidence * 100)}%</b></div><div><span>Source trust then</span><b>${t.trust}</b></div><div><span>Expected move</span><b>${t.expected_move_pct ? '±' + fm(t.expected_move_pct, 1) + '%' : '–'}</b></div></div>
+    <p class="lbl" style="margin:18px 0 8px;font-weight:600">Receipt</p>
+    <div class="kv"><div><span>Alpaca buy order</span><b style="font-size:13px;word-break:break-all">${esc(t.entry_order || '–')}</b></div>${t.exit_order ? `<div><span>Alpaca sell order</span><b style="font-size:13px;word-break:break-all">${esc(t.exit_order)}</b></div>` : ''}<div><span>News published</span><b style="font-size:15px">${t.news_published ? esc(when(t.news_published)) + ' IST' : '–'}</b></div><div><span>Decision made by</span><b style="font-size:14px;word-break:break-all">${esc(t.model || '–')}</b></div></div>
     ${lesson ? `<p class="why" style="margin-top:14px"><b>What it learned</b><br>${esc(lesson.note)}</p>` : ''}
     ${sc ? `<p class="note">${esc(t.source)} now has trust ${sc.trust} after ${sc.n} closed trade${sc.n === 1 ? '' : 's'}.</p>` : ''}`;
   lastFocus = document.activeElement;
@@ -465,10 +467,17 @@ function renderShell() {
   <div class="t wh s2"><span class="lbl">US market</span><span class="chip ${m.open ? 'open' : ''}" style="margin-top:8px"><i class="dot"></i>${m.open ? 'Open' : 'Closed'}</span><div class="sub" style="margin-top:6px">${m.sub}</div></div>
   <div class="t dp s2"><span class="lbl">Pilot day</span><span class="num m" style="margin:4px 0 2px">${pd.day || '–'}<small> of ${pd.total}</small></span><div class="bar"><i style="width:${Math.min(100, done / D.cfg.target_trades * 100)}%"></i></div><div class="sub" style="margin-top:6px">${done} of ${D.cfg.target_trades} trades</div></div>`;
 }
+function health() {
+  const now = Date.now(), ok = D.last_ok ? Date.parse(D.last_ok) : (D.generated ? Date.parse(D.generated) : 0), m = marketState();
+  const bar = t => `<div style="background:var(--warn-soft);color:var(--warn);border-radius:18px;padding:12px 20px;margin-bottom:14px;font-weight:600">${t}</div>`;
+  if (D.last_error && (!D.last_ok || D.last_error.at > D.last_ok)) return bar('The last run failed (' + esc(D.last_error.msg) + '). The system retries on the next 30-minute run.');
+  if (m.open && ok && now - ok > 90 * 60000) return bar('No successful run for ' + Math.round((now - ok) / 60000) + ' minutes, so the figures below may be out of date.');
+  return '';
+}
 function render(keepScroll) {
   const y = scrollY;
   renderShell();
-  $('#main').innerHTML = ({anand: vAnand, family: vFamily, karthik: vKarthik})[S.view]() +
+  $('#main').innerHTML = health() + ({anand: vAnand, family: vFamily, karthik: vKarthik})[S.view]() +
     `<p class="foot">Times in IST. Paper-trading account, pretend money, real market prices. A learning exercise, not investment advice.</p>`;
   bindCharts(); countUp();
   if (keepScroll) scrollTo(0, y);
