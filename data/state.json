@@ -432,27 +432,33 @@
    "equity": 99999.16,
    "spy": 696.11,
    "t": "2026-12-16T21:02:24Z"
+  },
+  {
+   "cash": 91094.61,
+   "equity": 100074.03,
+   "spy": 696.18,
+   "t": "2026-12-16T21:54:05Z"
   }
  ],
  "ignored_mail_total": 32,
  "last_error": null,
- "last_ok_at": "2026-12-16T21:02:29Z",
- "last_report_at": null,
- "last_started_at": "2026-12-16T21:02:24Z",
+ "last_ok_at": "2026-12-16T21:54:09Z",
+ "last_report_at": "2026-12-16T21:54:05Z",
+ "last_started_at": "2026-12-16T21:54:05Z",
  "lessons": [],
  "live": {
-  "at": "2026-12-16T21:02:24Z",
+  "at": "2026-12-16T21:54:05Z",
   "cash": 91094.61,
-  "equity": 99999.16,
+  "equity": 100074.03,
   "positions": [
    {
     "avg": 9.24,
-    "pl": -31.7,
-    "plpc": -0.01082,
-    "price": 9.14,
+    "pl": 7.925,
+    "plpc": 0.00271,
+    "price": 9.265,
     "qty": 317.0,
     "symbol": "FLG",
-    "value": 2897.38
+    "value": 2937.005
    },
    {
     "avg": 37.29,
@@ -465,12 +471,12 @@
    },
    {
     "avg": 794.89,
-    "pl": 32.36,
-    "plpc": 0.01018,
-    "price": 802.98,
+    "pl": 67.6,
+    "plpc": 0.02126,
+    "price": 811.79,
     "qty": 4.0,
     "symbol": "MU",
-    "value": 3211.92
+    "value": 3247.16
    }
   ]
  },
@@ -4835,10 +4841,7 @@
    "t": "2026-12-16T20:32:17Z"
   }
  },
- "report_events": [
-  "1 other email(s) ignored (not from the authorised sender; contents not stored).",
-  "1 other email(s) ignored (not from the authorised sender; contents not stored)."
- ],
+ "report_events": [],
  "rule_log": [],
  "seen_mail": [
   "<Y7RONVgGS-O1j0932db9Jw@geopod-ismtpd-7>",
