@@ -45,9 +45,19 @@ def parse_ts(s):
         return None
 
 
-def snapshot(state, now, acct, positions):
+def spy_price(broker):
+    try:
+        return broker.latest_price("SPY")
+    except Exception:
+        return None
+
+
+def snapshot(state, now, acct, positions, spy=None):
     eq, cash = float(acct["equity"]), float(acct["cash"])
-    state["equity"].append({"t": st.iso(now), "equity": round(eq, 2), "cash": round(cash, 2)})
+    pt = {"t": st.iso(now), "equity": round(eq, 2), "cash": round(cash, 2)}
+    if spy:
+        pt["spy"] = round(float(spy), 2)
+    state["equity"].append(pt)
     state["equity"] = state["equity"][-1500:]
     state["live"] = {"at": st.iso(now), "equity": eq, "cash": cash, "positions": [
         {"symbol": p["symbol"], "qty": float(p["qty"]), "avg": float(p["avg_entry_price"]),
@@ -115,7 +125,7 @@ def run_cycle(state, broker, deps, now=None, log=print):
     sm["market_open"] = bool(broker.clock()["is_open"])
     reconcile(state, broker, now)
     positions = broker.positions()
-    snapshot(state, now, acct, positions)
+    snapshot(state, now, acct, positions, spy_price(broker))
     state["costs"].setdefault(today, {"llm_usd": 0.0, "infra_usd": cfg["infra_cost_per_day_usd"],
                                       "calls": 0, "tokens_in": 0, "tokens_out": 0})
 
@@ -195,7 +205,7 @@ def run_cycle(state, broker, deps, now=None, log=print):
     state["cycles"].append(sm)
     state["cycles"] = state["cycles"][-400:]
     acct = broker.account()
-    snapshot(state, now, acct, broker.positions())
+    snapshot(state, now, acct, broker.positions(), spy_price(broker))
     return sm
 
 
@@ -262,7 +272,7 @@ def _act(state, broker, cfg, decisions, now, today, in_window, last_day, sm, bre
             "id": "T%04d" % (len(state["trades"]) + 1), "ticker": d["ticker"], "side": "long",
             "status": "open" if filled else "pending", "opened_at": st.iso(now), "entry_date": today,
             "entry_price": _fill_price(o, price), "qty": int(float(o.get("filled_qty") or qty)) if filled else qty,
-            "entry_order": o["id"], "source": it["source"], "source_url": it["url"], "headline": it["headline"],
+            "entry_order": o["id"], "size_pct": round(qty * _fill_price(o, price) / float(acct["equity"]), 4), "source": it["source"], "source_url": it["url"], "headline": it["headline"],
             "reason": d["reason"], "confidence": d["confidence"], "trust": tr,
             "expected_move_pct": d["expected_move_pct"], "behind_pace_mode": behind,
             "news_id": it["id"], "news_published": it["published"], "model": brain.model_name(cfg),

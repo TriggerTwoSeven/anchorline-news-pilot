@@ -194,7 +194,7 @@ tbody tr[data-trade]:focus-visible{outline:2px solid var(--accent);outline-offse
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Trade details" tabindex="-1"></aside>
 
 <script>
-let D = {"generated": "2026-12-16T12:24:27Z", "cfg": {"starting_capital": 100000.0, "target_trades": 20, "max_position_pct": 0.1, "max_hold_days": 3, "stop_loss_pct": 0.03, "take_profit_pct": 0.04, "cash_reserve_pct": 0.05, "paused": false, "blocked_tickers": [], "avoid_themes": [], "pilot_start": "2026-12-14", "pilot_end": "2026-12-18", "min_confidence": 0.62, "daily_loss_limit_pct": 0.03}, "overrides": {}, "live": {"at": "2026-12-16T12:24:27Z", "cash": 100000.0, "equity": 100000.0, "positions": []}, "equity": [{"cash": 100000.0, "equity": 100000.0, "t": "2026-12-16T12:20:56Z"}, {"cash": 100000.0, "equity": 100000.0, "t": "2026-12-16T12:20:56Z"}, {"cash": 100000.0, "equity": 100000.0, "t": "2026-12-16T12:24:27Z"}, {"cash": 100000.0, "equity": 100000.0, "t": "2026-12-16T12:24:27Z"}], "trades": [], "sources": {}, "costs": {"2026-12-16": {"calls": 0, "infra_usd": 0.0, "llm_usd": 0.0, "tokens_in": 0, "tokens_out": 0}}, "rule_log": [], "mail_log": [], "lessons": [], "families": [["Family 01", 10], ["Family 02", 9], ["Family 03", 9], ["Family 04", 8], ["Family 05", 8], ["Family 06", 8], ["Family 07", 7], ["Family 08", 7], ["Family 09", 7], ["Family 10", 6], ["Family 11", 6], ["Family 12", 5], ["Family 13", 5], ["Family 14", 5]], "cycles": [{"at": "2026-12-16T12:20:56Z", "bought": 0, "errors": [], "market_open": false, "scanned": 0, "screened": 0, "skips": {"market closed": 1}, "sold": 0}, {"at": "2026-12-16T12:24:27Z", "bought": 0, "errors": [], "market_open": false, "scanned": 0, "screened": 0, "skips": {"market closed": 1}, "sold": 0}], "ignored_mail_total": 30, "last_ok": null, "last_error": null};
+let D = {"generated": "2026-12-16T12:24:27Z", "cfg": {"starting_capital": 100000.0, "target_trades": 20, "max_position_pct": 0.1, "max_hold_days": 3, "stop_loss_pct": 0.03, "take_profit_pct": 0.04, "cash_reserve_pct": 0.05, "paused": false, "blocked_tickers": [], "avoid_themes": [], "pilot_start": "2026-12-14", "pilot_end": "2026-12-18", "min_confidence": 0.62, "daily_loss_limit_pct": 0.03}, "overrides": {}, "live": {"at": "2026-12-16T12:24:27Z", "cash": 100000.0, "equity": 100000.0, "positions": []}, "equity": [{"cash": 100000.0, "equity": 100000.0, "t": "2026-12-16T12:20:56Z"}, {"cash": 100000.0, "equity": 100000.0, "t": "2026-12-16T12:20:56Z"}, {"cash": 100000.0, "equity": 100000.0, "t": "2026-12-16T12:24:27Z"}, {"cash": 100000.0, "equity": 100000.0, "t": "2026-12-16T12:24:27Z"}], "trades": [], "sources": {}, "costs": {"2026-12-16": {"calls": 0, "infra_usd": 0.0, "llm_usd": 0.0, "tokens_in": 0, "tokens_out": 0}}, "rule_log": [], "mail_log": [], "lessons": [], "families": [["Family 01", 10], ["Family 02", 9], ["Family 03", 9], ["Family 04", 8], ["Family 05", 8], ["Family 06", 8], ["Family 07", 7], ["Family 08", 7], ["Family 09", 7], ["Family 10", 6], ["Family 11", 6], ["Family 12", 5], ["Family 13", 5], ["Family 14", 5]], "cycles": [{"at": "2026-12-16T12:20:56Z", "bought": 0, "errors": [], "market_open": false, "scanned": 0, "screened": 0, "skips": {"market closed": 1}, "sold": 0}, {"at": "2026-12-16T12:24:27Z", "bought": 0, "errors": [], "market_open": false, "scanned": 0, "screened": 0, "skips": {"market closed": 1}, "sold": 0}], "ignored_mail_total": 30, "final": {"provisional": true, "equity": 100000.0, "ret": 0.0, "pnl": 0.0, "benchmark": null, "completed": 0, "open": 0, "wins": 0, "losses": 0, "win_rate": null, "avg_win": 0.0, "avg_loss": 0.0, "profit_factor": null, "total_closed_pnl": 0, "best": null, "worst": null, "compliance": [{"rule": "Every position opened for a specific news event, with a link", "ok": true, "detail": "0 of 0 trades carry a link"}, {"rule": "Every trade has a written reason", "ok": true, "detail": "0 trades checked"}, {"rule": "No stock above 10% of the portfolio at purchase", "ok": true, "detail": "no trades yet"}, {"rule": "Everything sold within 3 trading days", "ok": true, "detail": "no closed trades yet"}, {"rule": "Account never ran out of cash", "ok": true, "detail": "lowest cash 100.0% of portfolio"}, {"rule": "At least 20 completed trades", "ok": false, "detail": "0 completed"}], "cost_total": 0.0, "cost_per_trade": null, "rule_changes": 0, "sources": [], "verdict": ["No trades have completed yet, so there is nothing to judge."]}, "last_ok": null, "last_error": null};
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fm = (n, d = 0) => n == null || isNaN(n) ? '–' : Number(n).toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d});
@@ -252,18 +252,20 @@ function lineChart(points, o = {}) {
   const id = 'c' + (++chartId);
   if (points.length < 2) return '<div class="empty"><b>The line starts at the first trading cycle</b>It draws itself as the system runs.</div>';
   const W = 900, H = o.h || 260, L = 8, R = 62, T = 14, B = 26;
-  const vs = points.map(p => p.v).concat(o.base != null ? [o.base] : []);
+  const vs = points.map(p => p.v).concat(o.base != null ? [o.base] : []).concat(o.second ? o.second.map(p => p.v) : []);
   let lo = Math.min(...vs), hi = Math.max(...vs); const pad = (hi - lo) * .12 || hi * .002 || 1; lo -= pad; hi += pad;
   const x = i => L + i * (W - L - R) / (points.length - 1), y = v => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
   const path = points.map((p, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(p.v).toFixed(1)).join('');
+  const path2 = o.second ? o.second.map((p, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(p.v).toFixed(1)).join('') : '';
   const last = points[points.length - 1], up = last.v >= (o.base != null ? o.base : points[0].v);
   const col = o.color || (up ? 'var(--gain)' : 'var(--loss)');
   const ticks = [lo + pad, (lo + hi) / 2, hi - pad];
   const grid = ticks.map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--tone)"/><text class="axis" x="${W - R + 8}" y="${y(v) + 4}">${esc(o.fmt ? o.fmt(v) : usd(v))}</text>`).join('');
   const base = o.base != null ? `<line x1="${L}" x2="${W - R}" y1="${y(o.base)}" y2="${y(o.base)}" stroke="var(--ink3)" stroke-dasharray="4 4"/><text class="axis" x="${L}" y="${y(o.base) - 6}">Start ${esc(usd(o.base))}</text>` : '';
   const xl = [0, Math.floor((points.length - 1) / 2), points.length - 1].map((i, k) => `<text class="axis" x="${x(i)}" y="${H - 6}" text-anchor="${k === 0 ? 'start' : k === 2 ? 'end' : 'middle'}">${esc(points[i].l)}</text>`).join('');
-  S.cache[id] = {points, W, H, L, R, T, B, lo, hi, fmt: o.fmt};
+  S.cache[id] = {second: o.second, points, W, H, L, R, T, B, lo, hi, fmt: o.fmt};
   return `<div class="chart" data-chart="${id}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || 'Chart')}">${grid}${base}
+    ${o.second ? `<path d="${path2}" fill="none" stroke="#c9bfff" stroke-width="2.2" stroke-dasharray="6 5" stroke-linecap="round"/>` : ''}
     <path d="${path}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" class="ln"/>
     <line class="xh" y1="${T}" y2="${H - B}" stroke="var(--ink3)" opacity="0"/><circle class="dt" r="5" fill="${col}" stroke="#fff" stroke-width="2" cx="${x(points.length - 1)}" cy="${y(last.v)}"/>
     ${xl}</svg><div class="tip"></div></div>`;
@@ -279,7 +281,7 @@ function bindCharts() {
       const i = Math.max(0, Math.min(c.points.length - 1, Math.round((px - c.L) / (c.W - c.L - c.R) * (c.points.length - 1))));
       const p = c.points[i], X = c.L + i * (c.W - c.L - c.R) / (c.points.length - 1), Y = c.T + (1 - (p.v - c.lo) / (c.hi - c.lo)) * (c.H - c.T - c.B);
       xh.setAttribute('x1', X); xh.setAttribute('x2', X); xh.setAttribute('opacity', .5); dt.setAttribute('cx', X); dt.setAttribute('cy', Y);
-      tip.innerHTML = esc(c.fmt ? c.fmt(p.v) : usd(p.v, 2)) + '<small>' + esc(p.l) + '</small>';
+      tip.innerHTML = esc(c.fmt ? c.fmt(p.v) : usd(p.v, 2)) + (c.second ? ' portfolio · ' + esc(usd(c.second[i].v, 2)) + ' S&amp;P 500' : '') + '<small>' + esc(p.l) + '</small>';
       tip.style.left = (X / c.W * 100) + '%'; tip.style.top = (Y / c.H * 100) + '%'; tip.classList.add('on');
     };
     svg.addEventListener('pointermove', move); svg.addEventListener('pointerdown', move);
@@ -324,6 +326,16 @@ function whyQuiet() {
 
 /* ---------- views ---------- */
 function rangeSeg() { return `<div class="seg" role="group" aria-label="Chart range"><button data-range="all" aria-pressed="${S.range === 'all'}">Since start</button><button data-range="today" aria-pressed="${S.range === 'today'}">Today</button></div>`; }
+function benchTiles() {
+  const pts = D.equity.filter(e => e.spy), b = D.final && D.final.benchmark;
+  if (pts.length < 2 || !b) return `<section class="t la s12"><p class="sentence"><b>Versus the S&amp;P 500.</b> The comparison line appears after the first few trading cycles, so we can show whether the system beats simply holding the market.</p></section>`;
+  const a = pts[0], port = pts.map(e => ({v: e.equity / a.equity * cap(), l: when(e.t)})), spy = pts.map(e => ({v: e.spy / a.spy * cap(), l: when(e.t)}));
+  const ahead = b.alpha >= 0;
+  return `<section class="t dp s7"><header><h2>Portfolio vs the S&amp;P 500</h2><p>Solid: us · dashed: the market</p></header>${lineChart(port, {second: spy, base: cap(), h: 220, color: '#fff', label: 'Portfolio compared with the S&P 500'})}</section>
+  <section class="t ${ahead ? 'pu' : 'la'} s5"><span class="lbl">Are we beating the market?</span><span class="num">${ahead ? 'Yes' : 'Not yet'}</span>
+    <p class="sentence" style="font-size:18px">The portfolio is <b>${pc(b.portfolio_ret)}</b> and the S&amp;P 500 is <b>${pc(b.spy_ret)}</b> since ${esc(when(b.since))} IST. That is <b>${ahead ? 'ahead by' : 'behind by'} ${fm(Math.abs(b.alpha) * 100, 2)} points</b>.</p>
+    <p class="note">A few days is mostly luck, so read this as direction, not proof.</p></section>`;
+}
 function vAnand() {
   const pnl = eq() - cap(), tc = todayChange(), cl = closed(), w = cl.filter(t => t.pnl > 0).length;
   const best = cl.slice().sort((a, b) => b.pnl - a.pnl);
@@ -337,6 +349,7 @@ function vAnand() {
     <div class="t wh s3"><span class="lbl">Win rate</span><span class="num">${cl.length ? fm(w / cl.length * 100) + '%' : '–'}</span><span class="sub">${w} of ${cl.length} closed trades</span></div>
     <button class="t wh s3" data-scroll="hold"><span class="arrow">↓</span><span class="lbl">Open positions</span><span class="num">${open_().length}</span><span class="sub">Jump to holdings</span></button>
     <div class="t la s3"><span class="lbl">Cash available</span><span class="num">${esc(usd(D.live.cash || 0))}</span><span class="sub">${fm((D.live.cash || 0) / eq() * 100)}% of portfolio</span></div>
+    ${benchTiles()}
     <section class="t wh s6" id="hold"><header><h2>What we own today</h2><p>Click a stock for the story</p></header>${holdings()}</section>
     <section class="t la s6"><header><h2>What the system is doing</h2><p>Live log</p></header>${feed(8)}${whyQuiet()}</section>
     ${best.length ? `<section class="t wh s12"><header><h2>Best and worst trades so far</h2></header><div class="tw">${tradeTable(best.filter((_, i, a) => i < 3 || i >= a.length - 3), true)}</div></section>` : ''}
@@ -372,8 +385,8 @@ function tradeTable(list, compact) {
 }
 function vKarthik() {
   const cl = closed(), w = cl.filter(t => t.pnl > 0).length, pnl = eq() - cap(), nov = Object.keys(D.overrides).length;
-  const tabs = [['trades', 'Trades'], ['sources', 'Sources & learning'], ['costs', 'Running cost'], ['rules', 'Rules & inbox'], ['activity', 'Activity']];
-  const body = {trades: tTrades, sources: tSources, costs: tCosts, rules: tRules, activity: tActivity}[S.tab]();
+  const tabs = [['trades', 'Trades'], ['sources', 'Sources & learning'], ['costs', 'Running cost'], ['rules', 'Rules & inbox'], ['activity', 'Activity'], ['report', 'Pilot report']];
+  const body = {trades: tTrades, sources: tSources, costs: tCosts, rules: tRules, activity: tActivity, report: tReport}[S.tab]();
   return `<div class="view">
   <div class="title"><h1>Full picture</h1><p>Every trade, the reason behind it, the news it came from, and what it costs to run.</p></div>
   <div class="bento">
@@ -425,6 +438,24 @@ function tRules() {
     <section class="panel" style="margin-top:16px"><header><h2>Inbox</h2><p>Only mail from the authorised sender is read. Everything else is counted, never stored.</p></header>
     ${D.mail_log.length ? '<table><tbody>' + D.mail_log.slice().reverse().map(m => `<tr><td class="mut">${esc(when(m.at))}</td><td>${esc(m.subject)}</td><td>${esc(m.result)}</td></tr>`).join('') + '</tbody></table>' : '<div class="empty"><b>No emails from the investment head yet</b></div>'}
     <p class="note">${D.ignored_mail_total || 0} other emails ignored so far.</p></section>`;
+}
+function tReport() {
+  const f = D.final; if (!f) return '<div class="t wh"><div class="empty"><b>Report not available yet</b></div></div>';
+  const bm = f.benchmark, ok = f.compliance.filter(c => c.ok).length;
+  const tradeRow = (lbl, t) => t ? `<tr><td>${lbl}</td><td class="tk">${esc(t.ticker)}</td><td class="n ${sg(t.pnl)}">${pc(t.pct)} · ${esc(usd(t.pnl))}</td><td><div class="clip">${esc(t.why)}</div></td></tr>` : '';
+  return `<div class="bento">
+   <section class="t pu s5 r2"><span class="lbl">Pilot result${f.provisional ? ' · provisional until the last session closes' : ''}</span><div class="big" style="font-size:clamp(44px,5vw,72px)">${pc(f.ret)}</div>
+     <span class="delta ${f.pnl > 0 ? 'up' : f.pnl < 0 ? 'dn' : 'flat'}">${esc(usd(f.pnl))}</span>${bm ? `<span class="delta ${bm.alpha >= 0 ? 'up' : 'dn'}">${bm.alpha >= 0 ? '+' : '−'}${fm(Math.abs(bm.alpha) * 100, 2)} pts vs S&amp;P 500</span>` : ''}
+     <p class="sub" style="margin-top:14px">${f.completed} completed trades · ${f.open} open</p></section>
+   <section class="t dp s7 r2"><header><h2>What this means</h2></header><ul class="feed">${f.verdict.map(v => `<li><p>${esc(v)}</p></li>`).join('')}</ul></section>
+   <div class="t la s3"><span class="lbl">Win rate</span><span class="num m">${f.win_rate == null ? '–' : fm(f.win_rate * 100) + '%'}</span><span class="sub">${f.wins} W · ${f.losses} L</span></div>
+   <div class="t wh s3"><span class="lbl">Average win / loss</span><span class="num m"><span class="up">${pc(f.avg_win, 1)}</span> <small>/</small> <span class="dn">${pc(f.avg_loss, 1)}</span></span><span class="sub">${f.profit_factor ? 'Profit factor ' + fm(f.profit_factor, 2) : 'Per closed trade'}</span></div>
+   <div class="t wh s3"><span class="lbl">Cost to run</span><span class="num m">${esc(usd(f.cost_total, 2))}</span><span class="sub">${f.cost_per_trade != null ? esc(usd(f.cost_per_trade, 2)) + ' per trade' : 'No completed trades'}</span></div>
+   <div class="t la s3"><span class="lbl">Rule changes by email</span><span class="num m">${f.rule_changes}</span><span class="sub">all applied or explained</span></div>
+   <section class="t wh s7"><header><h2>Did we follow the committee's rules?</h2><p>${ok} of ${f.compliance.length} met</p></header>
+     <table><tbody>${f.compliance.map(c => `<tr><td><span class="pill ${c.ok ? 'win' : 'loss'}">${c.ok ? 'Met' : 'Not met'}</span></td><td>${esc(c.rule)}</td><td class="mut">${esc(c.detail)}</td></tr>`).join('')}</tbody></table></section>
+   <section class="t la s5"><header><h2>Best and worst call</h2></header>${f.best ? `<table><tbody>${tradeRow('Best', f.best)}${tradeRow('Worst', f.worst)}</tbody></table>` : '<div class="empty"><b>No completed trades yet</b></div>'}</section>
+  </div>`;
 }
 function tActivity() {
   const c = D.cycles.slice().reverse();
@@ -491,7 +522,7 @@ function countUp() {
 function route() {
   const h = location.hash.slice(1).split('/');
   S.view = ['karthik', 'family', 'anand'].includes(h[0]) ? h[0] : 'anand';
-  if (S.view === 'karthik' && ['trades', 'sources', 'costs', 'rules', 'activity'].includes(h[1])) S.tab = h[1];
+  if (S.view === 'karthik' && ['trades', 'sources', 'costs', 'rules', 'activity', 'report'].includes(h[1])) S.tab = h[1];
   if (S.view === 'family' && /^\d+$/.test(h[1] || '') && +h[1] < D.families.length) S.fam = +h[1];
   render(); scrollTo(0, 0);
 }

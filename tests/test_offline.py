@@ -6,7 +6,7 @@ from agent import engine, state as st, config, inbox, report, dashboard, risk, l
 
 class FakeBroker:
     def __init__(s):
-        s.cash, s.pos, s.px, s.orders, s.open = 100000.0, {}, {"AAA": 50.0, "BBB": 20.0, "CCC": 100.0}, {}, True
+        s.cash, s.pos, s.px, s.orders, s.open = 100000.0, {}, {"AAA": 50.0, "BBB": 20.0, "CCC": 100.0, "SPY": 500.0}, {}, True
     def account(s):
         v = sum(q * s.px[k] for k, q in s.pos.items()); return {"equity": str(s.cash + v), "cash": str(s.cash)}
     def positions(s):
@@ -214,5 +214,34 @@ def run2():
     print("ALL OK 2")
 
 
+def run3():
+    """S&P benchmark + final scorecard."""
+    from agent import final
+    s, b = st.new(), FakeBroker()
+    b.px["SPY"] = 500.0
+    t0 = dt.datetime(2026, 12, 16, 15, 0, tzinfo=dt.timezone.utc)
+    fetch = lambda broker, cfg, since: ([item(1, "AAA", now=t0)], [])
+    def screen(items, held, cfg):
+        return [{"item": items[0], "ticker": "AAA", "action": "buy", "confidence": 0.9, "expected_move_pct": 3,
+                 "reason": "Company beat earnings and raised full-year guidance, a classic post-earnings drift setup."}], 0, 0, 0
+    engine.run_cycle(s, b, engine.Deps(fetch, screen, lambda *a: []), t0)
+    b.px["AAA"] = 52.5; b.px["SPY"] = 505.0
+    engine.run_cycle(s, b, engine.Deps(lambda *a: ([], []), screen, lambda *a: []), t0 + dt.timedelta(hours=1))
+    assert all("spy" in e for e in s["equity"]), s["equity"][:2]
+    assert s["trades"][0]["size_pct"] <= 0.10, s["trades"][0]
+    f = final.stats(s, config.DEFAULTS)
+    assert f["benchmark"] and abs(f["benchmark"]["spy_ret"] - 0.01) < 1e-6, f["benchmark"]
+    assert f["completed"] == 1 and f["wins"] == 1 and f["win_rate"] == 1.0
+    ok = lambda prefix: next(c["ok"] for c in f["compliance"] if c["rule"].startswith(prefix))
+    assert ok("Every position") and ok("No stock above") and ok("Account never") and ok("Everything sold"), f["compliance"]
+    assert not ok("At least"), "target should not be met with 1 trade"
+    subj, text, html = final.email(s, config.DEFAULTS)
+    assert "final report" in subj and "S&P 500" in text and "FAIL At least 20" in text, text
+    print(subj)
+    print("benchmark + final scorecard ok")
+    print("ALL OK 3")
+
+
 run()
 run2()
+run3()

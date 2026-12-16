@@ -14,7 +14,7 @@ if os.path.exists(envf):
                 v = v.replace(" ", "")
             os.environ.setdefault(k, v)
 
-from agent import config, state as st, alpaca, news, brain, inbox, engine, report, dashboard, mailer
+from agent import config, state as st, alpaca, news, brain, inbox, engine, report, dashboard, mailer, final
 
 
 def deps():
@@ -34,6 +34,18 @@ def _alert(state, subject, detail):
         pass
 
 
+def _send_final(state, now, force=False):
+    """Final scorecard email: sent once, after the last session of the pilot closes."""
+    if state.get("final_sent") and not force:
+        return
+    cfg = config.effective(state)
+    subj, text, html = final.email(state, cfg)
+    print(subj); print(text)
+    if mailer.configured():
+        mailer.send(subj, text, html)
+        state["final_sent"] = st.iso(now)
+
+
 def main(cmd):
     state = st.load()
     broker = alpaca.Alpaca()
@@ -43,13 +55,18 @@ def main(cmd):
         if cmd == "cycle":
             sm = engine.run_cycle(state, broker, deps(), now)
             print(sm)
+            cfg = config.effective(state)
+            if now.strftime("%Y-%m-%d") == cfg["pilot_end"] and now.strftime("%H:%M") >= "21:00":
+                _send_final(state, now)
+        elif cmd == "final":
+            _send_final(state, now, force=True)
         elif cmd == "report":
             cfg = config.effective(state)
             ev = inbox.process(state, cfg, now.strftime("%Y-%m-%d"))
             state.setdefault("report_events", []).extend(ev)
             cfg = config.effective(state)
             acct, pos = broker.account(), broker.positions()
-            engine.snapshot(state, now, acct, pos)
+            engine.snapshot(state, now, acct, pos, engine.spy_price(broker))
             subj, text, html = report.build(state, cfg, now)
             print(subj); print(text)
             if mailer.configured():

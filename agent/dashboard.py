@@ -1,7 +1,7 @@
 """Static dashboard (GitHub Pages /docs). Three views: Karthik, Family, Mr Anand."""
 from __future__ import annotations
 import json, os
-from . import config
+from . import config, final
 
 DOCS = os.path.join(os.path.dirname(__file__), "..", "docs")
 
@@ -17,7 +17,7 @@ def build_data(state, cfg):
         "rule_log": state["rule_log"], "mail_log": state["mail_log"][-30:], "lessons": state["lessons"][-40:],
         "families": config.FAMILIES, "cycles": state["cycles"][-30:],
         "ignored_mail_total": state.get("ignored_mail_total", 0),
-        "last_ok": state.get("last_ok_at"), "last_error": state.get("last_error"),
+        "final": final.stats(state, cfg), "last_ok": state.get("last_ok_at"), "last_error": state.get("last_error"),
     }
 
 

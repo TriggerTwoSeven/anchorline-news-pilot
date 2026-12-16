@@ -2,7 +2,7 @@ name: trade
 on:
   workflow_dispatch:
     inputs:
-      command: {description: "cycle | report", default: "cycle"}
+      command: {description: "cycle | report | final", default: "cycle"}
   schedule:
     # US market 14:30-21:00 UTC in December (20:00-02:30 IST). Cycle every 30 min, Mon-Fri.
     - cron: "5,35 14-20 * * 1-5"
