@@ -55,6 +55,16 @@ def main(cmd):
     broker = alpaca.Alpaca()
     now = st.utcnow()
     try:
+        if cmd == "inbox":
+            # Light job between market sessions: read mail, apply rule changes, reply. No trading, no snapshot.
+            cfg = config.effective(state)
+            ev = inbox.process(state, cfg, now.strftime("%Y-%m-%d"))
+            state.setdefault("report_events", []).extend(ev)
+            if state.get("mail_alert"):
+                _alert(state, "mail delivery problem", state.pop("mail_alert"))
+            if ev:
+                dashboard.write(state, config.effective(state))
+            return
         state["last_started_at"] = st.iso(now)
         if cmd == "cycle":
             sm = engine.run_cycle(state, broker, deps(), now)
@@ -82,6 +92,8 @@ def main(cmd):
                 report.mark_sent(state, now)
             else:
                 print("(mail not configured: report not sent)")
+        if state.get("mail_alert"):
+            _alert(state, "mail delivery problem", state.pop("mail_alert"))
         state["last_ok_at"] = st.iso()
         state["last_error"] = None
         dashboard.write(state, config.effective(state))

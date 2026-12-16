@@ -3,11 +3,13 @@ from __future__ import annotations
 import os, re
 from . import config, brain, mailer, state as st
 
-AUTH_SENDER = lambda: os.environ.get("KARTHIK_ADDRESS", "squad_1@pg27.mesaschool.co").lower()
+def authorised():
+    """Addresses allowed to change the rules (KARTHIK_ADDRESS, comma-separated; normally just the one in the brief)."""
+    return [a.strip().lower() for a in os.environ.get("KARTHIK_ADDRESS", "squad_1@pg27.mesaschool.co").split(",") if a.strip()]
 
 
 def sender_ok(m):
-    if m["from"] != AUTH_SENDER():
+    if m["from"] not in authorised():
         return False
     a = m.get("auth", "")
     # If Gmail recorded an authentication verdict, a failure means a spoofed From.
@@ -64,7 +66,7 @@ REPLY_PREFIX = "[Anchorline pilot] "
 def _is_automatic(m):
     subj = m["subject"].lower()
     return (m.get("auto", "").strip() not in ("", "no") and any(x in m.get("auto", "") for x in ("auto", "bulk", "junk", "list"))) \
-        or subj.startswith(REPLY_PREFIX.lower()) or "out of office" in subj or "automatic reply" in subj or "delivery status" in subj
+        or subj.startswith(REPLY_PREFIX.lower()) or subj.startswith(("anchorline pilot:", "[test to self]")) or "out of office" in subj or "automatic reply" in subj or "delivery status" in subj
 
 
 def _rules_line(cfg):
@@ -95,11 +97,11 @@ def reply(state, m, cfg, headline, lines):
 
 def process(state, cfg, today):
     """Read inbox; returns list of human-readable events for the next report."""
-    events, ignored = [], 0
+    events, ignored, bounces = [], 0, 0
     if not mailer.configured():
         return ["Inbox not checked: mail credentials not configured."]
     try:
-        msgs = mailer.fetch_recent()
+        msgs = mailer.fetch_recent(4, authorised())
     except Exception as e:
         return ["Inbox check failed: %s" % str(e)[:100]]
     for m in sorted(msgs, key=lambda x: x["date"]):
@@ -107,7 +109,11 @@ def process(state, cfg, today):
             continue
         state["seen_mail"].append(m["id"])
         state["seen_mail"] = state["seen_mail"][-500:]
-        if m["from"] == os.environ.get("MAIL_ADDRESS", "").lower():
+        own = os.environ.get("MAIL_ADDRESS", "").lower()
+        if m["from"] == own and own not in authorised():
+            continue
+        if m["from"].startswith(("mailer-daemon@", "postmaster@")) and re.search(r"delivery status|undeliver|failure|returned|not delivered", m["subject"], re.I):
+            bounces += 1
             continue
         if not sender_ok(m):
             ignored += 1     # never record other senders' addresses or subjects (privacy): count only
@@ -151,6 +157,9 @@ def process(state, cfg, today):
             if parsed.get("unclear"):
                 events.append("Unclear part of '%s': %s" % (m["subject"][:60], parsed["unclear"]))
         state["mail_log"].append(entry)
+    if bounces:
+        events.append("DELIVERY FAILURE: the mail server reported %d bounced message(s). A report may not have reached its recipient." % bounces)
+        state["mail_alert"] = "%d bounced message(s) reported by the mail server" % bounces
     if ignored:
         state["ignored_mail_total"] = state.get("ignored_mail_total", 0) + ignored
         events.append("%d other email(s) ignored (not from the authorised sender; contents not stored)." % ignored)

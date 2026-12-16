@@ -24,11 +24,13 @@ jobs:
         run: |
           stop=$(( $(date -u +%s) + 5*3600 + 20*60 ))
           while [ "$(date -u +%s)" -lt "$stop" ]; do
-            dow=$(date -u +%u); hm=$(date -u +%H%M)
+            dow=$(date -u +%u); hm=$(date -u +%H%M); did=0
             if [ "$dow" -le 5 ]; then
-              if [ "$hm" -ge 1325 ] && [ "$hm" -lt 1425 ]; then gh workflow run trade -R "$GITHUB_REPOSITORY" -f command=report_once || true; fi
-              if [ "$hm" -ge 1430 ] && [ "$hm" -le 2110 ]; then gh workflow run trade -R "$GITHUB_REPOSITORY" -f command=cycle || true; fi
+              if [ "$hm" -ge 1325 ] && [ "$hm" -lt 1425 ]; then gh workflow run trade -R "$GITHUB_REPOSITORY" -f command=report_once || true; did=1; fi
+              if [ "$hm" -ge 1430 ] && [ "$hm" -le 2110 ]; then gh workflow run trade -R "$GITHUB_REPOSITORY" -f command=cycle || true; did=1; fi
             fi
+            # outside trading and report windows: just read the inbox, so instructions get answered within ~30 minutes at any hour
+            if [ "$did" -eq 0 ]; then gh workflow run trade -R "$GITHUB_REPOSITORY" -f command=inbox || true; fi
             sleep 1800
           done
           if [ "$(date -u +%F)" \< "$(date -u -d "$PILOT_END + 1 day" +%F)" ]; then

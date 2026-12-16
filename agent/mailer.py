@@ -31,26 +31,52 @@ def _body(msg):
     return msg.get_payload(decode=True).decode(msg.get_content_charset() or "utf-8", "replace")
 
 
-def fetch_recent(days=4):
-    """Return list of dicts: id, from, subject, body, auth (Authentication-Results header)."""
+_HDR = "(BODY.PEEK[HEADER.FIELDS (MESSAGE-ID FROM SUBJECT DATE AUTHENTICATION-RESULTS AUTO-SUBMITTED PRECEDENCE X-AUTOREPLY)])"
+
+
+def _scan(M, folder, since, only, out, seen):
+    typ, _ = M.select(folder, readonly=True)
+    if typ != "OK":
+        return
+    _, data = M.search(None, "SINCE", since)
+    for num in data[0].split():
+        _, hd = M.fetch(num, _HDR)
+        h = email.message_from_bytes(hd[0][1])
+        mid = h.get("Message-ID", "").strip() or "no-id-%s-%s" % (folder, num.decode())
+        if mid in seen:
+            continue
+        seen.add(mid)
+        frm = parseaddr(h.get("From", ""))[1].lower()
+        subj = str(make_header(decode_header(h.get("Subject", ""))))
+        d = {"id": mid, "from": frm, "subject": "", "body": "", "date": h.get("Date", ""),
+             "auth": h.get("Authentication-Results", "").lower(),
+             "auto": (h.get("Auto-Submitted", "") + " " + h.get("Precedence", "") + " " + h.get("X-Autoreply", "")).lower()}
+        if frm in only:                                   # only the authorised sender's mail is ever downloaded in full
+            _, md = M.fetch(num, "(BODY.PEEK[])")
+            msg = email.message_from_bytes(md[0][1])
+            d.update(subject=subj, body=_body(msg))
+        elif frm.startswith(("mailer-daemon@", "postmaster@")):
+            d["subject"] = subj                           # needed to notice bounced reports
+        out.append(d)
+
+
+def fetch_recent(days=4, only=None):
+    """Return dicts: id, from, subject, body, auth, date, auto. Bodies and subjects are fetched for
+    addresses in `only` (the authorised senders) and bounce notices; everyone else is headers-only."""
     import datetime as dt
+    only = {a.strip().lower() for a in (only or []) if a.strip()}
     since = (dt.date.today() - dt.timedelta(days=days)).strftime("%d-%b-%Y")
     M = imaplib.IMAP4_SSL("imap.gmail.com")
     M.login(os.environ["MAIL_ADDRESS"], os.environ["MAIL_APP_PASSWORD"])
-    M.select("INBOX")
-    _, data = M.search(None, "SINCE", since)
-    out = []
-    for num in data[0].split():
-        _, md = M.fetch(num, "(BODY.PEEK[])")
-        msg = email.message_from_bytes(md[0][1])
-        out.append({
-            "id": msg.get("Message-ID", "").strip() or "no-id-" + num.decode(),
-            "from": parseaddr(msg.get("From", ""))[1].lower(),
-            "subject": str(make_header(decode_header(msg.get("Subject", "")))),
-            "body": _body(msg),
-            "auth": msg.get("Authentication-Results", "").lower(),
-            "date": msg.get("Date", ""),
-            "auto": (msg.get("Auto-Submitted", "") + " " + msg.get("Precedence", "") + " " + msg.get("X-Autoreply", "")).lower(),
-        })
-    M.logout()
+    out, seen = [], set()
+    try:
+        _scan(M, "INBOX", since, only, out, seen)
+        try:
+            spam = []
+            _scan(M, '"[Gmail]/Spam"', since, only, spam, set())
+            out += [x for x in spam if x["from"] in only]         # a real instruction filed under Spam must not be lost
+        except Exception:
+            pass
+    finally:
+        M.logout()
     return out

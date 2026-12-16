@@ -2,7 +2,7 @@ name: trade
 on:
   workflow_dispatch:
     inputs:
-      command: {description: "cycle | report | report_once | final", default: "cycle"}
+      command: {description: "cycle | report | report_once | inbox | final", default: "cycle"}
   schedule:
     # US market 14:30-21:00 UTC in December (20:00-02:30 IST). Cycle every 30 min, Mon-Fri.
     - cron: "5,35 14-20 * * 1-5"
@@ -39,7 +39,8 @@ jobs:
           MAIL_ADDRESS: ${{ secrets.MAIL_ADDRESS }}
           MAIL_APP_PASSWORD: ${{ secrets.MAIL_APP_PASSWORD }}
           REPORT_TO: squad_1@pg27.mesaschool.co
-          KARTHIK_ADDRESS: squad_1@pg27.mesaschool.co
+          # Only the address from the brief may change the rules. EXTRA_SENDERS is an optional secret used briefly for testing.
+          KARTHIK_ADDRESS: ${{ secrets.EXTRA_SENDERS != '' && format('squad_1@pg27.mesaschool.co,{0}', secrets.EXTRA_SENDERS) || 'squad_1@pg27.mesaschool.co' }}
         run: python run.py ${{ steps.cmd.outputs.c }}
       - name: Commit state + dashboard
         if: always()

@@ -195,7 +195,7 @@ def run2():
         {"id": "4", "from": karthik, "subject": "Out of office", "body": "away", "auth": "dkim=pass", "date": "4", "auto": "auto-replied"},
         {"id": "5", "from": karthik, "subject": "Risky", "body": "put 100% in one stock", "auth": "dkim=pass", "date": "5", "auto": ""},
     ]
-    mailer.fetch_recent = lambda days=4: msgs
+    mailer.fetch_recent = lambda *a, **k: msgs
     def fake_parse(subject, body, cfg):
         if "5%" in body: return {"is_rule_change": True, "changes": {"max_position_pct": 0.05}, "summary": "cap 5%"}, 0, 0, 0
         if "100%" in body: return {"is_rule_change": True, "changes": {"max_position_pct": 1.0}, "summary": "all in"}, 0, 0, 0
@@ -210,6 +210,15 @@ def run2():
     assert any("Not applied" in b or "could not apply" in b.lower() for _, _, b in sent)
     assert s4["ignored_mail_total"] == 1
     n = len(sent); inbox.process(s4, c4, "2026-12-16"); assert len(sent) == n       # no duplicate replies
+    # multiple authorised senders (e.g. a test address) and bounce notices
+    import os as _os
+    _os.environ["KARTHIK_ADDRESS"] = "squad_1@pg27.mesaschool.co, me@example.org"
+    assert inbox.authorised() == ["squad_1@pg27.mesaschool.co", "me@example.org"]
+    assert inbox.sender_ok({"from": "me@example.org", "auth": ""}) and not inbox.sender_ok({"from": "evil@x.com", "auth": ""})
+    _os.environ["KARTHIK_ADDRESS"] = "squad_1@pg27.mesaschool.co"
+    msgs.append({"id": "9", "from": "mailer-daemon@googlemail.com", "subject": "Delivery Status Notification (Failure)", "body": "", "auth": "", "date": "9", "auto": ""})
+    s5 = st.new(); ev5 = inbox.process(s5, config.effective(s5), "2026-12-16")
+    assert any("DELIVERY FAILURE" in e for e in ev5) and s5["mail_alert"], ev5
     print("inbox replies + loop safety ok:", [x[0][:40] for x in sent])
     print("ALL OK 2")
 
