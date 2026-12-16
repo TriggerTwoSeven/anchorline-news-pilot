@@ -1,0 +1,36 @@
+name: heartbeat
+# GitHub's own cron is best-effort and can skip runs on a quiet repo. This job is the backup clock:
+# it wakes the trade workflow every 30 minutes during US market hours and once before the open
+# for the daily report, then hands over to a fresh copy of itself before the 6-hour job limit.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */5 * * *"
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: heartbeat
+  cancel-in-progress: false
+jobs:
+  beat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Keep the trading clock running
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PILOT_END: "2026-12-18"
+        run: |
+          stop=$(( $(date -u +%s) + 5*3600 + 20*60 ))
+          while [ "$(date -u +%s)" -lt "$stop" ]; do
+            dow=$(date -u +%u); hm=$(date -u +%H%M)
+            if [ "$dow" -le 5 ]; then
+              if [ "$hm" -ge 1325 ] && [ "$hm" -lt 1425 ]; then gh workflow run trade -R "$GITHUB_REPOSITORY" -f command=report_once || true; fi
+              if [ "$hm" -ge 1430 ] && [ "$hm" -le 2110 ]; then gh workflow run trade -R "$GITHUB_REPOSITORY" -f command=cycle || true; fi
+            fi
+            sleep 1800
+          done
+          if [ "$(date -u +%F)" \< "$(date -u -d "$PILOT_END + 1 day" +%F)" ]; then
+            gh workflow run heartbeat -R "$GITHUB_REPOSITORY" || true
+          fi

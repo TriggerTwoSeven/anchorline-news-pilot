@@ -34,6 +34,10 @@ def _alert(state, subject, detail):
         pass
 
 
+def dt_parse(x):
+    return st.dt.datetime.strptime(x, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=st.dt.timezone.utc)
+
+
 def _send_final(state, now, force=False):
     """Final scorecard email: sent once, after the last session of the pilot closes."""
     if state.get("final_sent") and not force:
@@ -60,7 +64,11 @@ def main(cmd):
                 _send_final(state, now)
         elif cmd == "final":
             _send_final(state, now, force=True)
-        elif cmd == "report":
+        elif cmd in ("report", "report_once"):
+            last = state.get("last_report_at")
+            if cmd == "report_once" and last and (now - dt_parse(last)).total_seconds() < 20 * 3600:
+                print("report already sent in the last 20 hours; skipping")
+                return
             cfg = config.effective(state)
             ev = inbox.process(state, cfg, now.strftime("%Y-%m-%d"))
             state.setdefault("report_events", []).extend(ev)
