@@ -787,14 +787,17 @@ document.addEventListener('keydown', e => {
 addEventListener('hashchange', route);
 
 /* live refresh: pick up new data.json without reloading */
+// Mirrors (e.g. Vercel) are static snapshots, so they read the live data file from the GitHub Pages original.
+const DATA_URL = /github\.io$|^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'data.json' : 'https://triggertwoseven.github.io/anchorline-news-pilot/data.json';
 async function refresh() {
   try {
-    const r = await fetch('data.json?' + Date.now(), {cache: 'no-store'}); if (!r.ok) return;
+    const r = await fetch(DATA_URL + '?' + Date.now(), {cache: 'no-store'}); if (!r.ok) return;
     const n = await r.json();
     if (n.generated !== D.generated) { D = n; if (!$('#drawer').classList.contains('on') && document.activeElement.id !== 'q') render(true); else renderShell(); }
   } catch (_) {}
 }
 setInterval(refresh, 60000);
+if (DATA_URL !== 'data.json') refresh();
 setInterval(renderShell, 30000);
 route();
 </script>
