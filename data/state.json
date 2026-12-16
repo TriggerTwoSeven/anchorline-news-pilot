@@ -1,11 +1,11 @@
 {
  "costs": {
   "2026-12-16": {
-   "calls": 3,
+   "calls": 4,
    "infra_usd": 0.0,
-   "llm_usd": 0.095751,
-   "tokens_in": 13194,
-   "tokens_out": 10128
+   "llm_usd": 0.133504,
+   "tokens_in": 16788,
+   "tokens_out": 14443
   }
  },
  "cycles": [
@@ -73,6 +73,20 @@
     "model judged not tradable": 30
    },
    "sold": 0
+  },
+  {
+   "at": "2026-12-16T15:31:54Z",
+   "bought": 0,
+   "breaker": false,
+   "errors": [],
+   "market_open": true,
+   "scanned": 236,
+   "screened": 30,
+   "skips": {
+    "bid-ask spread too wide": 1,
+    "model judged not tradable": 28
+   },
+   "sold": 0
   }
  ],
  "equity": [
@@ -131,36 +145,48 @@
    "equity": 99971.06,
    "spy": 691.73,
    "t": "2026-12-16T15:14:12Z"
+  },
+  {
+   "cash": 94023.69,
+   "equity": 99955.6,
+   "spy": 690.8,
+   "t": "2026-12-16T15:31:54Z"
+  },
+  {
+   "cash": 94023.69,
+   "equity": 99958.36,
+   "spy": 690.96,
+   "t": "2026-12-16T15:31:54Z"
   }
  ],
- "ignored_mail_total": 30,
+ "ignored_mail_total": 31,
  "last_error": null,
- "last_ok_at": "2026-12-16T15:14:34Z",
+ "last_ok_at": "2026-12-16T15:32:29Z",
  "last_report_at": null,
- "last_started_at": "2026-12-16T15:14:12Z",
+ "last_started_at": "2026-12-16T15:31:54Z",
  "lessons": [],
  "live": {
-  "at": "2026-12-16T15:14:12Z",
+  "at": "2026-12-16T15:31:54Z",
   "cash": 94023.69,
-  "equity": 99971.06,
+  "equity": 99958.36,
   "positions": [
    {
     "avg": 37.29,
-    "pl": -25.5,
-    "plpc": -0.00912,
-    "price": 36.95,
+    "pl": -16.5,
+    "plpc": -0.0059,
+    "price": 37.07,
     "qty": 75.0,
     "symbol": "GLPI",
-    "value": 2771.25
+    "value": 2780.25
    },
    {
     "avg": 794.89,
-    "pl": -3.44,
-    "plpc": -0.00108,
-    "price": 794.03,
+    "pl": -25.14,
+    "plpc": -0.00791,
+    "price": 788.605,
     "qty": 4.0,
     "symbol": "MU",
-    "value": 3176.12
+    "value": 3154.42
    }
   ]
  },
@@ -251,11 +277,13 @@
    "url": "https://www.marketscreener.com/news/scotiabank-adjusts-price-target-on-alliant-energy-to-77-from-73-ce7850dcd98aff27"
   },
   {
-   "dec": "read",
+   "conf": 0.35,
+   "dec": "skip",
    "h": "BofA Securities Adjusts Price Target on Incyte to $169",
    "id": "alp-145521970",
+   "mr": "Trivial $1 price target increase by BofA Securities (from $168 to $169) with an unchanged Buy rating is unlikely to drive a meaningful 1-3 day move.",
    "pub": "2026-12-16T14:32:54Z",
-   "seen": "2026-12-16T15:14:12Z",
+   "seen": "2026-12-16T15:31:54Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "INCY"
@@ -263,11 +291,13 @@
    "url": "https://www.marketscreener.com/news/bofa-securities-adjusts-price-target-on-incyte-to-169-from-168-maintains-buy-rating-ce7850dcd88bf124"
   },
   {
-   "dec": "read",
+   "conf": 0.25,
+   "dec": "skip",
    "h": "UK Regulator Initiates Probe into Planned Intersurgical-Teleflex Deal",
    "id": "alp-145521969",
+   "mr": "UK competition regulator launching a probe into the Intersurgical-Teleflex deal is negative M&A news and we are long-only.",
    "pub": "2026-12-16T14:32:54Z",
-   "seen": "2026-12-16T15:14:12Z",
+   "seen": "2026-12-16T15:31:54Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "TFX"
@@ -275,11 +305,12 @@
    "url": "https://www.marketscreener.com/news/uk-regulator-starts-probing-planned-intersurgical-teleflex-deal-ce7850dfd18cf525"
   },
   {
-   "dec": "read",
+   "dec": "skip",
    "h": "Barclays Adjusts Illumina Price Target to $180 From $200",
    "id": "alp-145521968",
+   "mr": "Not judged worth acting on.",
    "pub": "2026-12-16T14:32:49Z",
-   "seen": "2026-12-16T15:14:12Z",
+   "seen": "2026-12-16T15:31:54Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "ILMN"
@@ -287,11 +318,13 @@
    "url": "https://www.marketscreener.com/news/barclays-adjusts-illumina-price-target-to-180-from-200-ce7850dcd98afe2c"
   },
   {
-   "dec": "read",
+   "conf": 0.35,
+   "dec": "skip",
    "h": "DA Davidson Initiates Park National Corporation at Neutral With $176 Price Target",
    "id": "alp-145521967",
+   "mr": "DA Davidson initiated coverage at Neutral, providing no directional catalyst.",
    "pub": "2026-12-16T14:32:47Z",
-   "seen": "2026-12-16T15:14:12Z",
+   "seen": "2026-12-16T15:31:54Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "PRK"
@@ -299,11 +332,13 @@
    "url": "https://www.marketscreener.com/news/da-davidson-initiates-park-national-corporation-at-neutral-with-176-price-target-ce7850dfd08ef121"
   },
   {
-   "dec": "read",
+   "conf": 0.4,
+   "dec": "skip",
    "h": "Scotiabank Adjusts Price Target on FirstEnergy to $56 From $54",
    "id": "alp-145521965",
+   "mr": "Routine Scotiabank price target bump from $54 to $56 without a rating upgrade or company-specific catalyst.",
    "pub": "2026-12-16T14:32:45Z",
-   "seen": "2026-12-16T15:14:12Z",
+   "seen": "2026-12-16T15:31:54Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "FE"
@@ -311,11 +346,13 @@
    "url": "https://www.marketscreener.com/news/scotiabank-adjusts-price-target-on-firstenergy-to-56-from-54-ce7850dfd08ef027"
   },
   {
-   "dec": "read",
+   "conf": 0.35,
+   "dec": "skip",
    "h": "Conagra Brands Announces New Product Options for Healthy Choice and evol",
    "id": "alp-145521964",
+   "mr": "Routine product line expansion for Healthy Choice and evol is promotional and unlikely to move earnings materially over 1-3 days.",
    "pub": "2026-12-16T14:32:44Z",
-   "seen": "2026-12-16T15:14:12Z",
+   "seen": "2026-12-16T15:31:54Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "CAG"
@@ -323,23 +360,28 @@
    "url": "https://www.prnewswire.com/news-releases/new-year-new-you-conagra-brands-serves-up-convenient-protein-packed-options-for-a-healthier-start-302968274.html"
   },
   {
-   "dec": "read",
+   "conf": 0.57,
+   "dec": "blocked",
    "h": "Cogent Biosciences Says Ekitne Added to NCCN Guidelines as Preferred Second-Line Gastrointestinal Stromal Tumor Treatment",
    "id": "alp-145521963",
+   "mr": "Ekitne was added to NCCN guidelines as a preferred second-line treatment for GIST, a concrete clinical and reimbursement milestone that supports broader physician adoption and short-term institutional buying.",
    "pub": "2026-12-16T14:32:43Z",
-   "seen": "2026-12-16T15:14:12Z",
+   "seen": "2026-12-16T15:31:54Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "COGT"
    ],
-   "url": "https://www.marketscreener.com/news/cogent-biosciences-says-ekitne-added-to-nccn-guidelines-as-preferred-second-line-gastrointestinal-st-ce7850dcd88bf026"
+   "url": "https://www.marketscreener.com/news/cogent-biosciences-says-ekitne-added-to-nccn-guidelines-as-preferred-second-line-gastrointestinal-st-ce7850dcd88bf026",
+   "why": "bid-ask spread too wide"
   },
   {
-   "dec": "read",
+   "conf": 0.4,
+   "dec": "skip",
    "h": "Scotiabank Adjusts CMS Energy Price Target to $82 From $78",
    "id": "alp-145521962",
+   "mr": "Routine Scotiabank utility price target adjustment from $78 to $82 without an upgrade or fundamental news.",
    "pub": "2026-12-16T14:32:43Z",
-   "seen": "2026-12-16T15:14:12Z",
+   "seen": "2026-12-16T15:31:54Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "CMS"
@@ -347,11 +389,13 @@
    "url": "https://www.marketscreener.com/news/scotiabank-adjusts-cms-energy-price-target-to-82-from-78-ce7850dfd080f526"
   },
   {
-   "dec": "read",
+   "conf": 0.35,
+   "dec": "skip",
    "h": "Joby Aviation Subsidiary Blade, Tropic Ocean to Offer Miami-Palm Beach Seaplane Service",
    "id": "alp-145521960",
+   "mr": "Minor route partnership between subsidiary Blade and Tropic Ocean Airways is promotional with unclear near-term financial impact.",
    "pub": "2026-12-16T14:32:40Z",
-   "seen": "2026-12-16T15:14:12Z",
+   "seen": "2026-12-16T15:31:54Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "JOBY"
@@ -359,11 +403,13 @@
    "url": "https://www.marketscreener.com/news/joby-aviation-subsidiary-blade-tropic-ocean-to-offer-miami-palm-beach-seaplane-service-ce7850dcd98ef025"
   },
   {
-   "dec": "read",
+   "conf": 0.3,
+   "dec": "skip",
    "h": "Scotiabank Adjusts VICI Properties Price Target to $25 From $26",
    "id": "alp-145521959",
+   "mr": "Scotiabank trimmed its price target from $26 to $25, offering no bullish catalyst.",
    "pub": "2026-12-16T14:32:38Z",
-   "seen": "2026-12-16T15:14:12Z",
+   "seen": "2026-12-16T15:31:54Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "VICI"
@@ -371,11 +417,13 @@
    "url": "https://www.marketscreener.com/news/scotiabank-adjusts-vici-properties-price-target-to-25-from-26-ce7850dfd081f724"
   },
   {
-   "dec": "read",
+   "conf": 0.25,
+   "dec": "skip",
    "h": "Morgan Stanley Adjusts Northrop Grumman Price Target to $627 From $765",
    "id": "alp-145521958",
+   "mr": "Morgan Stanley cut its price target sharply from $765 to $627 despite keeping an Overweight rating, creating negative overhang.",
    "pub": "2026-12-16T14:32:37Z",
-   "seen": "2026-12-16T15:14:12Z",
+   "seen": "2026-12-16T15:31:54Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "NOC"
@@ -383,11 +431,13 @@
    "url": "https://www.marketscreener.com/news/morgan-stanley-adjusts-northrop-grumman-price-target-to-627-from-765-maintains-overweight-rating-ce7850dcd888f321"
   },
   {
-   "dec": "read",
+   "conf": 0.35,
+   "dec": "skip",
    "h": "Cohen & Steers Closed-End Funds Declare Distributions for January, February and March 2027",
    "id": "alp-145521957",
+   "mr": "Routine Q1 2027 distribution announcements for closed-end funds are expected and do not provide a catalyst for CNS shares.",
    "pub": "2026-12-16T14:32:37Z",
-   "seen": "2026-12-16T15:14:12Z",
+   "seen": "2026-12-16T15:31:54Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "CNS"
@@ -395,11 +445,13 @@
    "url": "https://www.avanza.se/hall-koll/nyheter.html?a=%2Ftelegram%2Favanza%2F8_98b82a61-57d1-4d51-aa1f-29c5a6f7ffc4"
   },
   {
-   "dec": "read",
+   "conf": 0.45,
+   "dec": "skip",
    "h": "Scotiabank Adjusts Sempra Price Target to $98 From $83",
    "id": "alp-145521955",
+   "mr": "Scotiabank raised its price target from $83 to $98 as part of broad utility target updates, but lacks an upgrade or current price context to confirm upside.",
    "pub": "2026-12-16T14:32:35Z",
-   "seen": "2026-12-16T15:14:12Z",
+   "seen": "2026-12-16T15:31:54Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "SRE"
@@ -407,11 +459,13 @@
    "url": "https://www.marketscreener.com/news/scotiabank-adjusts-sempra-price-target-to-98-from-83-ce7850dfd081f52c"
   },
   {
-   "dec": "read",
+   "conf": 0.3,
+   "dec": "skip",
    "h": "FTI Consulting Releases 2027 U.S. Healthcare & Life Sciences Industry Outlook",
    "id": "alp-145521954",
+   "mr": "Annual industry outlook report is promotional thought leadership with no financial impact.",
    "pub": "2026-12-16T14:32:35Z",
-   "seen": "2026-12-16T15:14:12Z",
+   "seen": "2026-12-16T15:31:54Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "FCN"
@@ -419,11 +473,13 @@
    "url": "https://www.fticonsulting.com/about/newsroom/press-releases/fti-consulting-survey-finds-healthcare-and-life-sciences-leaders-optimistic-about-company-performanc"
   },
   {
-   "dec": "read",
+   "conf": 0.45,
+   "dec": "skip",
    "h": "TeraWulf Completes 168 MW AI Data Center Expansion at Lake Mariner",
    "id": "alp-145521953",
+   "mr": "Completion of the 168 MW Lake Mariner AI data center is an operational milestone, but prior construction announcements likely leave much of this priced in.",
    "pub": "2026-12-16T14:32:34Z",
-   "seen": "2026-12-16T15:14:12Z",
+   "seen": "2026-12-16T15:31:54Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "WULF"
@@ -431,11 +487,13 @@
    "url": "https://www.marketscreener.com/news/terawulf-completes-168-mw-ai-data-center-at-lake-mariner-ce7850dcd980fe20"
   },
   {
-   "dec": "read",
+   "conf": 0.45,
+   "dec": "skip",
    "h": "Mizuho Initiates Coverage on AppLovin With Outperform Rating",
    "id": "alp-145521951",
+   "mr": "Mizuho initiated at Outperform with a $550 target, but without a current stock price reference it is ambiguous how much upside the target implies.",
    "pub": "2026-12-16T14:32:34Z",
-   "seen": "2026-12-16T15:14:12Z",
+   "seen": "2026-12-16T15:31:54Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "APP"
@@ -443,11 +501,13 @@
    "url": "https://www.marketscreener.com/news/mizuho-initiates-applovin-at-outperform-with-550-price-target-ce7850dfd08ef122"
   },
   {
-   "dec": "read",
+   "conf": 0.4,
+   "dec": "skip",
    "h": "Scotiabank Adjusts CenterPoint Energy Price Target to $49 From $46",
    "id": "alp-145521950",
+   "mr": "Routine Scotiabank price target increase from $46 to $49 without a rating change or company catalyst.",
    "pub": "2026-12-16T14:32:33Z",
-   "seen": "2026-12-16T15:14:12Z",
+   "seen": "2026-12-16T15:31:54Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "CNP"
@@ -455,11 +515,13 @@
    "url": "https://www.marketscreener.com/news/scotiabank-adjusts-centerpoint-energy-price-target-to-49-from-46-ce7850dfd080f724"
   },
   {
-   "dec": "read",
+   "conf": 0.2,
+   "dec": "skip",
    "h": "Bernstein Adjusts Price Target on Sandisk Corporation to $160 From $375",
    "id": "alp-145521949",
+   "mr": "Bernstein slashed its price target from $375 to $160, a major negative analyst revision.",
    "pub": "2026-12-16T14:32:33Z",
-   "seen": "2026-12-16T15:14:12Z",
+   "seen": "2026-12-16T15:31:54Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "SNDK"
@@ -467,11 +529,13 @@
    "url": "https://www.marketscreener.com/news/bernstein-adjusts-price-target-on-sandisk-corporation-to-160-from-375-ce7850dcd98df326"
   },
   {
-   "dec": "read",
+   "conf": 0.42,
+   "dec": "skip",
    "h": "Scotiabank Adjusts PPL Corporation Price Target to $41 From $36",
    "id": "alp-145521948",
+   "mr": "Routine Scotiabank utility price target update from $36 to $41 without a rating upgrade or concrete company catalyst.",
    "pub": "2026-12-16T14:32:31Z",
-   "seen": "2026-12-16T15:14:12Z",
+   "seen": "2026-12-16T15:31:54Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "PPL"
@@ -479,11 +543,13 @@
    "url": "https://www.marketscreener.com/news/scotiabank-adjusts-ppl-price-target-to-41-from-36-ce7850dfd081f523"
   },
   {
-   "dec": "read",
+   "conf": 0.35,
+   "dec": "skip",
    "h": "Ladenburg Thalmann Initiates Coverage of Xcel Energy",
    "id": "alp-145521947",
+   "mr": "Ladenburg Thalmann initiated coverage at Neutral, offering no actionable catalyst.",
    "pub": "2026-12-16T14:32:30Z",
-   "seen": "2026-12-16T15:14:12Z",
+   "seen": "2026-12-16T15:31:54Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "XEL"
@@ -491,11 +557,13 @@
    "url": "https://www.marketscreener.com/news/ladenburg-thalmann-initiates-xcel-energy-at-neutral-with-77-50-price-target-ce7850dfd08ef127"
   },
   {
-   "dec": "read",
+   "conf": 0.4,
+   "dec": "skip",
    "h": "Gentex Launches Electronics Manufacturing Services Business Unit",
    "id": "alp-145521946",
+   "mr": "Launch of a new EMS business unit is an early-stage strategic announcement without quantified revenue or contract commitments.",
    "pub": "2026-12-16T14:32:30Z",
-   "seen": "2026-12-16T15:14:12Z",
+   "seen": "2026-12-16T15:31:54Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "GNTX"
@@ -503,11 +571,13 @@
    "url": "https://newsroom.notified.com/news/459447/gentex-launches-gentex-electronics-manufactur"
   },
   {
-   "dec": "read",
+   "conf": 0.38,
+   "dec": "skip",
    "h": "Adobe Launches New Tools for Personal AI Agent Engagement",
    "id": "alp-145521945",
+   "mr": "Routine product feature launch for AI agent engagement lacks near-term financial guidance or catalyst strength.",
    "pub": "2026-12-16T14:32:30Z",
-   "seen": "2026-12-16T15:14:12Z",
+   "seen": "2026-12-16T15:31:54Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "ADBE"
@@ -515,11 +585,13 @@
    "url": "https://www.marketscreener.com/news/adobe-unveils-new-tools-to-help-brands-engage-personal-ai-agents-ce7850dcd88dfe22"
   },
   {
-   "dec": "read",
+   "conf": 0.4,
+   "dec": "skip",
    "h": "Barclays Adjusts Labcorp Price Target to $400 From $380",
    "id": "alp-145521944",
+   "mr": "Modest Barclays price target raise from $380 to $400 without an upgrade is unlikely to drive a 1-3 day trade.",
    "pub": "2026-12-16T14:32:30Z",
-   "seen": "2026-12-16T15:14:12Z",
+   "seen": "2026-12-16T15:31:54Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "LH"
@@ -527,11 +599,13 @@
    "url": "https://www.marketscreener.com/news/barclays-adjusts-labcorp-price-target-to-400-from-380-ce7850dcd98df627"
   },
   {
-   "dec": "read",
+   "conf": 0.35,
+   "dec": "skip",
    "h": "Deutsche Bank Trims Price Target on PPG Industries to $134 From $135",
    "id": "alp-145521943",
+   "mr": "Negligible $1 price target trim by Deutsche Bank from $135 to $134 is a non-event.",
    "pub": "2026-12-16T14:32:29Z",
-   "seen": "2026-12-16T15:14:12Z",
+   "seen": "2026-12-16T15:31:54Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "PPG"
@@ -539,11 +613,13 @@
    "url": "https://www.marketscreener.com/news/deutsche-bank-trims-price-target-on-ppg-industries-to-134-from-135-keeps-buy-rating-ce7850dfd081f421"
   },
   {
-   "dec": "read",
+   "conf": 0.3,
+   "dec": "skip",
    "h": "Barclays Adjusts Revvity Price Target to $165 From $175",
    "id": "alp-145521942",
+   "mr": "Barclays lowered its price target from $175 to $165, a mild negative revision.",
    "pub": "2026-12-16T14:32:29Z",
-   "seen": "2026-12-16T15:14:12Z",
+   "seen": "2026-12-16T15:31:54Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "RVTY"
@@ -551,11 +627,13 @@
    "url": "https://www.marketscreener.com/news/barclays-adjusts-revvity-price-target-to-165-from-175-ce7850dcd98df625"
   },
   {
-   "dec": "read",
+   "conf": 0.42,
+   "dec": "skip",
    "h": "Scotiabank Adjusts Price Target on Eversource Energy to $68 From $59",
    "id": "alp-145521940",
+   "mr": "Routine Scotiabank price target increase from $59 to $68 without an explicit rating upgrade or company news.",
    "pub": "2026-12-16T14:32:29Z",
-   "seen": "2026-12-16T15:14:12Z",
+   "seen": "2026-12-16T15:31:54Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "ES"
@@ -563,11 +641,13 @@
    "url": "https://www.marketscreener.com/news/scotiabank-adjusts-price-target-on-eversource-energy-to-68-from-59-ce7850dfd081fe2c"
   },
   {
-   "dec": "read",
+   "conf": 0.35,
+   "dec": "skip",
    "h": "Scotiabank Adjusts Price Target on Regency Centers to $82 From $81",
    "id": "alp-145521938",
+   "mr": "Trivial $1 price target increase by Scotiabank from $81 to $82 while maintaining Buy is a non-event.",
    "pub": "2026-12-16T14:32:27Z",
-   "seen": "2026-12-16T15:14:12Z",
+   "seen": "2026-12-16T15:31:54Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "REG"
@@ -575,11 +655,13 @@
    "url": "https://www.marketscreener.com/news/scotiabank-adjusts-price-target-on-regency-centers-to-82-from-81-ce7850dfd080f525"
   },
   {
-   "dec": "read",
+   "conf": 0.35,
+   "dec": "skip",
    "h": "Scotiabank Adjusts Price Target on Federal Realty Investment Trust",
    "id": "alp-145521937",
+   "mr": "Small Scotiabank price target bump from $126 to $129 without a rating change is not a tradable catalyst.",
    "pub": "2026-12-16T14:32:27Z",
-   "seen": "2026-12-16T15:14:12Z",
+   "seen": "2026-12-16T15:31:54Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "FRT"
@@ -587,11 +669,13 @@
    "url": "https://www.marketscreener.com/news/scotiabank-adjusts-price-target-on-federal-realty-investment-trust-to-129-from-126-ce7850dfd080f32d"
   },
   {
-   "dec": "read",
+   "conf": 0.3,
+   "dec": "skip",
    "h": "Executive Appointment at T2S Involving Intuitive Machines Subsidiary",
    "id": "alp-145521936",
+   "mr": "Departure of an executive from a subsidiary to another firm is minor/negative personnel news.",
    "pub": "2026-12-16T14:32:27Z",
-   "seen": "2026-12-16T15:14:12Z",
+   "seen": "2026-12-16T15:31:54Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "LUNR"
@@ -603,7 +687,7 @@
    "h": "BOXABL Inc. Launches BOXABL Rewards Program",
    "id": "alp-145521935",
    "pub": "2026-12-16T14:32:26Z",
-   "seen": "2026-12-16T15:14:12Z",
+   "seen": "2026-12-16T15:31:54Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "FGMC"
@@ -611,16 +695,366 @@
    "url": "https://www.finanznachrichten.de/nachrichten-2026-12/70403686-5-things-to-know-about-boxabl-s-new-rewards-program-011.htm"
   },
   {
-   "dec": "read",
+   "conf": 0.2,
+   "dec": "skip",
    "h": "Mizuho Initiates Coverage of The Trade Desk with Underperform Rating",
    "id": "alp-145521934",
+   "mr": "Mizuho initiated coverage with an Underperform rating and $12 target, which is bearish and not held.",
    "pub": "2026-12-16T14:32:26Z",
-   "seen": "2026-12-16T15:14:12Z",
+   "seen": "2026-12-16T15:31:54Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "TTD"
    ],
    "url": "https://www.marketscreener.com/news/mizuho-initiates-trade-desk-at-underperform-with-12-price-target-ce7850dfd08ef124"
+  },
+  {
+   "dec": "read",
+   "h": "California Resources Corporation Announces January Investor Conference Participation",
+   "id": "alp-145521933",
+   "pub": "2026-12-16T14:32:26Z",
+   "seen": "2026-12-16T15:31:54Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "CRC"
+   ],
+   "url": "https://www.morningstar.com/news/globe-newswire/9896992/california-resources-corporation-announces-january-investor-conference-participation"
+  },
+  {
+   "dec": "read",
+   "h": "Neogen Corporation to Participate in 45th Annual J.P. Morgan Healthcare Conference",
+   "id": "alp-145521932",
+   "pub": "2026-12-16T14:32:26Z",
+   "seen": "2026-12-16T15:31:54Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "NEOG"
+   ],
+   "url": "https://www.businesswire.com/newsroom/industry/retail"
+  },
+  {
+   "dec": "read",
+   "h": "Deutsche Bank Trims Price Target on Praxis Precision Medicines",
+   "id": "alp-145521931",
+   "pub": "2026-12-16T14:32:26Z",
+   "seen": "2026-12-16T15:31:54Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "PRAX"
+   ],
+   "url": "https://www.marketscreener.com/news/deutsche-bank-trims-price-target-on-praxis-precision-medicines-to-467-from-483-keeps-buy-rating-ce7850dfd081f326"
+  },
+  {
+   "dec": "read",
+   "h": "Scotiabank Adjusts Price Target on Exelon to $47 From $44",
+   "id": "alp-145521929",
+   "pub": "2026-12-16T14:32:24Z",
+   "seen": "2026-12-16T15:31:54Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "EXC"
+   ],
+   "url": "https://www.marketscreener.com/news/scotiabank-adjusts-price-target-on-exelon-to-47-from-44-ce7850dcd98afe26"
+  },
+  {
+   "dec": "read",
+   "h": "Intact Financial Corporation Announces Ex-Dividend Date for Class A Series 5 Shares",
+   "id": "alp-145521928",
+   "pub": "2026-12-16T14:32:24Z",
+   "seen": "2026-12-16T15:31:54Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "IFC"
+   ],
+   "url": "https://www.moomoo.com/hant/news/post/1007703284/intact-financial-corporation-non-cum-shares-class-a-series-5"
+  },
+  {
+   "dec": "read",
+   "h": "Intact Insurance Launches Climate Risk Assessment Feature",
+   "id": "alp-145521927",
+   "pub": "2026-12-16T14:32:24Z",
+   "seen": "2026-12-16T15:31:54Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "IFC"
+   ],
+   "url": "https://www.newswire.ca/news-releases/know-your-home-s-risks-intact-insurance-adds-new-climate-risk-assessment-feature-to-its-app-to-help-canadians-prepare-for-extreme-weather-839747193.html"
+  },
+  {
+   "dec": "read",
+   "h": "Evercore ISI Adjusts Price Target on Marathon Petroleum to $390 From $420",
+   "id": "alp-145521926",
+   "pub": "2026-12-16T14:32:23Z",
+   "seen": "2026-12-16T15:31:54Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "MPC"
+   ],
+   "url": "https://www.marketscreener.com/news/evercore-isi-adjusts-price-target-on-marathon-petroleum-to-390-from-420-ce7850dfd08cf524"
+  },
+  {
+   "dec": "read",
+   "h": "Scotiabank Adjusts WEC Energy Group Price Target",
+   "id": "alp-145521925",
+   "pub": "2026-12-16T14:32:23Z",
+   "seen": "2026-12-16T15:31:54Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "WEC"
+   ],
+   "url": "https://www.marketscreener.com/news/scotiabank-adjusts-wec-energy-price-target-to-136-from-128-ce7850dfd08cf22c"
+  },
+  {
+   "dec": "read",
+   "h": "Stagwell's HarrisQuest Launches AI Visibility Tool",
+   "id": "alp-145521924",
+   "pub": "2026-12-16T14:32:23Z",
+   "seen": "2026-12-16T15:31:54Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "STGW"
+   ],
+   "url": "https://www.finanznachrichten.de/nachrichten-2026-12/70403061-stagwell-harrisquest-launches-ai-visibility-showing-where-chatgpt-gemini-and-claude-disagree-with-consumers-about-brands-200.htm"
+  },
+  {
+   "dec": "read",
+   "h": "Truist Securities Adjusts Price Target on Doximity",
+   "id": "alp-145521922",
+   "pub": "2026-12-16T14:32:23Z",
+   "seen": "2026-12-16T15:31:54Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "TFC"
+   ],
+   "url": "https://www.marketscreener.com/news/truist-adjusts-price-target-on-doximity-to-25-from-24-maintains-hold-rating-ce7850dfd18bf026"
+  },
+  {
+   "dec": "read",
+   "h": "Truist Reduces Price Target on Nebius Group",
+   "id": "alp-145521921",
+   "pub": "2026-12-16T14:32:23Z",
+   "seen": "2026-12-16T15:31:54Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "TFC"
+   ],
+   "url": "https://www.barchart.com/story/news/9307870/nebius-stock-has-plunged-70-this-a-golden-buying-opportunity-with-180-upside-ahead"
+  },
+  {
+   "dec": "read",
+   "h": "Hamilton Lane SCOPE Tokenized Feeder Fund Integrates with Injective Network",
+   "id": "alp-145521917",
+   "pub": "2026-12-16T14:32:22Z",
+   "seen": "2026-12-16T15:31:54Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "HLNE"
+   ],
+   "url": "https://www.prnewswire.com/news-releases/securitize-launches-three-institutional-tokenized-funds-on-injective-302968578.html"
+  },
+  {
+   "dec": "read",
+   "h": "Scotiabank Adjusts Price Target on DTE Energy to $159 From $140",
+   "id": "alp-145521913",
+   "pub": "2026-12-16T14:32:21Z",
+   "seen": "2026-12-16T15:31:54Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "DTE"
+   ],
+   "url": "https://www.marketscreener.com/news/scotiabank-adjusts-price-target-on-dte-energy-to-159-from-140-ce7850dcd98af02d"
+  },
+  {
+   "dec": "read",
+   "h": "Enphase Energy Launches AI Assistant for Installers",
+   "id": "alp-145521912",
+   "pub": "2026-12-16T14:32:20Z",
+   "seen": "2026-12-16T15:31:54Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "ENPH"
+   ],
+   "url": "https://www.globenewswire.com/news-release/2026/12/16/3422539/20176/en/enphase-energy-advances-ai-powered-customer-support-and-expands-enphase-care.html"
+  },
+  {
+   "dec": "read",
+   "h": "Robert Half Releases Survey on 2027 Job Search Trends",
+   "id": "alp-145521911",
+   "pub": "2026-12-16T14:32:20Z",
+   "seen": "2026-12-16T15:31:54Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "RHI"
+   ],
+   "url": "https://www.prnewswire.com/news-releases/robert-half-survey-nearly-4-in-10-professionals-plan-to-look-for-a-new-job-in-the-first-half-of-2027-302969265.html"
+  },
+  {
+   "dec": "read",
+   "h": "QuantumCT Enters Into $15 Million Purchase Agreement for D-Wave Gate-Model Quantum Computer",
+   "id": "alp-145521910",
+   "pub": "2026-12-16T14:32:19Z",
+   "seen": "2026-12-16T15:31:54Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "QBTS"
+   ],
+   "url": "https://www.businesswire.com/newsroom/industry/technology/semiconductor"
+  },
+  {
+   "dec": "read",
+   "h": "Wells Fargo Adjusts Price Target on General Mills to $30",
+   "id": "alp-145521907",
+   "pub": "2026-12-16T14:32:18Z",
+   "seen": "2026-12-16T15:31:54Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "GIS"
+   ],
+   "url": "https://www.marketscreener.com/news/wells-fargo-adjusts-price-target-on-general-mills-to-30-from-33-ce7850dfd08ff723"
+  },
+  {
+   "dec": "read",
+   "h": "CIBC Initiates Coverage on Aritzia with Outperform Rating",
+   "id": "alp-145521906",
+   "pub": "2026-12-16T14:32:17Z",
+   "seen": "2026-12-16T15:31:54Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "ATZ"
+   ],
+   "url": "https://www.moomoo.com/hans/news/post/1007784973"
+  },
+  {
+   "dec": "read",
+   "h": "Deutsche Bank Lowers Price Target on Dow Inc. to $28",
+   "id": "alp-145521905",
+   "pub": "2026-12-16T14:32:17Z",
+   "seen": "2026-12-16T15:31:54Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "DOW"
+   ],
+   "url": "https://www.marketscreener.com/news/deutsche-bank-lowers-price-target-on-dow-to-28-from-33-keeps-hold-rating-ce7850dfd08ef226"
+  },
+  {
+   "dec": "read",
+   "h": "Brink's CEO Discusses Digital Innovation and Cash Protection",
+   "id": "alp-145521903",
+   "pub": "2026-12-16T14:32:16Z",
+   "seen": "2026-12-16T15:31:54Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "BCO"
+   ],
+   "url": "https://www.globenewswire.com/news-release/2026/12/16/3422650/0/en/payment-choice-coalition-applauds-european-agreement-protecting-cash-payments.html"
+  },
+  {
+   "dec": "read",
+   "h": "General Motors to Support 17 Affordable Housing Developments with $210 Million Investment",
+   "id": "alp-145521902",
+   "pub": "2026-12-16T14:32:15Z",
+   "seen": "2026-12-16T15:31:54Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "GM"
+   ],
+   "url": "https://www.avanza.se/hall-koll/nyheter.html?a=%2Ftelegram%2Favanza%2F8_98b82a61-57d1-4d51-aa1f-29c5a6f7ffc4"
+  },
+  {
+   "dec": "read",
+   "h": "Fervo Energy Secures $4.8 Billion Conditional Commitment from the U.S. Department of Energy",
+   "id": "alp-145521901",
+   "pub": "2026-12-16T14:32:15Z",
+   "seen": "2026-12-16T15:31:54Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "FRVO"
+   ],
+   "url": "https://www.globenewswire.com/news-release/2026/12/16/3422659/0/en/fervo-energy-secures-4-8-billion-conditional-commitment-from-the-u-s-department-of-energy-to-fund-1-gw-expansion-at-cape-station.html"
+  },
+  {
+   "dec": "read",
+   "h": "Mercury Insurance Partners with NSF NCAR and NASA for Wildfire Risk Modeling",
+   "id": "alp-145521900",
+   "pub": "2026-12-16T14:32:14Z",
+   "seen": "2026-12-16T15:31:54Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "MCY"
+   ],
+   "url": "https://www.prnewswire.com/news-releases/accurately-estimating-wildfire-risk-302968653.html"
+  },
+  {
+   "dec": "read",
+   "h": "Monster Energy Announces AYYBO as Headliner for Spring 2027 Up & Up Festival",
+   "id": "alp-145521897",
+   "pub": "2026-12-16T14:32:12Z",
+   "seen": "2026-12-16T15:31:54Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "MNST"
+   ],
+   "url": "https://www.bevnet.com/pr/2026/12/16/monster-energy-up--up-festival-announces-ayybo-as-headliner-for-spring-2027-national-college-tour"
+  },
+  {
+   "dec": "read",
+   "h": "Scotiabank Adjusts Welltower Price Target to $278 From $251",
+   "id": "alp-145521895",
+   "pub": "2026-12-16T14:32:11Z",
+   "seen": "2026-12-16T15:31:54Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "WELL"
+   ],
+   "url": "https://www.marketscreener.com/news/scotiabank-adjusts-welltower-price-target-to-278-from-251-ce7850dfd081f72d"
+  },
+  {
+   "dec": "read",
+   "h": "JPMorgan Chase Leads $4 Billion Funding Round for Databricks",
+   "id": "alp-145521894",
+   "pub": "2026-12-16T14:32:11Z",
+   "seen": "2026-12-16T15:31:54Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "JPM"
+   ],
+   "url": "https://www.marketscreener.com/news/tpg-jpmorgan-t-rowe-price-lead-4-billion-funding-round-for-databricks-ce7850dcd98ef62d"
+  },
+  {
+   "dec": "read",
+   "h": "JPMorgan Chase Updates Analyst Rating for EssilorLuxottica",
+   "id": "alp-145521893",
+   "pub": "2026-12-16T14:32:11Z",
+   "seen": "2026-12-16T15:31:54Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "JPM"
+   ],
+   "url": "https://www.finanzen.at/nachrichten/aktien/analyse-flash-jpmorgan-senkt-essilorluxottica-ziel-auf-280-euro-overweight-1036843404"
+  },
+  {
+   "dec": "read",
+   "h": "Barclays Adjusts Quest Diagnostics Price Target",
+   "id": "alp-145521892",
+   "pub": "2026-12-16T14:32:10Z",
+   "seen": "2026-12-16T15:31:54Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "DGX"
+   ],
+   "url": "https://www.marketscreener.com/news/barclays-adjusts-quest-diagnostics-price-target-to-290-from-260-ce7850dcd98aff2d"
+  },
+  {
+   "dec": "read",
+   "h": "Baird Adjusts Price Target on Williams-Sonoma to $220 From $255",
+   "id": "alp-145521891",
+   "pub": "2026-12-16T14:32:10Z",
+   "seen": "2026-12-16T15:31:54Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "WSM"
+   ],
+   "url": "https://www.marketscreener.com/news/baird-adjusts-price-target-on-williams-sonoma-to-220-from-255-ce7850dcd88df12d"
   },
   {
    "conf": 0.45,
@@ -635,6 +1069,18 @@
     "SMMT"
    ],
    "url": "https://www.moomoo.com/ja/news/post/1007782952/citi-maintains-summit-therapeutics-smmtus-with-buy-rating-raises-target"
+  },
+  {
+   "dec": "read",
+   "h": "Sphere Entertainment and NBCUniversal Announce Plans for New Sphere Venue in Orlando",
+   "id": "alp-145521890",
+   "pub": "2026-12-16T14:32:09Z",
+   "seen": "2026-12-16T15:31:54Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "SPHR"
+   ],
+   "url": "https://wjno.iheart.com/content/2026-12-16-sphere-and-nbcuniversal-plan-new-venue-in-orlando/"
   },
   {
    "conf": 0.3,
@@ -922,7 +1368,7 @@
    "h": "8-K - Nu-Med Plus, Inc.",
    "id": "sec-3cd039dd5cc98f4f",
    "pub": "2026-12-16T09:03:43-05:00",
-   "seen": "2026-12-16T15:14:12Z",
+   "seen": "2026-12-16T15:31:54Z",
    "src": "sec:8-k",
    "tk": [
     "NUMD"
@@ -1032,7 +1478,7 @@
    "h": "8-K - XCF Global, Inc.",
    "id": "sec-1f711fe12565b7a1",
    "pub": "2026-12-16T08:00:37-05:00",
-   "seen": "2026-12-16T15:14:12Z",
+   "seen": "2026-12-16T15:31:54Z",
    "src": "sec:8-k",
    "tk": [
     "SAFX"
@@ -1100,7 +1546,7 @@
    "h": "8-K - SideChannel, Inc.",
    "id": "sec-e3f2fb14ad79f71d",
    "pub": "2026-12-16T07:30:30-05:00",
-   "seen": "2026-12-16T15:14:12Z",
+   "seen": "2026-12-16T15:31:54Z",
    "src": "sec:8-k",
    "tk": [
     "SDCH"
@@ -1280,7 +1726,7 @@
    "h": "8-K - Vaxart, Inc.",
    "id": "sec-3110bcd1ee2713f8",
    "pub": "2026-12-16T06:01:05-05:00",
-   "seen": "2026-12-16T15:14:12Z",
+   "seen": "2026-12-16T15:31:54Z",
    "src": "sec:8-k",
    "tk": [
     "VXRT"
@@ -1292,7 +1738,7 @@
    "h": "8-K - Axiom Solutions International, Inc.",
    "id": "sec-42a018a48439e995",
    "pub": "2026-12-15T20:34:20-05:00",
-   "seen": "2026-12-16T15:14:12Z",
+   "seen": "2026-12-16T15:31:54Z",
    "src": "sec:8-k",
    "tk": [
     "AXM"
@@ -1304,7 +1750,7 @@
    "h": "8-K - NEWS CORP",
    "id": "sec-09f053ee5e62d137",
    "pub": "2026-12-15T20:00:50-05:00",
-   "seen": "2026-12-16T15:14:12Z",
+   "seen": "2026-12-16T15:31:54Z",
    "src": "sec:8-k",
    "tk": [
     "NWSLL"
@@ -1358,7 +1804,7 @@
    "h": "8-K - AMERICAN REBEL HOLDINGS INC",
    "id": "sec-1e203a93de0414f7",
    "pub": "2026-12-15T18:29:55-05:00",
-   "seen": "2026-12-16T15:14:12Z",
+   "seen": "2026-12-16T15:31:54Z",
    "src": "sec:8-k",
    "tk": [
     "AREBW"
@@ -1440,7 +1886,7 @@
    "h": "8-K - BION ENVIRONMENTAL TECHNOLOGIES INC",
    "id": "sec-680314f7b676aa64",
    "pub": "2026-12-15T17:21:21-05:00",
-   "seen": "2026-12-16T15:14:12Z",
+   "seen": "2026-12-16T15:31:54Z",
    "src": "sec:8-k",
    "tk": [
     "BNET"
@@ -1480,7 +1926,7 @@
    "h": "8-K/A - Quetta Acquisition Corp",
    "id": "sec-1c23a3cecbc27ac6",
    "pub": "2026-12-15T17:09:56-05:00",
-   "seen": "2026-12-16T15:14:12Z",
+   "seen": "2026-12-16T15:31:54Z",
    "src": "sec:8-k",
    "tk": [
     "QETAU"
@@ -1496,9 +1942,9 @@
    "t": "2026-12-16T15:11:34Z"
   },
   "APP": {
-   "p": 453.055,
+   "p": 442.95,
    "pc": 432.46,
-   "t": "2026-12-16T15:14:12Z"
+   "t": "2026-12-16T15:31:54Z"
   },
   "ARES": {
    "p": 121.73,
@@ -1526,44 +1972,44 @@
    "t": "2026-12-16T15:11:34Z"
   },
   "CAG": {
-   "p": 13.025,
+   "p": 13.06,
    "pc": 13.14,
-   "t": "2026-12-16T15:14:12Z"
+   "t": "2026-12-16T15:31:54Z"
   },
   "CMS": {
-   "p": 67.88,
+   "p": 67.95,
    "pc": 68.5,
-   "t": "2026-12-16T15:14:12Z"
+   "t": "2026-12-16T15:31:54Z"
   },
   "CNP": {
    "p": 38.965,
    "pc": 39.13,
-   "t": "2026-12-16T15:14:12Z"
+   "t": "2026-12-16T15:31:54Z"
   },
   "CNS": {
    "p": 61.77,
    "pc": 63.32,
-   "t": "2026-12-16T15:14:12Z"
+   "t": "2026-12-16T15:31:54Z"
   },
   "COGT": {
-   "p": 26.26,
+   "p": 25.91,
    "pc": 26.39,
-   "t": "2026-12-16T15:14:12Z"
+   "t": "2026-12-16T15:31:54Z"
   },
   "FCN": {
    "p": 205.67,
    "pc": 207.42,
-   "t": "2026-12-16T15:14:12Z"
+   "t": "2026-12-16T15:31:54Z"
   },
   "FE": {
-   "p": 43.9,
+   "p": 44.005,
    "pc": 43.94,
-   "t": "2026-12-16T15:14:12Z"
+   "t": "2026-12-16T15:31:54Z"
   },
   "GLPI": {
-   "p": 36.915,
+   "p": 37.07,
    "pc": 37.07,
-   "t": "2026-12-16T15:14:12Z"
+   "t": "2026-12-16T15:31:54Z"
   },
   "HLI": {
    "p": 126.4,
@@ -1571,14 +2017,14 @@
    "t": "2026-12-16T15:11:34Z"
   },
   "ILMN": {
-   "p": 217.65,
+   "p": 217.95,
    "pc": 210.6,
-   "t": "2026-12-16T15:14:12Z"
+   "t": "2026-12-16T15:31:54Z"
   },
   "INCY": {
-   "p": 117.065,
+   "p": 117.73,
    "pc": 117.56,
-   "t": "2026-12-16T15:14:12Z"
+   "t": "2026-12-16T15:31:54Z"
   },
   "JBL": {
    "p": 271.52,
@@ -1586,9 +2032,9 @@
    "t": "2026-12-16T15:11:34Z"
   },
   "JOBY": {
-   "p": 3.325,
+   "p": 3.27,
    "pc": 3.39,
-   "t": "2026-12-16T15:14:12Z"
+   "t": "2026-12-16T15:31:54Z"
   },
   "LLY": {
    "p": 1330.2,
@@ -1596,29 +2042,29 @@
    "t": "2026-12-16T15:11:34Z"
   },
   "LMT": {
-   "p": 576.09,
+   "p": 576.0,
    "pc": 588.29,
-   "t": "2026-12-16T15:14:12Z"
+   "t": "2026-12-16T15:31:54Z"
   },
   "LNT": {
-   "p": 68.625,
+   "p": 68.66,
    "pc": 69.15,
-   "t": "2026-12-16T15:14:12Z"
+   "t": "2026-12-16T15:31:54Z"
   },
   "MS": {
-   "p": 159.54,
+   "p": 159.39,
    "pc": 158.28,
-   "t": "2026-12-16T15:14:12Z"
+   "t": "2026-12-16T15:31:54Z"
   },
   "MU": {
-   "p": 794.32,
+   "p": 788.165,
    "pc": 743.51,
-   "t": "2026-12-16T15:14:12Z"
+   "t": "2026-12-16T15:31:54Z"
   },
   "NOC": {
-   "p": 546.31,
+   "p": 545.56,
    "pc": 558.39,
-   "t": "2026-12-16T15:14:12Z"
+   "t": "2026-12-16T15:31:54Z"
   },
   "NVDA": {
    "p": 121.83,
@@ -1631,14 +2077,14 @@
    "t": "2026-12-16T15:11:34Z"
   },
   "PPL": {
-   "p": 32.225,
+   "p": 32.305,
    "pc": 32.3,
-   "t": "2026-12-16T15:14:12Z"
+   "t": "2026-12-16T15:31:54Z"
   },
   "PRK": {
    "p": 152.05,
    "pc": 152.13,
-   "t": "2026-12-16T15:14:12Z"
+   "t": "2026-12-16T15:31:54Z"
   },
   "SMMT": {
    "p": 23.08,
@@ -1646,14 +2092,14 @@
    "t": "2026-12-16T15:11:34Z"
   },
   "SNDK": {
-   "p": 90.96,
+   "p": 89.82,
    "pc": 82.23,
-   "t": "2026-12-16T15:14:12Z"
+   "t": "2026-12-16T15:31:54Z"
   },
   "SRE": {
-   "p": 76.96,
+   "p": 76.72,
    "pc": 77.33,
-   "t": "2026-12-16T15:14:12Z"
+   "t": "2026-12-16T15:31:54Z"
   },
   "SYY": {
    "p": 75.77,
@@ -1661,9 +2107,9 @@
    "t": "2026-12-16T15:11:34Z"
   },
   "TFX": {
-   "p": 163.36,
+   "p": 164.39,
    "pc": 163.705,
-   "t": "2026-12-16T15:14:12Z"
+   "t": "2026-12-16T15:31:54Z"
   },
   "TMO": {
    "p": 676.77,
@@ -1671,19 +2117,19 @@
    "t": "2026-12-16T15:11:34Z"
   },
   "TPG": {
-   "p": 42.435,
+   "p": 42.64,
    "pc": 42.64,
-   "t": "2026-12-16T15:14:12Z"
+   "t": "2026-12-16T15:31:54Z"
   },
   "TROW": {
-   "p": 90.39,
+   "p": 91.01,
    "pc": 92.305,
-   "t": "2026-12-16T15:14:12Z"
+   "t": "2026-12-16T15:31:54Z"
   },
   "VICI": {
-   "p": 23.31,
+   "p": 23.335,
    "pc": 23.91,
-   "t": "2026-12-16T15:14:12Z"
+   "t": "2026-12-16T15:31:54Z"
   },
   "VST": {
    "p": 131.55,
@@ -1701,12 +2147,14 @@
    "t": "2026-12-16T15:11:34Z"
   },
   "WULF": {
-   "p": 9.63,
+   "p": 9.49,
    "pc": 9.18,
-   "t": "2026-12-16T15:14:12Z"
+   "t": "2026-12-16T15:31:54Z"
   }
  },
- "report_events": [],
+ "report_events": [
+  "1 other email(s) ignored (not from the authorised sender; contents not stored)."
+ ],
  "rule_log": [],
  "seen_mail": [
   "<Y7RONVgGS-O1j0932db9Jw@geopod-ismtpd-7>",
@@ -1737,7 +2185,11 @@
   "<010001a27ec57849-750e6c97-eb6f-4224-81db-88c92c90264c-000000@email.amazonses.com>",
   "<1b39eeb7-79087bf8-1797423230-215477325720132-1022350@outbound.intercom.mail.alpaca.markets>",
   "<Rsnwqdtj-S0vb84--oS38A@notifications.google.com>",
-  "<6b228377.e38a4a58.2fca23.bd0e@mx.google.com>"
+  "<6b228377.e38a4a58.2fca23.bd0e@mx.google.com>",
+  "<6b22ae4a.b4875f60.128b55.9409@mx.google.com>",
+  "<6b22ae85.0cf0da06.f328d.2c42@mx.google.com>",
+  "<6b22ae8c.cbe3d156.8f5f0.b278@mx.google.com>",
+  "<010101a27f70a644-cbfd6224-ea15-4391-8811-cc44cdaea600-000000@us-west-2.amazonses.com>"
  ],
  "seen_news": {
   "alp-145520959": "2026-12-16T15:11:34Z",
@@ -1770,12 +2222,42 @@
   "alp-145521919": "2026-12-16T14:45:53Z",
   "alp-145521923": "2026-12-16T14:45:53Z",
   "alp-145521930": "2026-12-16T14:45:53Z",
+  "alp-145521934": "2026-12-16T15:31:54Z",
+  "alp-145521936": "2026-12-16T15:31:54Z",
+  "alp-145521937": "2026-12-16T15:31:54Z",
+  "alp-145521938": "2026-12-16T15:31:54Z",
   "alp-145521939": "2026-12-16T14:45:53Z",
+  "alp-145521940": "2026-12-16T15:31:54Z",
   "alp-145521941": "2026-12-16T14:45:53Z",
+  "alp-145521942": "2026-12-16T15:31:54Z",
+  "alp-145521943": "2026-12-16T15:31:54Z",
+  "alp-145521944": "2026-12-16T15:31:54Z",
+  "alp-145521945": "2026-12-16T15:31:54Z",
+  "alp-145521946": "2026-12-16T15:31:54Z",
+  "alp-145521947": "2026-12-16T15:31:54Z",
+  "alp-145521948": "2026-12-16T15:31:54Z",
+  "alp-145521949": "2026-12-16T15:31:54Z",
+  "alp-145521950": "2026-12-16T15:31:54Z",
+  "alp-145521951": "2026-12-16T15:31:54Z",
   "alp-145521952": "2026-12-16T14:45:53Z",
+  "alp-145521953": "2026-12-16T15:31:54Z",
+  "alp-145521954": "2026-12-16T15:31:54Z",
+  "alp-145521955": "2026-12-16T15:31:54Z",
   "alp-145521956": "2026-12-16T14:45:53Z",
+  "alp-145521957": "2026-12-16T15:31:54Z",
+  "alp-145521958": "2026-12-16T15:31:54Z",
+  "alp-145521959": "2026-12-16T15:31:54Z",
+  "alp-145521960": "2026-12-16T15:31:54Z",
   "alp-145521961": "2026-12-16T14:45:53Z",
+  "alp-145521962": "2026-12-16T15:31:54Z",
+  "alp-145521963": "2026-12-16T15:31:54Z",
+  "alp-145521964": "2026-12-16T15:31:54Z",
+  "alp-145521965": "2026-12-16T15:31:54Z",
   "alp-145521966": "2026-12-16T14:45:53Z",
+  "alp-145521967": "2026-12-16T15:31:54Z",
+  "alp-145521968": "2026-12-16T15:31:54Z",
+  "alp-145521969": "2026-12-16T15:31:54Z",
+  "alp-145521970": "2026-12-16T15:31:54Z",
   "alp-145522956": "2026-12-16T15:14:12Z",
   "alp-145522957": "2026-12-16T15:14:12Z",
   "alp-145522958": "2026-12-16T15:14:12Z",
