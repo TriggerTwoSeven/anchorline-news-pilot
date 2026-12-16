@@ -218,6 +218,18 @@
     "model judged not tradable": 30
    },
    "sold": 0
+  },
+  {
+   "at": "2026-12-16T21:02:24Z",
+   "bought": 0,
+   "errors": [],
+   "market_open": false,
+   "scanned": 0,
+   "screened": 0,
+   "skips": {
+    "market closed": 1
+   },
+   "sold": 0
   }
  ],
  "equity": [
@@ -408,45 +420,57 @@
    "equity": 100020.96,
    "spy": 696.77,
    "t": "2026-12-16T20:32:17Z"
+  },
+  {
+   "cash": 91094.61,
+   "equity": 99999.16,
+   "spy": 696.11,
+   "t": "2026-12-16T21:02:24Z"
+  },
+  {
+   "cash": 91094.61,
+   "equity": 99999.16,
+   "spy": 696.11,
+   "t": "2026-12-16T21:02:24Z"
   }
  ],
  "ignored_mail_total": 32,
  "last_error": null,
- "last_ok_at": "2026-12-16T20:32:57Z",
+ "last_ok_at": "2026-12-16T21:02:29Z",
  "last_report_at": null,
- "last_started_at": "2026-12-16T20:32:17Z",
+ "last_started_at": "2026-12-16T21:02:24Z",
  "lessons": [],
  "live": {
-  "at": "2026-12-16T20:32:17Z",
+  "at": "2026-12-16T21:02:24Z",
   "cash": 91094.61,
-  "equity": 100020.96,
+  "equity": 99999.16,
   "positions": [
    {
     "avg": 9.24,
-    "pl": -7.925,
-    "plpc": -0.00271,
-    "price": 9.215,
+    "pl": -31.7,
+    "plpc": -0.01082,
+    "price": 9.14,
     "qty": 317.0,
     "symbol": "FLG",
-    "value": 2921.155
+    "value": 2897.38
    },
    {
     "avg": 37.29,
-    "pl": -0.375,
-    "plpc": -0.00013,
-    "price": 37.285,
+    "pl": -1.5,
+    "plpc": -0.00054,
+    "price": 37.27,
     "qty": 75.0,
     "symbol": "GLPI",
-    "value": 2796.375
+    "value": 2795.25
    },
    {
     "avg": 794.89,
-    "pl": 29.26,
-    "plpc": 0.0092,
-    "price": 802.205,
+    "pl": 32.36,
+    "plpc": 0.01018,
+    "price": 802.98,
     "qty": 4.0,
     "symbol": "MU",
-    "value": 3208.82
+    "value": 3211.92
    }
   ]
  },
