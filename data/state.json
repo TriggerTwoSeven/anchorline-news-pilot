@@ -495,7 +495,7 @@
    "t": "2026-12-17T01:43:20Z"
   }
  ],
- "ignored_mail_total": 38,
+ "ignored_mail_total": 39,
  "last_error": null,
  "last_ok_at": "2026-12-17T01:43:23Z",
  "last_report_at": "2026-12-16T21:54:05Z",
@@ -4902,6 +4902,7 @@
   "1 other email(s) ignored (not from the authorised sender; contents not stored).",
   "1 other email(s) ignored (not from the authorised sender; contents not stored).",
   "1 other email(s) ignored (not from the authorised sender; contents not stored).",
+  "1 other email(s) ignored (not from the authorised sender; contents not stored).",
   "1 other email(s) ignored (not from the authorised sender; contents not stored)."
  ],
  "rule_log": [],
@@ -4946,7 +4947,8 @@
   "<dGTmv_kKR-qjsV7Aa0WT7A@geopod-ismtpd-canary-0>",
   "<6b237d2bb5fc2_2d8fe3f082858494@ip-172-16-12-145.us-west-2.compute.internal.mail>",
   "<6b23a22f50f7_2d5c16ed02171681@ip-172-16-14-159.us-west-2.compute.internal.mail>",
-  "<wuPLmHtLRbyVfPt7jVoH0w@geopod-ismtpd-72>"
+  "<wuPLmHtLRbyVfPt7jVoH0w@geopod-ismtpd-72>",
+  "<20261217123003.306ef8c1ff9dbbc8@cio139555.bolna.ai>"
  ],
  "seen_news": {
   "alp-145520959": "2026-12-16T15:11:34Z",
