@@ -721,13 +721,19 @@
    "equity": 100194.21,
    "spy": 717.55,
    "t": "2026-12-17T18:34:10Z"
+  },
+  {
+   "cash": 91192.15,
+   "equity": 100193.52,
+   "spy": 717.44,
+   "t": "2026-12-17T18:35:21Z"
   }
  ],
  "ignored_mail_total": 39,
  "last_error": null,
- "last_ok_at": "2026-12-17T18:34:25Z",
- "last_report_at": "2026-12-16T21:54:05Z",
- "last_started_at": "2026-12-17T18:34:10Z",
+ "last_ok_at": "2026-12-17T18:35:25Z",
+ "last_report_at": "2026-12-17T18:35:21Z",
+ "last_started_at": "2026-12-17T18:35:21Z",
  "lessons": [
   {
    "at": "2026-12-17T15:34:10Z",
@@ -735,9 +741,9 @@
   }
  ],
  "live": {
-  "at": "2026-12-17T18:34:10Z",
+  "at": "2026-12-17T18:35:21Z",
   "cash": 91192.15,
-  "equity": 100194.21,
+  "equity": 100193.52,
   "positions": [
    {
     "avg": 9.24,
@@ -750,21 +756,21 @@
    },
    {
     "avg": 37.29,
-    "pl": -6.375,
-    "plpc": -0.00228,
-    "price": 37.205,
+    "pl": -7.5,
+    "plpc": -0.00268,
+    "price": 37.19,
     "qty": 75.0,
     "symbol": "GLPI",
-    "value": 2790.375
+    "value": 2789.25
    },
    {
     "avg": 110.76,
-    "pl": -7.105,
-    "plpc": -0.00221,
-    "price": 110.515,
+    "pl": -6.67,
+    "plpc": -0.00208,
+    "price": 110.53,
     "qty": 29.0,
     "symbol": "NDAQ",
-    "value": 3204.935
+    "value": 3205.37
    }
   ]
  },
@@ -5134,16 +5140,7 @@
    "t": "2026-12-17T17:04:07Z"
   }
  },
- "report_events": [
-  "1 other email(s) ignored (not from the authorised sender; contents not stored).",
-  "1 other email(s) ignored (not from the authorised sender; contents not stored).",
-  "1 other email(s) ignored (not from the authorised sender; contents not stored).",
-  "1 other email(s) ignored (not from the authorised sender; contents not stored).",
-  "1 other email(s) ignored (not from the authorised sender; contents not stored).",
-  "1 other email(s) ignored (not from the authorised sender; contents not stored).",
-  "1 other email(s) ignored (not from the authorised sender; contents not stored).",
-  "LEARNED: MU take-profit +4.1% closed +4.09% -> source alpaca:fiscal.ai trust 1.00 -> 1.20"
- ],
+ "report_events": [],
  "rule_log": [],
  "seen_mail": [
   "<Y7RONVgGS-O1j0932db9Jw@geopod-ismtpd-7>",
