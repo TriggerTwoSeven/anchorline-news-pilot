@@ -464,7 +464,7 @@
    "t": "2026-12-16T22:05:38Z"
   }
  ],
- "ignored_mail_total": 32,
+ "ignored_mail_total": 33,
  "last_error": null,
  "last_ok_at": "2026-12-16T22:05:42Z",
  "last_report_at": "2026-12-16T21:54:05Z",
@@ -4865,7 +4865,9 @@
    "t": "2026-12-16T20:32:17Z"
   }
  },
- "report_events": [],
+ "report_events": [
+  "1 other email(s) ignored (not from the authorised sender; contents not stored)."
+ ],
  "rule_log": [],
  "seen_mail": [
   "<Y7RONVgGS-O1j0932db9Jw@geopod-ismtpd-7>",
@@ -4902,7 +4904,8 @@
   "<6b22ae8c.cbe3d156.8f5f0.b278@mx.google.com>",
   "<010101a27f70a644-cbfd6224-ea15-4391-8811-cc44cdaea600-000000@us-west-2.amazonses.com>",
   "<6b22b08b.e22c1a32.1cc290.9e42@mx.google.com>",
-  "<010901a27f8e4bc8-ca9e0066-6729-457e-ade5-67dfd0f9345b-000000@ap-south-1.amazonses.com>"
+  "<010901a27f8e4bc8-ca9e0066-6729-457e-ade5-67dfd0f9345b-000000@ap-south-1.amazonses.com>",
+  "<Ie3qXfEZRP-QEmNhQnd7UQ@geopod-ismtpd-33>"
  ],
  "seen_news": {
   "alp-145520959": "2026-12-16T15:11:34Z",
