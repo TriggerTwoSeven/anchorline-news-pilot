@@ -445,6 +445,18 @@
     "model judged not tradable": 30
    },
    "sold": 0
+  },
+  {
+   "at": "2026-12-17T21:04:28Z",
+   "bought": 0,
+   "errors": [],
+   "market_open": false,
+   "scanned": 0,
+   "screened": 0,
+   "skips": {
+    "market closed": 1
+   },
+   "sold": 0
   }
  ],
  "equity": [
@@ -851,13 +863,25 @@
    "equity": 100252.18,
    "spy": 717.94,
    "t": "2026-12-17T20:34:25Z"
+  },
+  {
+   "cash": 88091.8,
+   "equity": 100197.21,
+   "spy": 719.07,
+   "t": "2026-12-17T21:04:28Z"
+  },
+  {
+   "cash": 88091.8,
+   "equity": 100197.21,
+   "spy": 719.07,
+   "t": "2026-12-17T21:04:28Z"
   }
  ],
- "ignored_mail_total": 39,
+ "ignored_mail_total": 40,
  "last_error": null,
- "last_ok_at": "2026-12-17T20:34:51Z",
+ "last_ok_at": "2026-12-17T21:04:34Z",
  "last_report_at": "2026-12-17T18:35:21Z",
- "last_started_at": "2026-12-17T20:34:25Z",
+ "last_started_at": "2026-12-17T21:04:28Z",
  "lessons": [
   {
    "at": "2026-12-17T15:34:10Z",
@@ -865,45 +889,45 @@
   }
  ],
  "live": {
-  "at": "2026-12-17T20:34:25Z",
+  "at": "2026-12-17T21:04:28Z",
   "cash": 88091.8,
-  "equity": 100252.18,
+  "equity": 100197.21,
   "positions": [
    {
     "avg": 9.24,
-    "pl": 91.93,
-    "plpc": 0.03139,
-    "price": 9.53,
+    "pl": 76.08,
+    "plpc": 0.02597,
+    "price": 9.48,
     "qty": 317.0,
     "symbol": "FLG",
-    "value": 3021.01
+    "value": 3005.16
    },
    {
     "avg": 37.29,
-    "pl": -7.875,
-    "plpc": -0.00282,
-    "price": 37.185,
+    "pl": 4.5,
+    "plpc": 0.00161,
+    "price": 37.35,
     "qty": 75.0,
     "symbol": "GLPI",
-    "value": 2788.875
+    "value": 2801.25
    },
    {
     "avg": 56.37,
-    "pl": 24.475,
-    "plpc": 0.00789,
-    "price": 56.815,
+    "pl": -4.4,
+    "plpc": -0.00142,
+    "price": 56.29,
     "qty": 55.0,
     "symbol": "KMX",
-    "value": 3124.825
+    "value": 3095.95
    },
    {
     "avg": 110.76,
-    "pl": 13.63,
-    "plpc": 0.00424,
-    "price": 111.23,
+    "pl": -8.99,
+    "plpc": -0.0028,
+    "price": 110.45,
     "qty": 29.0,
     "symbol": "NDAQ",
-    "value": 3225.67
+    "value": 3203.05
    }
   ]
  },
@@ -5276,7 +5300,9 @@
    "t": "2026-12-17T17:04:07Z"
   }
  },
- "report_events": [],
+ "report_events": [
+  "1 other email(s) ignored (not from the authorised sender; contents not stored)."
+ ],
  "rule_log": [],
  "seen_mail": [
   "<Y7RONVgGS-O1j0932db9Jw@geopod-ismtpd-7>",
@@ -5320,7 +5346,8 @@
   "<6b237d2bb5fc2_2d8fe3f082858494@ip-172-16-12-145.us-west-2.compute.internal.mail>",
   "<6b23a22f50f7_2d5c16ed02171681@ip-172-16-14-159.us-west-2.compute.internal.mail>",
   "<wuPLmHtLRbyVfPt7jVoH0w@geopod-ismtpd-72>",
-  "<20261217123003.306ef8c1ff9dbbc8@cio139555.bolna.ai>"
+  "<20261217123003.306ef8c1ff9dbbc8@cio139555.bolna.ai>",
+  "<649e251ffcc550f1b348ab0b1a2ad5f2198259e5-20419772-337030291@google.com>"
  ],
  "seen_news": {
   "alp-145520959": "2026-12-16T15:11:34Z",
