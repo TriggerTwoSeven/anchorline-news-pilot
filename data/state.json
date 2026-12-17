@@ -381,6 +381,17 @@
     "model judged not tradable": 1
    },
    "sold": 0
+  },
+  {
+   "at": "2026-12-17T18:51:22Z",
+   "bought": 0,
+   "breaker": false,
+   "errors": [],
+   "market_open": true,
+   "scanned": 223,
+   "screened": 0,
+   "skips": {},
+   "sold": 0
   }
  ],
  "equity": [
@@ -727,13 +738,25 @@
    "equity": 100193.52,
    "spy": 717.44,
    "t": "2026-12-17T18:35:21Z"
+  },
+  {
+   "cash": 91192.15,
+   "equity": 100189.04,
+   "spy": 716.89,
+   "t": "2026-12-17T18:51:22Z"
+  },
+  {
+   "cash": 91192.15,
+   "equity": 100189.04,
+   "spy": 716.89,
+   "t": "2026-12-17T18:51:22Z"
   }
  ],
  "ignored_mail_total": 39,
  "last_error": null,
- "last_ok_at": "2026-12-17T18:35:25Z",
+ "last_ok_at": "2026-12-17T18:51:29Z",
  "last_report_at": "2026-12-17T18:35:21Z",
- "last_started_at": "2026-12-17T18:35:21Z",
+ "last_started_at": "2026-12-17T18:51:22Z",
  "lessons": [
   {
    "at": "2026-12-17T15:34:10Z",
@@ -741,36 +764,36 @@
   }
  ],
  "live": {
-  "at": "2026-12-17T18:35:21Z",
+  "at": "2026-12-17T18:51:22Z",
   "cash": 91192.15,
-  "equity": 100193.52,
+  "equity": 100189.04,
   "positions": [
    {
     "avg": 9.24,
-    "pl": 77.665,
-    "plpc": 0.02652,
-    "price": 9.485,
+    "pl": 76.08,
+    "plpc": 0.02597,
+    "price": 9.48,
     "qty": 317.0,
     "symbol": "FLG",
-    "value": 3006.745
+    "value": 3005.16
    },
    {
     "avg": 37.29,
-    "pl": -7.5,
-    "plpc": -0.00268,
-    "price": 37.19,
+    "pl": -13.875,
+    "plpc": -0.00496,
+    "price": 37.105,
     "qty": 75.0,
     "symbol": "GLPI",
-    "value": 2789.25
+    "value": 2782.875
    },
    {
     "avg": 110.76,
-    "pl": -6.67,
-    "plpc": -0.00208,
-    "price": 110.53,
+    "pl": -3.19,
+    "plpc": -0.00099,
+    "price": 110.65,
     "qty": 29.0,
     "symbol": "NDAQ",
-    "value": 3205.37
+    "value": 3208.85
    }
   ]
  },
@@ -823,7 +846,7 @@
    "h": "Ithaca Energy Announces Share Issuance for Employee Benefit Trust",
    "id": "alp-146734550",
    "pub": "2026-12-17T18:01:54Z",
-   "seen": "2026-12-17T18:34:10Z",
+   "seen": "2026-12-17T18:51:22Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "ITH"
@@ -849,7 +872,7 @@
    "h": "Rightmove plc Receives Notification of Major Holdings",
    "id": "alp-146734548",
    "pub": "2026-12-17T18:01:47Z",
-   "seen": "2026-12-17T18:34:10Z",
+   "seen": "2026-12-17T18:51:22Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "RMV"
@@ -861,7 +884,7 @@
    "h": "Man Group plc Form 8.3 Disclosure regarding RHI Magnesita N.V.",
    "id": "alp-146734547",
    "pub": "2026-12-17T18:01:47Z",
-   "seen": "2026-12-17T18:34:10Z",
+   "seen": "2026-12-17T18:51:22Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "EMG"
@@ -929,7 +952,7 @@
    "h": "Vertu Motors Acquires Two UK Car Dealerships for \u00a315.6 Million",
    "id": "alp-146692809",
    "pub": "2026-12-17T17:32:24Z",
-   "seen": "2026-12-17T18:34:10Z",
+   "seen": "2026-12-17T18:51:22Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "VTU"
@@ -1049,7 +1072,7 @@
    "h": "SSP Group plc: PDMR Dealing Notification",
    "id": "alp-146691365",
    "pub": "2026-12-17T17:31:51Z",
-   "seen": "2026-12-17T18:34:10Z",
+   "seen": "2026-12-17T18:51:22Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "SSPG"
@@ -1061,7 +1084,7 @@
    "h": "Avon Protection Named as Industry Partner for U.S. Army High-Cut Helmet Modernization",
    "id": "alp-146691362",
    "pub": "2026-12-17T17:31:45Z",
-   "seen": "2026-12-17T18:34:10Z",
+   "seen": "2026-12-17T18:51:22Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "AVON"
@@ -1073,7 +1096,7 @@
    "h": "Hunting PLC Announces Share Buyback Results",
    "id": "alp-146691359",
    "pub": "2026-12-17T17:31:39Z",
-   "seen": "2026-12-17T18:34:10Z",
+   "seen": "2026-12-17T18:51:22Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "HTG"
@@ -1135,7 +1158,7 @@
    "h": "BofA Revises Volkswagen Earnings Estimates and Price Objective",
    "id": "alp-146650142",
    "pub": "2026-12-17T17:02:44Z",
-   "seen": "2026-12-17T18:34:10Z",
+   "seen": "2026-12-17T18:51:22Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "VOW3"
@@ -1199,7 +1222,7 @@
    "h": "Veidekke Wins NOK260 Million Residential Project Construction Deal in Norway",
    "id": "alp-146650135",
    "pub": "2026-12-17T17:02:36Z",
-   "seen": "2026-12-17T18:34:10Z",
+   "seen": "2026-12-17T18:51:22Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "VEI"
@@ -1239,7 +1262,7 @@
    "h": "Bure Equity's Subsidiary Allgon to Acquire Hetronic for $100 Million",
    "id": "alp-146650130",
    "pub": "2026-12-17T17:02:32Z",
-   "seen": "2026-12-17T18:34:10Z",
+   "seen": "2026-12-17T18:51:22Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "BURE"
@@ -1263,7 +1286,7 @@
    "h": "Jefferies raises target price for AAK to 175 SEK",
    "id": "alp-146650127",
    "pub": "2026-12-17T17:02:27Z",
-   "seen": "2026-12-17T18:34:10Z",
+   "seen": "2026-12-17T18:51:22Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "AAK"
@@ -1275,7 +1298,7 @@
    "h": "Italian Government Golden Power Interventions in 2026",
    "id": "alp-146650126",
    "pub": "2026-12-17T17:02:26Z",
-   "seen": "2026-12-17T18:34:10Z",
+   "seen": "2026-12-17T18:51:22Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "AVIO"
@@ -1287,7 +1310,7 @@
    "h": "T\u00e9cnicas Reunidas Receives Approval for Voerde Project",
    "id": "alp-146650125",
    "pub": "2026-12-17T17:02:26Z",
-   "seen": "2026-12-17T18:34:10Z",
+   "seen": "2026-12-17T18:51:22Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "TRE"
@@ -1313,7 +1336,7 @@
    "h": "AlphaValue/Baader Europe Raises Publicis Groupe to Add Rating",
    "id": "alp-146650119",
    "pub": "2026-12-17T17:02:16Z",
-   "seen": "2026-12-17T18:34:10Z",
+   "seen": "2026-12-17T18:51:22Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "PUB"
@@ -1325,7 +1348,7 @@
    "h": "Loomis Strengthens Automated Solutions Offering in Spain Through Acquisitions",
    "id": "alp-146650117",
    "pub": "2026-12-17T17:02:14Z",
-   "seen": "2026-12-17T18:34:10Z",
+   "seen": "2026-12-17T18:51:22Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "LOOMIS"
@@ -1351,7 +1374,7 @@
    "h": "Allegro Reports Record Sales During Holiday Peak",
    "id": "alp-146650110",
    "pub": "2026-12-17T17:02:08Z",
-   "seen": "2026-12-17T18:34:10Z",
+   "seen": "2026-12-17T18:51:22Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "ALE"
@@ -1363,7 +1386,7 @@
    "h": "Bernstein Downgrades Kering to 'Underperform' Amid Luxury Sector Slowdown",
    "id": "alp-146650104",
    "pub": "2026-12-17T17:02:05Z",
-   "seen": "2026-12-17T18:34:10Z",
+   "seen": "2026-12-17T18:51:22Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "KER"
@@ -1375,7 +1398,7 @@
    "h": "STRABAG Subsidiary Z\u00fcblin Awarded Contract for New Zentralklinikum Hochrhein",
    "id": "alp-146650102",
    "pub": "2026-12-17T17:02:04Z",
-   "seen": "2026-12-17T18:34:10Z",
+   "seen": "2026-12-17T18:51:22Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "STR"
@@ -1387,7 +1410,7 @@
    "h": "Airbus Awarded German Armed Forces Contract for Early-Warning Satellites with OHB as Subcontractor",
    "id": "alp-146650101",
    "pub": "2026-12-17T17:01:59Z",
-   "seen": "2026-12-17T18:34:10Z",
+   "seen": "2026-12-17T18:51:22Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "OHB"
@@ -1413,7 +1436,7 @@
    "h": "UNIQA Insurance Group AG: Director's Dealings by Mag. Kurt Svoboda",
    "id": "alp-146650098",
    "pub": "2026-12-17T17:01:55Z",
-   "seen": "2026-12-17T18:34:10Z",
+   "seen": "2026-12-17T18:51:22Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "UQA"
@@ -1425,7 +1448,7 @@
    "h": "Lufthansa Systems Expands Partnership with Rocket Software",
    "id": "alp-146650097",
    "pub": "2026-12-17T17:01:52Z",
-   "seen": "2026-12-17T18:34:10Z",
+   "seen": "2026-12-17T18:51:22Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "LHA"
@@ -1437,7 +1460,7 @@
    "h": "Norne Securities Raises Price Target for SpareBank 1 \u00d8stfold Akershus",
    "id": "alp-146610367",
    "pub": "2026-12-17T16:32:59Z",
-   "seen": "2026-12-17T18:34:10Z",
+   "seen": "2026-12-17T18:51:22Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "SOAG"
@@ -1547,7 +1570,7 @@
    "h": "End\u00far Unit Wins NOK 250 Million Data Center and Industrial Project",
    "id": "alp-146608989",
    "pub": "2026-12-17T16:32:37Z",
-   "seen": "2026-12-17T18:34:10Z",
+   "seen": "2026-12-17T18:51:22Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "ENDUR"
@@ -1559,7 +1582,7 @@
    "h": "Instalco Unit Secures SEK 60 Million Sprinkler Systems Contract from Skanska",
    "id": "alp-146608988",
    "pub": "2026-12-17T16:32:36Z",
-   "seen": "2026-12-17T18:34:10Z",
+   "seen": "2026-12-17T18:51:22Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "INSTAL"
@@ -1611,7 +1634,7 @@
    "h": "Nedap Expands RFID Partnership with Foot Locker",
    "id": "alp-146608983",
    "pub": "2026-12-17T16:32:24Z",
-   "seen": "2026-12-17T18:34:10Z",
+   "seen": "2026-12-17T18:51:22Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "NEDAP"
@@ -1623,7 +1646,7 @@
    "h": "Develia S.A. Enters Conditional Agreement to Acquire Stocznia Cesarska Development",
    "id": "alp-146608980",
    "pub": "2026-12-17T16:32:23Z",
-   "seen": "2026-12-17T18:34:10Z",
+   "seen": "2026-12-17T18:51:22Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "DVL"
@@ -1757,7 +1780,7 @@
    "h": "John Mattson Initiates New Share Buyback Program",
    "id": "alp-146608967",
    "pub": "2026-12-17T16:32:11Z",
-   "seen": "2026-12-17T18:34:10Z",
+   "seen": "2026-12-17T18:51:22Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "JOMA"
@@ -1769,7 +1792,7 @@
    "h": "Issue and repurchase of Class C shares under incentive program in ITAB Group",
    "id": "alp-146608968",
    "pub": "2026-12-17T16:32:11Z",
-   "seen": "2026-12-17T18:34:10Z",
+   "seen": "2026-12-17T18:51:22Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "ITAB"
@@ -1781,7 +1804,7 @@
    "h": "Analyst MPCM Raises Price Target for ProCredit Holding",
    "id": "alp-146608965",
    "pub": "2026-12-17T16:32:09Z",
-   "seen": "2026-12-17T18:34:10Z",
+   "seen": "2026-12-17T18:51:22Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "PCZ"
@@ -1807,7 +1830,7 @@
    "h": "Pareto Securities Raises Price Target for Cloudberry Clean Energy",
    "id": "alp-146608962",
    "pub": "2026-12-17T16:32:08Z",
-   "seen": "2026-12-17T18:34:10Z",
+   "seen": "2026-12-17T18:51:22Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "CLOUD"
@@ -2025,7 +2048,7 @@
    "h": "Eckert & Ziegler Acquires GE HealthCare Manufacturing Site in Braunschweig",
    "id": "alp-146607625",
    "pub": "2026-12-17T16:31:48Z",
-   "seen": "2026-12-17T18:34:10Z",
+   "seen": "2026-12-17T18:51:22Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "EUZ"
@@ -2093,7 +2116,7 @@
    "h": "NUCLIDIUM and Siemens Healthineers Announce Strategic Supply Partnership for Copper-61",
    "id": "alp-146607616",
    "pub": "2026-12-17T16:31:18Z",
-   "seen": "2026-12-17T18:34:10Z",
+   "seen": "2026-12-17T18:51:22Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "SIE"
@@ -2999,7 +3022,7 @@
    "h": "8-K - House of Doge Inc.",
    "id": "sec-97d196b2a46bed1e",
    "pub": "2026-12-17T11:33:09-05:00",
-   "seen": "2026-12-17T18:34:10Z",
+   "seen": "2026-12-17T18:51:22Z",
    "src": "sec:8-k",
    "tk": [
     "HODO"
@@ -3011,7 +3034,7 @@
    "h": "8-K - Transglobal Management Group, Inc.",
    "id": "sec-853e458497d88a07",
    "pub": "2026-12-17T11:09:00-05:00",
-   "seen": "2026-12-17T18:34:10Z",
+   "seen": "2026-12-17T18:51:22Z",
    "src": "sec:8-k",
    "tk": [
     "TMGI"
@@ -3247,7 +3270,7 @@
    "h": "8-K - CytoDyn Inc.",
    "id": "sec-0417036c1c04a613",
    "pub": "2026-12-17T08:33:06-05:00",
-   "seen": "2026-12-17T18:34:10Z",
+   "seen": "2026-12-17T18:51:22Z",
    "src": "sec:8-k",
    "tk": [
     "CYDY"
@@ -3301,7 +3324,7 @@
    "h": "8-K - PYXUS INTERNATIONAL, INC.",
    "id": "sec-edc8fcb301b1f30b",
    "pub": "2026-12-17T08:30:09-05:00",
-   "seen": "2026-12-17T18:34:10Z",
+   "seen": "2026-12-17T18:51:22Z",
    "src": "sec:8-k",
    "tk": [
     "PYYX"
@@ -3341,7 +3364,7 @@
    "h": "8-K - Avere Therapeutics, Inc.",
    "id": "sec-5d1c97bbf1ae18cc",
    "pub": "2026-12-17T08:17:21-05:00",
-   "seen": "2026-12-17T18:34:10Z",
+   "seen": "2026-12-17T18:51:22Z",
    "src": "sec:8-k",
    "tk": [
     "NXTC"
@@ -3465,7 +3488,7 @@
    "h": "8-K - FUELCELL ENERGY INC",
    "id": "sec-51ff21ded865f1ea",
    "pub": "2026-12-17T07:35:16-05:00",
-   "seen": "2026-12-17T18:34:10Z",
+   "seen": "2026-12-17T18:51:22Z",
    "src": "sec:8-k",
    "tk": [
     "FCELB"
@@ -3673,7 +3696,7 @@
    "h": "8-K - Net Power Inc.",
    "id": "sec-41f0d8a60da75221",
    "pub": "2026-12-17T06:32:51-05:00",
-   "seen": "2026-12-17T18:34:10Z",
+   "seen": "2026-12-17T18:51:22Z",
    "src": "sec:8-k",
    "tk": [
     "NPWR-WT"
@@ -3685,7 +3708,7 @@
    "h": "8-K - Artificial Intelligence Technology Solutions Inc.",
    "id": "sec-50a81b06df527aa6",
    "pub": "2026-12-17T06:08:05-05:00",
-   "seen": "2026-12-17T18:34:10Z",
+   "seen": "2026-12-17T18:51:22Z",
    "src": "sec:8-k",
    "tk": [
     "AITX"
@@ -4740,9 +4763,9 @@
  "overrides": {},
  "quotes": {
   "AAL": {
-   "p": 11.95,
+   "p": 11.945,
    "pc": 12.015,
-   "t": "2026-12-17T18:34:10Z"
+   "t": "2026-12-17T18:51:22Z"
   },
   "ABG": {
    "p": 200.875,
@@ -4792,7 +4815,7 @@
   "AMS": {
    "p": 1.03,
    "pc": 1.04,
-   "t": "2026-12-17T18:34:10Z"
+   "t": "2026-12-17T18:51:22Z"
   },
   "AMX": {
    "p": 24.16,
@@ -4800,19 +4823,19 @@
    "t": "2026-12-17T15:34:10Z"
   },
   "AON": {
-   "p": 314.755,
+   "p": 315.25,
    "pc": 313.4,
-   "t": "2026-12-17T18:34:10Z"
+   "t": "2026-12-17T18:51:22Z"
   },
   "ARQQ": {
-   "p": 15.46,
+   "p": 15.465,
    "pc": 13.97,
-   "t": "2026-12-17T18:34:10Z"
+   "t": "2026-12-17T18:51:22Z"
   },
   "AXIN": {
    "p": 10.43,
    "pc": 10.42,
-   "t": "2026-12-17T18:34:10Z"
+   "t": "2026-12-17T18:51:22Z"
   },
   "AXP": {
    "p": 297.05,
@@ -4835,9 +4858,9 @@
    "t": "2026-12-17T17:34:05Z"
   },
   "BRSL": {
-   "p": 8.995,
+   "p": 8.985,
    "pc": 8.72,
-   "t": "2026-12-17T18:34:10Z"
+   "t": "2026-12-17T18:51:22Z"
   },
   "BULL": {
    "p": 3.955,
@@ -4855,9 +4878,9 @@
    "t": "2026-12-17T15:03:56Z"
   },
   "CFR": {
-   "p": 129.96,
+   "p": 129.77,
    "pc": 128.08,
-   "t": "2026-12-17T18:34:10Z"
+   "t": "2026-12-17T18:51:22Z"
   },
   "CL": {
    "p": 94.1,
@@ -4870,9 +4893,9 @@
    "t": "2026-12-17T16:04:00Z"
   },
   "CMPS": {
-   "p": 10.78,
+   "p": 10.865,
    "pc": 9.595,
-   "t": "2026-12-17T18:34:10Z"
+   "t": "2026-12-17T18:51:22Z"
   },
   "CNR": {
    "p": 75.44,
@@ -4922,12 +4945,12 @@
   "FLG": {
    "p": 9.485,
    "pc": 9.15,
-   "t": "2026-12-17T18:34:10Z"
+   "t": "2026-12-17T18:51:22Z"
   },
   "FTC": {
    "p": 161.33,
    "pc": 162.93,
-   "t": "2026-12-17T18:34:10Z"
+   "t": "2026-12-17T18:51:22Z"
   },
   "GEHC": {
    "p": 76.78,
@@ -4940,9 +4963,9 @@
    "t": "2026-12-17T18:04:11Z"
   },
   "GLPI": {
-   "p": 37.205,
+   "p": 37.105,
    "pc": 37.265,
-   "t": "2026-12-17T18:34:10Z"
+   "t": "2026-12-17T18:51:22Z"
   },
   "HAL": {
    "p": 28.265,
@@ -5010,9 +5033,9 @@
    "t": "2026-12-17T16:04:00Z"
   },
   "NDAQ": {
-   "p": 110.52,
+   "p": 110.63,
    "pc": 109.22,
-   "t": "2026-12-17T18:34:10Z"
+   "t": "2026-12-17T18:51:22Z"
   },
   "NOW": {
    "p": 77.09,
@@ -5040,14 +5063,14 @@
    "t": "2026-12-17T15:34:10Z"
   },
   "PSO": {
-   "p": 16.64,
+   "p": 16.62,
    "pc": 16.71,
-   "t": "2026-12-17T18:34:10Z"
+   "t": "2026-12-17T18:51:22Z"
   },
   "ROP": {
-   "p": 450.89,
+   "p": 447.83,
    "pc": 445.41,
-   "t": "2026-12-17T18:34:10Z"
+   "t": "2026-12-17T18:51:22Z"
   },
   "SCHW": {
    "p": 91.58,
@@ -5070,9 +5093,9 @@
    "t": "2026-12-17T16:04:00Z"
   },
   "SNY": {
-   "p": 51.7,
+   "p": 51.57,
    "pc": 51.79,
-   "t": "2026-12-17T18:34:10Z"
+   "t": "2026-12-17T18:51:22Z"
   },
   "SPG": {
    "p": 220.32,
@@ -5125,14 +5148,14 @@
    "t": "2026-12-17T17:34:05Z"
   },
   "VOD": {
-   "p": 15.705,
+   "p": 15.7,
    "pc": 15.345,
-   "t": "2026-12-17T18:34:10Z"
+   "t": "2026-12-17T18:51:22Z"
   },
   "WTW": {
-   "p": 342.36,
+   "p": 342.68,
    "pc": 342.06,
-   "t": "2026-12-17T18:34:10Z"
+   "t": "2026-12-17T18:51:22Z"
   },
   "ZGN": {
    "p": 10.65,
