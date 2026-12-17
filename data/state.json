@@ -6,6 +6,13 @@
    "llm_usd": 0.35127,
    "tokens_in": 41806,
    "tokens_out": 38475
+  },
+  "2026-12-17": {
+   "calls": 0,
+   "infra_usd": 0.0,
+   "llm_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0
   }
  },
  "cycles": [
@@ -242,6 +249,18 @@
     "market closed": 1
    },
    "sold": 0
+  },
+  {
+   "at": "2026-12-17T01:43:20Z",
+   "bought": 0,
+   "errors": [],
+   "market_open": false,
+   "scanned": 0,
+   "screened": 0,
+   "skips": {
+    "market closed": 1
+   },
+   "sold": 0
   }
  ],
  "equity": [
@@ -462,27 +481,39 @@
    "equity": 100081.96,
    "spy": 696.18,
    "t": "2026-12-16T22:05:38Z"
+  },
+  {
+   "cash": 91094.61,
+   "equity": 100067.34,
+   "spy": 696.18,
+   "t": "2026-12-17T01:43:20Z"
+  },
+  {
+   "cash": 91094.61,
+   "equity": 100067.34,
+   "spy": 696.18,
+   "t": "2026-12-17T01:43:20Z"
   }
  ],
  "ignored_mail_total": 33,
  "last_error": null,
- "last_ok_at": "2026-12-16T22:05:42Z",
+ "last_ok_at": "2026-12-17T01:43:23Z",
  "last_report_at": "2026-12-16T21:54:05Z",
- "last_started_at": "2026-12-16T22:05:38Z",
+ "last_started_at": "2026-12-17T01:43:20Z",
  "lessons": [],
  "live": {
-  "at": "2026-12-16T22:05:38Z",
+  "at": "2026-12-17T01:43:20Z",
   "cash": 91094.61,
-  "equity": 100081.96,
+  "equity": 100067.34,
   "positions": [
    {
     "avg": 9.24,
-    "pl": 19.02,
-    "plpc": 0.00649,
-    "price": 9.3,
+    "pl": 10.0806,
+    "plpc": 0.00344,
+    "price": 9.2718,
     "qty": 317.0,
     "symbol": "FLG",
-    "value": 2948.1
+    "value": 2939.1606
    },
    {
     "avg": 37.29,
@@ -495,12 +526,12 @@
    },
    {
     "avg": 794.89,
-    "pl": 64.44,
-    "plpc": 0.02027,
-    "price": 811.0,
+    "pl": 58.76,
+    "plpc": 0.01848,
+    "price": 809.58,
     "qty": 4.0,
     "symbol": "MU",
-    "value": 3244.0
+    "value": 3238.32
    }
   ]
  },
