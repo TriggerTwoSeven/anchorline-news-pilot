@@ -1131,13 +1131,19 @@
    "equity": 100511.86,
    "spy": 725.75,
    "t": "2026-12-18T18:06:35Z"
+  },
+  {
+   "cash": 93969.66,
+   "equity": 100513.86,
+   "spy": 725.97,
+   "t": "2026-12-18T18:18:04Z"
   }
  ],
  "ignored_mail_total": 48,
  "last_error": null,
- "last_ok_at": "2026-12-18T18:06:51Z",
- "last_report_at": "2026-12-17T18:35:21Z",
- "last_started_at": "2026-12-18T18:06:35Z",
+ "last_ok_at": "2026-12-18T18:18:12Z",
+ "last_report_at": "2026-12-18T18:18:04Z",
+ "last_started_at": "2026-12-18T18:18:04Z",
  "lessons": [
   {
    "at": "2026-12-17T15:34:10Z",
@@ -1157,27 +1163,27 @@
   }
  ],
  "live": {
-  "at": "2026-12-18T18:06:35Z",
+  "at": "2026-12-18T18:18:04Z",
   "cash": 93969.66,
-  "equity": 100511.86,
+  "equity": 100513.86,
   "positions": [
    {
     "avg": 30.69,
-    "pl": 72.28,
-    "plpc": 0.02265,
-    "price": 31.385,
+    "pl": 73.84,
+    "plpc": 0.02313,
+    "price": 31.4,
     "qty": 104.0,
     "symbol": "CCL",
-    "value": 3264.04
+    "value": 3265.6
    },
    {
     "avg": 110.76,
-    "pl": 66.12,
-    "plpc": 0.02059,
-    "price": 113.04,
+    "pl": 66.555,
+    "plpc": 0.02072,
+    "price": 113.055,
     "qty": 29.0,
     "symbol": "NDAQ",
-    "value": 3278.16
+    "value": 3278.595
    }
   ]
  },
@@ -5602,20 +5608,7 @@
  "replies": {
   "2026-12-18": 1
  },
- "report_events": [
-  "1 other email(s) ignored (not from the authorised sender; contents not stored).",
-  "1 other email(s) ignored (not from the authorised sender; contents not stored).",
-  "1 other email(s) ignored (not from the authorised sender; contents not stored).",
-  "1 other email(s) ignored (not from the authorised sender; contents not stored).",
-  "1 other email(s) ignored (not from the authorised sender; contents not stored).",
-  "2 other email(s) ignored (not from the authorised sender; contents not stored).",
-  "1 other email(s) ignored (not from the authorised sender; contents not stored).",
-  "LEARNED: GLPI max hold reached (3 trading days) closed +0.21% -> source alpaca:fiscal.ai trust 1.20 -> 1.21",
-  "LEARNED: FLG max hold reached (3 trading days) closed +2.71% -> source alpaca:fiscal.ai trust 1.21 -> 1.39",
-  "LEARNED: KMX take-profit +5.1% closed +5.11% -> source alpaca:fiscal.ai trust 1.39 -> 1.50",
-  "RULE CHANGE applied from 'Change to pilot conditions: 5% limit per stock': {'max_position_pct': 0.05, 'operator_notes': 'Effective from the US trading session of Monday 21 December 2026; applies to both new purchases and existing holdings.'}",
-  "1 other email(s) ignored (not from the authorised sender; contents not stored)."
- ],
+ "report_events": [],
  "rule_log": [
   {
    "applied": {
