@@ -15,11 +15,11 @@
    "tokens_out": 34625
   },
   "2026-12-18": {
-   "calls": 7,
+   "calls": 8,
    "infra_usd": 0.0,
-   "llm_usd": 0.192247,
-   "tokens_in": 24534,
-   "tokens_out": 20726
+   "llm_usd": 0.200831,
+   "tokens_in": 25827,
+   "tokens_out": 21612
   }
  },
  "cycles": [
@@ -567,6 +567,19 @@
     "model judged not tradable": 20
    },
    "sold": 0
+  },
+  {
+   "at": "2026-12-18T17:36:31Z",
+   "bought": 0,
+   "breaker": false,
+   "errors": [],
+   "market_open": true,
+   "scanned": 233,
+   "screened": 8,
+   "skips": {
+    "model judged not tradable": 8
+   },
+   "sold": 0
   }
  ],
  "equity": [
@@ -1081,13 +1094,25 @@
    "equity": 100520.91,
    "spy": 727.76,
    "t": "2026-12-18T17:06:29Z"
+  },
+  {
+   "cash": 93969.66,
+   "equity": 100515.22,
+   "spy": 727.36,
+   "t": "2026-12-18T17:36:31Z"
+  },
+  {
+   "cash": 93969.66,
+   "equity": 100516.38,
+   "spy": 727.33,
+   "t": "2026-12-18T17:36:31Z"
   }
  ],
  "ignored_mail_total": 48,
  "last_error": null,
- "last_ok_at": "2026-12-18T17:07:02Z",
+ "last_ok_at": "2026-12-18T17:36:48Z",
  "last_report_at": "2026-12-17T18:35:21Z",
- "last_started_at": "2026-12-18T17:06:29Z",
+ "last_started_at": "2026-12-18T17:36:31Z",
  "lessons": [
   {
    "at": "2026-12-17T15:34:10Z",
@@ -1107,27 +1132,27 @@
   }
  ],
  "live": {
-  "at": "2026-12-18T17:06:29Z",
+  "at": "2026-12-18T17:36:31Z",
   "cash": 93969.66,
-  "equity": 100520.91,
+  "equity": 100516.38,
   "positions": [
    {
     "avg": 30.69,
-    "pl": 71.76,
-    "plpc": 0.02248,
-    "price": 31.38,
+    "pl": 64.3344,
+    "plpc": 0.02016,
+    "price": 31.3086,
     "qty": 104.0,
     "symbol": "CCL",
-    "value": 3263.52
+    "value": 3256.0944
    },
    {
     "avg": 110.76,
-    "pl": 75.69,
-    "plpc": 0.02356,
-    "price": 113.37,
+    "pl": 78.59,
+    "plpc": 0.02447,
+    "price": 113.47,
     "qty": 29.0,
     "symbol": "NDAQ",
-    "value": 3287.73
+    "value": 3290.63
    }
   ]
  },
@@ -1140,6 +1165,166 @@
   }
  ],
  "news_log": [
+  {
+   "dec": "read",
+   "h": "Pollen Street Reported as Potential Participant in BFF Bank Capital Increase",
+   "id": "alp-147667723",
+   "pub": "2026-12-18T17:32:25Z",
+   "seen": "2026-12-18T17:36:31Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "POLN"
+   ],
+   "url": "https://www.milanofinanza.it/news/bff-alla-firma-con-cerberus-cda-in-corso-per-il-via-libera-all-aumento-di-capitale-da-400-milioni-il-202612171838308747"
+  },
+  {
+   "conf": 0.1,
+   "dec": "skip",
+   "h": "Baird Downgrades Capri Holdings to Neutral",
+   "id": "alp-147667722",
+   "mr": "Baird downgraded Capri Holdings to Neutral; we are long-only and do not hold CPRI.",
+   "pub": "2026-12-18T17:32:15Z",
+   "seen": "2026-12-18T17:36:31Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "CPRI"
+   ],
+   "url": "https://www.marketscreener.com/news/baird-downgrades-capri-holdings-to-neutral-from-outperform-price-target-is-18-ce7850ddd08dfe26"
+  },
+  {
+   "conf": 0.1,
+   "dec": "skip",
+   "h": "YouGov Survey Reports on British Intentions for Veganuary 2027",
+   "id": "alp-147667721",
+   "mr": "Routine YouGov consumer survey with no material catalyst and likely ticker misattribution to Clear Secure (YOU).",
+   "pub": "2026-12-18T17:32:14Z",
+   "seen": "2026-12-18T17:36:31Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "YOU"
+   ],
+   "url": "https://tickernews.co/three-percent-of-britons-plan-vegan-diet-for-january-2027/"
+  },
+  {
+   "conf": 0.1,
+   "dec": "skip",
+   "h": "YouGov Releases Data on 2026 Black Friday and Cyber Monday Shopping",
+   "id": "alp-147667720",
+   "mr": "Routine YouGov retail survey with no material financial catalyst and likely ticker misattribution.",
+   "pub": "2026-12-18T17:32:14Z",
+   "seen": "2026-12-18T17:36:31Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "YOU"
+   ],
+   "url": "https://tickernews.co/black-friday-2026-shopping-trends-in-the-u-s/"
+  },
+  {
+   "conf": 0.1,
+   "dec": "skip",
+   "h": "YouGov Publishes Third-Quarter 2026 Beer Favorability Rankings",
+   "id": "alp-147667719",
+   "mr": "Routine YouGov beer favorability survey with no actionable catalyst and likely ticker misattribution.",
+   "pub": "2026-12-18T17:32:14Z",
+   "seen": "2026-12-18T17:36:31Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "YOU"
+   ],
+   "url": "https://wjno.iheart.com/content/2026-12-18-corona-named-americas-favorite-beer-in-latest-national-poll/"
+  },
+  {
+   "conf": 0.2,
+   "dec": "skip",
+   "h": "Analysts Adjust Price Targets for Accenture Following Fiscal Q1 Results",
+   "id": "alp-147666615",
+   "mr": "Vague summary noting analysts adjusted price targets following Q1 results without specifying direction or magnitude.",
+   "pub": "2026-12-18T17:31:56Z",
+   "seen": "2026-12-18T17:36:31Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "ACN"
+   ],
+   "url": "https://www.marketscreener.com/news/accenture-s-ai-cybersecurity-spending-may-crowd-out-other-services-spend-morgan-stanley-says-ce7850d2db81f724"
+  },
+  {
+   "dec": "read",
+   "h": "Railpen Selects Galliford Try for Smithfield Office Upgrade",
+   "id": "alp-147666614",
+   "pub": "2026-12-18T17:31:48Z",
+   "seen": "2026-12-18T17:36:31Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "GFRD"
+   ],
+   "url": "https://www.finanznachrichten.de/nachrichten/nachrichten-alle.htm"
+  },
+  {
+   "conf": 0.1,
+   "dec": "skip",
+   "h": "Form 8.5 (EPT/RI) Disclosure for Advanced Medical Solutions Group Plc",
+   "id": "alp-147666613",
+   "mr": "Routine UK Takeover Code Form 8.5 dealing disclosure with no clear directional catalyst for a US stock trade.",
+   "pub": "2026-12-18T17:31:37Z",
+   "seen": "2026-12-18T17:36:31Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "AMS"
+   ],
+   "url": "https://www.globenewswire.com/news-release/2026/12/18/3424205/0/en/form-8-5-ept-ri-advanced-medical-solutions-group-plc.html"
+  },
+  {
+   "conf": 0.2,
+   "dec": "skip",
+   "h": "AstraZeneca Advances Clinical Evaluation of AZD6750",
+   "id": "alp-147666612",
+   "mr": "Ongoing Phase 1/2 clinical evaluation update without new trial readout data or regulatory milestone to drive a 1-3 day move.",
+   "pub": "2026-12-18T17:31:29Z",
+   "seen": "2026-12-18T17:36:31Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "AZN"
+   ],
+   "url": "https://www.globenewswire.com/news-release/2026/12/18/3424512/28124/en/2026-nonmelanoma-skin-cancer-drug-pipeline-and-clinical-trials-analysis-report-key-insights-into-cemiplimab-azd6750-and-rp1.html"
+  },
+  {
+   "conf": 0.1,
+   "dec": "skip",
+   "h": "Fuller, Smith & Turner P.L.C. Announces Director Share Purchase",
+   "id": "alp-147666611",
+   "mr": "Immaterial UK insider purchase of 32 shares with no actionable US trading catalyst.",
+   "pub": "2026-12-18T17:31:26Z",
+   "seen": "2026-12-18T17:36:31Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "FSTA"
+   ],
+   "url": "https://www.finanznachrichten.de/nachrichten-2026-12/70427209-fuller-smith-turner-plc-director-pdmr-shareholding-015.htm"
+  },
+  {
+   "dec": "read",
+   "h": "Ninety One UK Limited Form 8.3 Disclosure Regarding Melrose Industries Plc",
+   "id": "alp-147666610",
+   "pub": "2026-12-18T17:31:24Z",
+   "seen": "2026-12-18T17:36:31Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "N91"
+   ],
+   "url": "https://www.finanznachrichten.de/nachrichten-2026-12/70413254-ninety-one-uk-limited-form-8-3-melrose-industries-plc-008.htm"
+  },
+  {
+   "dec": "read",
+   "h": "Jupiter Fund Management CFO/COO Executes Options and Sells Shares",
+   "id": "alp-147666609",
+   "pub": "2026-12-18T17:31:20Z",
+   "seen": "2026-12-18T17:36:31Z",
+   "src": "alpaca:fiscal.ai",
+   "tk": [
+    "JUP"
+   ],
+   "url": "https://www.investegate.co.uk/announcement/rns/jupiter-fund-management--jup/director-pdmr-shareholding/9934443"
+  },
   {
    "conf": 0.1,
    "dec": "skip",
@@ -1173,7 +1358,7 @@
    "h": "Analyst Actions Regarding Demant A/S",
    "id": "alp-147634824",
    "pub": "2026-12-18T17:02:40Z",
-   "seen": "2026-12-18T17:06:29Z",
+   "seen": "2026-12-18T17:36:31Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "DEMANT"
@@ -1185,7 +1370,7 @@
    "h": "Rheinmetall Plans New US Shipbuilding Facility in Florida",
    "id": "alp-147634823",
    "pub": "2026-12-18T17:02:29Z",
-   "seen": "2026-12-18T17:06:29Z",
+   "seen": "2026-12-18T17:36:31Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "RHM"
@@ -1197,7 +1382,7 @@
    "h": "Aurubis AG Announces 2027 Annual General Meeting and Dividend Proposal",
    "id": "alp-147634822",
    "pub": "2026-12-18T17:02:25Z",
-   "seen": "2026-12-18T17:06:29Z",
+   "seen": "2026-12-18T17:36:31Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "NDA"
@@ -1237,7 +1422,7 @@
    "h": "\u00d8rsted to Sell 50% Stake in Baltica 3 Wind Farm JV to PGE",
    "id": "alp-147634819",
    "pub": "2026-12-18T17:02:22Z",
-   "seen": "2026-12-18T17:06:29Z",
+   "seen": "2026-12-18T17:36:31Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "PGE"
@@ -1249,7 +1434,7 @@
    "h": "1913 Group Acquires Atelier Versace",
    "id": "alp-147634816",
    "pub": "2026-12-18T17:02:15Z",
-   "seen": "2026-12-18T17:06:29Z",
+   "seen": "2026-12-18T17:36:31Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "1913"
@@ -1261,7 +1446,7 @@
    "h": "Vonovia and Free State of Bavaria Sign Housing Construction MoU",
    "id": "alp-147634818",
    "pub": "2026-12-18T17:02:15Z",
-   "seen": "2026-12-18T17:06:29Z",
+   "seen": "2026-12-18T17:36:31Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "VNA"
@@ -1273,7 +1458,7 @@
    "h": "Barclays Lowers Price Target for 1913 Group",
    "id": "alp-147634817",
    "pub": "2026-12-18T17:02:15Z",
-   "seen": "2026-12-18T17:06:29Z",
+   "seen": "2026-12-18T17:36:31Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "1913"
@@ -1285,7 +1470,7 @@
    "h": "Berenberg Research Issues Buy Rating for Coface SA",
    "id": "alp-147634815",
    "pub": "2026-12-18T17:02:14Z",
-   "seen": "2026-12-18T17:06:29Z",
+   "seen": "2026-12-18T17:36:31Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "COFA"
@@ -1325,7 +1510,7 @@
    "h": "KBC Group NV Announces Results of Annual Employee Capital Increase",
    "id": "alp-147634810",
    "pub": "2026-12-18T17:02:07Z",
-   "seen": "2026-12-18T17:06:29Z",
+   "seen": "2026-12-18T17:36:31Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "KBC"
@@ -1337,7 +1522,7 @@
    "h": "MAN Truck & Bus Announces \u20ac1 Billion Investment and Long-Term Labor Agreement",
    "id": "alp-147634809",
    "pub": "2026-12-18T17:02:04Z",
-   "seen": "2026-12-18T17:06:29Z",
+   "seen": "2026-12-18T17:36:31Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "8TRA"
@@ -1349,7 +1534,7 @@
    "h": "Renault Clio Named 'Car of the Year 2027' in Greece",
    "id": "alp-147634808",
    "pub": "2026-12-18T17:02:01Z",
-   "seen": "2026-12-18T17:06:29Z",
+   "seen": "2026-12-18T17:36:31Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "RNO"
@@ -1389,7 +1574,7 @@
    "h": "SWISS Pilot Union Reports Stalled Contract Negotiations",
    "id": "alp-147634801",
    "pub": "2026-12-18T17:01:59Z",
-   "seen": "2026-12-18T17:06:29Z",
+   "seen": "2026-12-18T17:36:31Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "LHA"
@@ -1401,7 +1586,7 @@
    "h": "Vestas Secures 65 MW Order in Germany",
    "id": "alp-147634805",
    "pub": "2026-12-18T17:01:59Z",
-   "seen": "2026-12-18T17:06:29Z",
+   "seen": "2026-12-18T17:36:31Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "VWS"
@@ -1413,7 +1598,7 @@
    "h": "SCOR Completes Reinsurance Transactions for Postal Life Insurance Policies",
    "id": "alp-147633728",
    "pub": "2026-12-18T17:01:58Z",
-   "seen": "2026-12-18T17:06:29Z",
+   "seen": "2026-12-18T17:36:31Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "SCR"
@@ -1467,7 +1652,7 @@
    "h": "Alstom and Rheinmetall Agree on Future of Kassel Plant",
    "id": "alp-147633725",
    "pub": "2026-12-18T17:01:56Z",
-   "seen": "2026-12-18T17:06:29Z",
+   "seen": "2026-12-18T17:36:31Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "ALO"
@@ -1527,7 +1712,7 @@
    "h": "General Court Dismisses Puma SE Challenge to EU Design Validity",
    "id": "alp-147633719",
    "pub": "2026-12-18T17:01:53Z",
-   "seen": "2026-12-18T17:06:29Z",
+   "seen": "2026-12-18T17:36:31Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "PUM"
@@ -1623,7 +1808,7 @@
    "h": "Wolters Kluwer Acquires Dutch Legal AI Startup Zeno",
    "id": "alp-147633690",
    "pub": "2026-12-18T17:01:34Z",
-   "seen": "2026-12-18T17:06:29Z",
+   "seen": "2026-12-18T17:36:31Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "WKL"
@@ -1635,7 +1820,7 @@
    "h": "Hiya and Orange Partner to Expand Branded Calling in France",
    "id": "alp-147633686",
    "pub": "2026-12-18T17:01:32Z",
-   "seen": "2026-12-18T17:06:29Z",
+   "seen": "2026-12-18T17:36:31Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "EN"
@@ -1675,7 +1860,7 @@
    "h": "Multiconsult and Rejlers Merger Receives Required Clearances",
    "id": "alp-147603953",
    "pub": "2026-12-18T16:32:40Z",
-   "seen": "2026-12-18T17:06:29Z",
+   "seen": "2026-12-18T17:36:31Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "MULTI"
@@ -1713,7 +1898,7 @@
    "h": "EU Approves Vicinity Energy's Purchase by Antin Infrastructure Partners",
    "id": "alp-147603946",
    "pub": "2026-12-18T16:32:20Z",
-   "seen": "2026-12-18T17:06:29Z",
+   "seen": "2026-12-18T17:36:31Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "ANTIN"
@@ -1725,7 +1910,7 @@
    "h": "End\u00far Acquires B\u00e4ckstr\u00f6m Anl\u00e4ggning for 620 Million SEK",
    "id": "alp-147603945",
    "pub": "2026-12-18T16:32:17Z",
-   "seen": "2026-12-18T17:06:29Z",
+   "seen": "2026-12-18T17:36:31Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "ENDUR"
@@ -1737,7 +1922,7 @@
    "h": "Linc Rejects ANI Pharmaceuticals' Takeover Bid for Egetis Therapeutics",
    "id": "alp-147603941",
    "pub": "2026-12-18T16:32:14Z",
-   "seen": "2026-12-18T17:06:29Z",
+   "seen": "2026-12-18T17:36:31Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "EGTX"
@@ -1839,7 +2024,7 @@
    "h": "SpareBank 1 Nord-Norge acquires own equity certificates for employees",
    "id": "alp-147602927",
    "pub": "2026-12-18T16:31:58Z",
-   "seen": "2026-12-18T17:06:29Z",
+   "seen": "2026-12-18T17:36:31Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "NONG"
@@ -1851,7 +2036,7 @@
    "h": "Analyst Firm MPCM Raises Price Target for Singulus Technologies AG",
    "id": "alp-147602926",
    "pub": "2026-12-18T16:31:58Z",
-   "seen": "2026-12-18T17:06:29Z",
+   "seen": "2026-12-18T17:36:31Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "SNG"
@@ -1953,7 +2138,7 @@
    "h": "First Capital Partner GmbH Publishes Partial Offer for PATRIZIA SE Shares",
    "id": "alp-147602918",
    "pub": "2026-12-18T16:31:52Z",
-   "seen": "2026-12-18T17:06:29Z",
+   "seen": "2026-12-18T17:36:31Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "PAT"
@@ -1965,7 +2150,7 @@
    "h": "Pareto Securities Raises Price Target for Instalco",
    "id": "alp-147602917",
    "pub": "2026-12-18T16:31:52Z",
-   "seen": "2026-12-18T17:06:29Z",
+   "seen": "2026-12-18T17:36:31Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "INSTAL"
@@ -1977,7 +2162,7 @@
    "h": "Ernst Russ AG Expands Bulker Fleet and Sells Container Vessel",
    "id": "alp-147602916",
    "pub": "2026-12-18T16:31:50Z",
-   "seen": "2026-12-18T17:06:29Z",
+   "seen": "2026-12-18T17:36:31Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "ERAG"
@@ -2015,7 +2200,7 @@
    "h": "Infracore SA Potential Acquisition of GZO Spital Wetzikon Assets Following Bankruptcy Filing",
    "id": "alp-147602914",
    "pub": "2026-12-18T16:31:49Z",
-   "seen": "2026-12-18T17:06:29Z",
+   "seen": "2026-12-18T17:36:31Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "INFRAC"
@@ -2201,7 +2386,7 @@
    "h": "AEVIS VICTORIA SA Subsidiaries Pursue Acquisition of GZO Spital Wetzikon Following Bankruptcy",
    "id": "alp-147602898",
    "pub": "2026-12-18T16:31:42Z",
-   "seen": "2026-12-18T17:06:29Z",
+   "seen": "2026-12-18T17:36:31Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "AEVS"
@@ -2213,7 +2398,7 @@
    "h": "GFT Technologies Extends CEO Marco Santos' Contract Until End of 2031",
    "id": "alp-147602897",
    "pub": "2026-12-18T16:31:42Z",
-   "seen": "2026-12-18T17:06:29Z",
+   "seen": "2026-12-18T17:36:31Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "GFT"
@@ -2253,7 +2438,7 @@
    "h": "Entra ASA Receives Approval for Renewed Base Prospectus",
    "id": "alp-147602894",
    "pub": "2026-12-18T16:31:36Z",
-   "seen": "2026-12-18T17:06:29Z",
+   "seen": "2026-12-18T17:36:31Z",
    "src": "alpaca:fiscal.ai",
    "tk": [
     "ENTRA"
@@ -3574,7 +3759,7 @@
    "h": "8-K - ENB Financial Corp",
    "id": "sec-561f0243bd0bcebe",
    "pub": "2026-12-18T11:11:32-05:00",
-   "seen": "2026-12-18T17:06:29Z",
+   "seen": "2026-12-18T17:36:31Z",
    "src": "sec:8-k",
    "tk": [
     "ENBP"
@@ -3712,7 +3897,7 @@
    "h": "8-K - Karyopharm Therapeutics Inc.",
    "id": "sec-a903a79e3d3c0eea",
    "pub": "2026-12-18T09:02:27-05:00",
-   "seen": "2026-12-18T17:06:29Z",
+   "seen": "2026-12-18T17:36:31Z",
    "src": "sec:8-k",
    "tk": [
     "KPTIQ"
@@ -4018,7 +4203,7 @@
    "h": "8-K - SharonAI Holdings Inc.",
    "id": "sec-2b82dc801bb727d0",
    "pub": "2026-12-18T07:00:41-05:00",
-   "seen": "2026-12-18T17:06:29Z",
+   "seen": "2026-12-18T17:36:31Z",
    "src": "sec:8-k",
    "tk": [
     "SHAZW"
@@ -4240,7 +4425,7 @@
    "h": "8-K - NEWS CORP",
    "id": "sec-3b080e1c8fed9222",
    "pub": "2026-12-17T20:20:22-05:00",
-   "seen": "2026-12-18T17:06:29Z",
+   "seen": "2026-12-18T17:36:31Z",
    "src": "sec:8-k",
    "tk": [
     "NWSLL"
@@ -4997,174 +5182,6 @@
     "AFG"
    ],
    "url": "https://insurancenewsnet.com/oarticle/am-best-affirms-credit-ratings-of-american-financial-group-inc-and-its-key-operating-subsidiaries-6"
-  },
-  {
-   "conf": 0.0,
-   "dec": "skip",
-   "h": "CMC Announces Recast of North America Steel Group Operating Metrics",
-   "id": "alp-146824760",
-   "mr": "Recasting segment operating metric calculations is an internal reporting alignment update rather than a fundamental performance catalyst.",
-   "pub": "2026-12-17T19:03:02Z",
-   "seen": "2026-12-17T19:34:24Z",
-   "src": "alpaca:fiscal.ai",
-   "tk": [
-    "CMC"
-   ],
-   "url": "https://www.prnewswire.com/news-releases/cmc-announces-recast-operating-statistics-302969997.html"
-  },
-  {
-   "conf": 0.48,
-   "dec": "skip",
-   "h": "Elevar Therapeutics Announces Commercial Availability of LYRFIGTU\u2122 (lirafugratinib) in the U.S.",
-   "id": "alp-146824759",
-   "mr": "Elevar Therapeutics' U.S. commercial launch of licensed lirafugratinib follows prior regulatory approval and is typically already priced in.",
-   "pub": "2026-12-17T19:03:02Z",
-   "seen": "2026-12-17T20:04:25Z",
-   "src": "alpaca:fiscal.ai",
-   "tk": [
-    "RLAY"
-   ],
-   "url": "https://www.globenewswire.com/news-release/2026/12/17/3423705/0/en/elevar-therapeutics-announces-lyrfigtu-lirafugratinib-is-now-commercially-available-in-the-u-s-for-patients-with-previously-treated-fgfr2-altered-cholangiocarcinoma.html"
-  },
-  {
-   "conf": 0.45,
-   "dec": "skip",
-   "h": "National Fuel Gas Named 2026 Utility Customer Champion by Escalent",
-   "id": "alp-146823201",
-   "mr": "Receiving a utility customer champion award from Escalent is non-material PR.",
-   "pub": "2026-12-17T19:03:00Z",
-   "seen": "2026-12-17T20:04:25Z",
-   "src": "alpaca:fiscal.ai",
-   "tk": [
-    "NFG"
-   ],
-   "url": "https://www.globenewswire.com/news-release/2026/12/17/3423460/0/en/affordability-pressures-weigh-on-customer-engagement-with-energy-utilities-but-brand-trust-and-product-experience-hold-steady.html"
-  },
-  {
-   "conf": 0.45,
-   "dec": "skip",
-   "h": "Jersey Mike's Subs Named a Top Brand for Customer Satisfaction in 2026",
-   "id": "alp-146823200",
-   "mr": "Customer satisfaction award recognition in the 2026 ACSI is non-material PR.",
-   "pub": "2026-12-17T19:02:58Z",
-   "seen": "2026-12-17T20:04:25Z",
-   "src": "alpaca:fiscal.ai",
-   "tk": [
-    "JMKE"
-   ],
-   "url": "https://www.fidelity.com/news/article/technology/202612170804BIZWIRE_USPR_____20261217_BW834470"
-  },
-  {
-   "conf": 0.45,
-   "dec": "skip",
-   "h": "Genpact Recognized as a Rising Star in 2026 ISG Provider Lens Report",
-   "id": "alp-146823199",
-   "mr": "Being named a Rising Star in an ISG industry report is promotional marketing news without earnings impact.",
-   "pub": "2026-12-17T19:02:57Z",
-   "seen": "2026-12-17T20:04:25Z",
-   "src": "alpaca:fiscal.ai",
-   "tk": [
-    "G"
-   ],
-   "url": "https://www.fidelity.com/news/article/technology/202612170400BIZWIRE_USPR_____20261217_BW033153"
-  },
-  {
-   "conf": 0.45,
-   "dec": "skip",
-   "h": "EXL Named a Leader in Everest Group's BFS Agentic Business Operations PEAK Matrix Assessment 2026",
-   "id": "alp-146823198",
-   "mr": "Recognition in an Everest Group PEAK Matrix assessment is routine marketing PR, not a trading catalyst.",
-   "pub": "2026-12-17T19:02:57Z",
-   "seen": "2026-12-17T20:04:25Z",
-   "src": "alpaca:fiscal.ai",
-   "tk": [
-    "EXLS"
-   ],
-   "url": "https://www.morningstar.com/news/globe-newswire/9898207/exl-recognized-as-a-leader-in-the-everest-group-bfs-agentic-business-operations-peak-matrix-assessment-2026"
-  },
-  {
-   "conf": 0.45,
-   "dec": "skip",
-   "h": "Smithfield Foods Partners with Kroger for Annual Holiday Meal Distribution",
-   "id": "alp-146823197",
-   "mr": "Charitable holiday meal distribution with Kroger is community PR with no financial impact.",
-   "pub": "2026-12-17T19:02:56Z",
-   "seen": "2026-12-17T20:04:25Z",
-   "src": "alpaca:fiscal.ai",
-   "tk": [
-    "SFD"
-   ],
-   "url": "https://www.morningstar.com/news/globe-newswire/9898291/smithfield-foods-and-kroger-provide-1000-holiday-meals-to-hampton-roads-families"
-  },
-  {
-   "conf": 0.48,
-   "dec": "skip",
-   "h": "Piper Sandler Initiates Coverage of CAVA Group, Inc. with Overweight Rating",
-   "id": "alp-146823196",
-   "mr": "Piper Sandler initiated coverage with an Overweight rating and $78 price target, but without current price context or fresh fundamental news, an intraday initiation is prone to already being priced in.",
-   "pub": "2026-12-17T19:02:56Z",
-   "seen": "2026-12-17T20:04:25Z",
-   "src": "alpaca:fiscal.ai",
-   "tk": [
-    "CAVA"
-   ],
-   "url": "https://www.moomoo.com/hant/news/flash/1007905612/cava-group-inc-piper-sandler-initiates-coverage-with-overweight-rating"
-  },
-  {
-   "conf": 0.3,
-   "dec": "skip",
-   "h": "Lockheed Martin Awarded U.S. Army Contract for Guam Defense System",
-   "id": "alp-146823194",
-   "mr": "An Army contract of up to $135 million is routine and immaterial relative to Lockheed Martin's scale and backlog.",
-   "pub": "2026-12-17T19:02:53Z",
-   "seen": "2026-12-17T19:04:21Z",
-   "src": "alpaca:fiscal.ai",
-   "tk": [
-    "LMT"
-   ],
-   "url": "https://de.marketscreener.com/boerse-nachrichten/lockheed-martin-erhaelt-auftrag-der-us-armee-ueber-bis-zu-135-mio-usd-fuer-verteidigungssystem-fuer-gua-ce7850ddda8ef127"
-  },
-  {
-   "conf": 0.48,
-   "dec": "skip",
-   "h": "Lockheed Martin Completes PAC-3 Edge Seeker Compatibility Testing",
-   "id": "alp-146823195",
-   "mr": "Completing compatibility testing for the PAC-3 Edge seeker is an incremental technical milestone without a newly awarded contract.",
-   "pub": "2026-12-17T19:02:53Z",
-   "seen": "2026-12-17T20:04:25Z",
-   "src": "alpaca:fiscal.ai",
-   "tk": [
-    "LMT"
-   ],
-   "url": "https://www.prnewswire.com/news-releases/pac-3-edge-team-completes-seeker-compatibility-test-advancing-future-interceptor-development-302969908.html"
-  },
-  {
-   "conf": 0.45,
-   "dec": "skip",
-   "h": "CIBC Adjusts Price Target for South Bow Corporation",
-   "id": "alp-146823193",
-   "mr": "CIBC raised its price target slightly from CA$35 to CA$36 while maintaining a Neutral rating, offering no compelling upside catalyst.",
-   "pub": "2026-12-17T19:02:53Z",
-   "seen": "2026-12-17T20:04:25Z",
-   "src": "alpaca:fiscal.ai",
-   "tk": [
-    "SOBO"
-   ],
-   "url": "https://www.moomoo.com/news/post/1007913015/cibc-raises-price-target-on-five-energy-infrastructure-stocks"
-  },
-  {
-   "conf": 0.46,
-   "dec": "skip",
-   "h": "Roper Technologies Seen With Favorable Q4 Setup, Oppenheimer Says",
-   "id": "alp-146823192",
-   "mr": "Oppenheimer expressing a positive Q4 setup is vague analyst commentary rather than a concrete rating or fundamental event.",
-   "pub": "2026-12-17T19:02:52Z",
-   "seen": "2026-12-17T20:04:25Z",
-   "src": "alpaca:fiscal.ai",
-   "tk": [
-    "ROP"
-   ],
-   "url": "https://www.marketscreener.com/news/roper-technologies-seen-with-favorable-q4-setup-oppenheimer-says-ce7850ddda8ef725"
   }
  ],
  "overrides": {
@@ -5173,9 +5190,9 @@
  },
  "quotes": {
   "ACN": {
-   "p": 223.61,
+   "p": 224.675,
    "pc": 214.295,
-   "t": "2026-12-18T15:36:10Z"
+   "t": "2026-12-18T17:36:31Z"
   },
   "AIR": {
    "p": 109.04,
@@ -5197,6 +5214,11 @@
    "pc": 34.085,
    "t": "2026-12-18T15:05:57Z"
   },
+  "AMS": {
+   "p": 1.02,
+   "pc": 1.03,
+   "t": "2026-12-18T17:36:31Z"
+  },
   "ARE": {
    "p": 38.65,
    "pc": 38.49,
@@ -5213,9 +5235,9 @@
    "t": "2026-12-18T16:36:24Z"
   },
   "AZN": {
-   "p": 175.855,
-   "pc": 173.585,
-   "t": "2026-12-17T20:34:25Z"
+   "p": 174.46,
+   "pc": 175.75,
+   "t": "2026-12-18T17:36:31Z"
   },
   "BBAR": {
    "p": 9.69,
@@ -5232,11 +5254,6 @@
    "pc": 9.7,
    "t": "2026-12-18T15:36:10Z"
   },
-  "BLK": {
-   "p": 1090.865,
-   "pc": 1082.445,
-   "t": "2026-12-17T20:34:25Z"
-  },
   "BNR": {
    "p": 15.13,
    "pc": 12.24,
@@ -5250,12 +5267,12 @@
   "CAST": {
    "p": 0.7451,
    "pc": 0.7371,
-   "t": "2026-12-18T17:06:29Z"
+   "t": "2026-12-18T17:36:31Z"
   },
   "CCL": {
-   "p": 31.38,
+   "p": 31.305,
    "pc": 29.34,
-   "t": "2026-12-18T17:06:29Z"
+   "t": "2026-12-18T17:36:31Z"
   },
   "CM": {
    "p": 103.01,
@@ -5266,6 +5283,11 @@
    "p": 129.22,
    "pc": 127.08,
    "t": "2026-12-18T16:06:07Z"
+  },
+  "CPRI": {
+   "p": 14.76,
+   "pc": 14.58,
+   "t": "2026-12-18T17:36:31Z"
   },
   "CRTO": {
    "p": 26.51,
@@ -5278,9 +5300,9 @@
    "t": "2026-12-18T16:06:07Z"
   },
   "DAN": {
-   "p": 20.63,
+   "p": 20.655,
    "pc": 18.775,
-   "t": "2026-12-18T17:06:29Z"
+   "t": "2026-12-18T17:36:31Z"
   },
   "DEO": {
    "p": 98.855,
@@ -5332,15 +5354,10 @@
    "pc": 273.88,
    "t": "2026-12-18T15:36:10Z"
   },
-  "FLG": {
-   "p": 9.535,
-   "pc": 9.15,
-   "t": "2026-12-17T20:34:25Z"
-  },
-  "FLY": {
-   "p": 18.835,
-   "pc": 17.81,
-   "t": "2026-12-17T20:34:25Z"
+  "FSTA": {
+   "p": 56.58,
+   "pc": 55.97,
+   "t": "2026-12-18T17:36:31Z"
   },
   "FUL": {
    "p": 45.61,
@@ -5361,11 +5378,6 @@
    "p": 2.0,
    "pc": 2.03,
    "t": "2026-12-18T15:36:10Z"
-  },
-  "GLPI": {
-   "p": 37.175,
-   "pc": 37.265,
-   "t": "2026-12-17T20:34:25Z"
   },
   "GPOR": {
    "p": 139.335,
@@ -5388,9 +5400,9 @@
    "t": "2026-12-18T15:05:57Z"
   },
   "KLAR": {
-   "p": 15.05,
+   "p": 15.215,
    "pc": 15.08,
-   "t": "2026-12-18T17:06:29Z"
+   "t": "2026-12-18T17:36:31Z"
   },
   "KTB": {
    "p": 72.915,
@@ -5403,9 +5415,9 @@
    "t": "2026-12-18T16:06:07Z"
   },
   "LTM": {
-   "p": 50.415,
+   "p": 50.54,
    "pc": 50.72,
-   "t": "2026-12-18T17:06:29Z"
+   "t": "2026-12-18T17:36:31Z"
   },
   "MA": {
    "p": 659.72,
@@ -5463,9 +5475,9 @@
    "t": "2026-12-18T17:06:29Z"
   },
   "NDAQ": {
-   "p": 113.29,
+   "p": 113.535,
    "pc": 110.49,
-   "t": "2026-12-18T17:06:29Z"
+   "t": "2026-12-18T17:36:31Z"
   },
   "NOK": {
    "p": 8.225,
@@ -5571,6 +5583,11 @@
    "p": 151.97,
    "pc": 150.11,
    "t": "2026-12-18T15:05:57Z"
+  },
+  "YOU": {
+   "p": 54.315,
+   "pc": 52.25,
+   "t": "2026-12-18T17:36:31Z"
   }
  },
  "replies": {
@@ -6204,6 +6221,14 @@
   "alp-147634821": "2026-12-18T17:06:29Z",
   "alp-147635919": "2026-12-18T17:06:29Z",
   "alp-147635920": "2026-12-18T17:06:29Z",
+  "alp-147666611": "2026-12-18T17:36:31Z",
+  "alp-147666612": "2026-12-18T17:36:31Z",
+  "alp-147666613": "2026-12-18T17:36:31Z",
+  "alp-147666615": "2026-12-18T17:36:31Z",
+  "alp-147667719": "2026-12-18T17:36:31Z",
+  "alp-147667720": "2026-12-18T17:36:31Z",
+  "alp-147667721": "2026-12-18T17:36:31Z",
+  "alp-147667722": "2026-12-18T17:36:31Z",
   "rss-252a8a3743567e6b": "2026-12-17T17:34:05Z",
   "rss-47ee91e331dfca94": "2026-12-18T16:06:07Z",
   "rss-5cf3a9180ae466bc": "2026-12-17T17:04:07Z",
