@@ -932,7 +932,7 @@
    "t": "2026-12-18T00:14:22Z"
   }
  ],
- "ignored_mail_total": 44,
+ "ignored_mail_total": 46,
  "last_error": null,
  "last_ok_at": "2026-12-18T00:14:28Z",
  "last_report_at": "2026-12-17T18:35:21Z",
@@ -5360,7 +5360,8 @@
   "1 other email(s) ignored (not from the authorised sender; contents not stored).",
   "1 other email(s) ignored (not from the authorised sender; contents not stored).",
   "1 other email(s) ignored (not from the authorised sender; contents not stored).",
-  "1 other email(s) ignored (not from the authorised sender; contents not stored)."
+  "1 other email(s) ignored (not from the authorised sender; contents not stored).",
+  "2 other email(s) ignored (not from the authorised sender; contents not stored)."
  ],
  "rule_log": [],
  "seen_mail": [
@@ -5410,7 +5411,9 @@
   "<hwjE4DIpQxuYGJJ9eNvl3w@geopod-ismtpd-63>",
   "<J2ajY5MaSgOPFBo14CTF1w@geopod-ismtpd-36>",
   "<autogen-java-9a0804dd-f4a7-4b7f-9027-69e943362c16@google.com>",
-  "<CAM-XQ50eEuQ9UODRymTiCnF5yNBxh7uf33Jg1HgyYuS51LKgQw@mail.gmail.com>"
+  "<CAM-XQ50eEuQ9UODRymTiCnF5yNBxh7uf33Jg1HgyYuS51LKgQw@mail.gmail.com>",
+  "<calendar-d39b7329-8734-4604-ae51-512318a71e65@google.com>",
+  "<calendar-3e3693fd-0b4b-4614-bcfb-8b081f2a5862@google.com>"
  ],
  "seen_news": {
   "alp-145520959": "2026-12-16T15:11:34Z",
