@@ -1375,7 +1375,7 @@
   }
  ],
  "final_sent": "2026-12-18T21:07:07Z",
- "ignored_mail_total": 52,
+ "ignored_mail_total": 53,
  "last_error": null,
  "last_ok_at": "2026-12-19T00:08:21Z",
  "last_report_at": "2026-12-18T18:18:04Z",
@@ -5821,6 +5821,7 @@
   "1 other email(s) ignored (not from the authorised sender; contents not stored).",
   "1 other email(s) ignored (not from the authorised sender; contents not stored).",
   "1 other email(s) ignored (not from the authorised sender; contents not stored).",
+  "1 other email(s) ignored (not from the authorised sender; contents not stored).",
   "1 other email(s) ignored (not from the authorised sender; contents not stored)."
  ],
  "rule_log": [
@@ -5891,7 +5892,8 @@
   "<20261219003538.de88f493f31402f4@cio148641.info.vercel.com>",
   "<cgzv7qGSTlGBTbwlYTndig@geopod-ismtpd-80>",
   "<75eaf50e-6fe68d82-1797684092-215477380943564-1022350@outbound.intercom.mail.alpaca.markets>",
-  "<brjEYpxbTzO9lEiClWWtcw@geopod-ismtpd-24>"
+  "<brjEYpxbTzO9lEiClWWtcw@geopod-ismtpd-24>",
+  "<prUPk6aLSRyJM6phyR_TGA@geopod-ismtpd-3>"
  ],
  "seen_news": {
   "alp-145520959": "2026-12-16T15:11:34Z",
