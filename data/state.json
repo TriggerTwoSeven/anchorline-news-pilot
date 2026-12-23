@@ -921,6 +921,17 @@
     "market closed": 1
    },
    "sold": 0
+  },
+  {
+   "at": "2026-12-23T17:19:44Z",
+   "bought": 0,
+   "breaker": false,
+   "errors": [],
+   "market_open": true,
+   "scanned": 0,
+   "screened": 0,
+   "skips": {},
+   "sold": 0
   }
  ],
  "equity": [
@@ -1777,14 +1788,26 @@
    "equity": 100534.42,
    "spy": 728.62,
    "t": "2026-12-23T01:05:18Z"
+  },
+  {
+   "cash": 100534.42,
+   "equity": 100534.42,
+   "spy": 730.25,
+   "t": "2026-12-23T17:19:44Z"
+  },
+  {
+   "cash": 100534.42,
+   "equity": 100534.42,
+   "spy": 730.25,
+   "t": "2026-12-23T17:19:44Z"
   }
  ],
  "final_sent": "2026-12-18T21:07:07Z",
- "ignored_mail_total": 69,
+ "ignored_mail_total": 72,
  "last_error": null,
- "last_ok_at": "2026-12-23T01:05:21Z",
+ "last_ok_at": "2026-12-23T17:19:48Z",
  "last_report_at": "2026-12-22T19:59:14Z",
- "last_started_at": "2026-12-23T01:05:18Z",
+ "last_started_at": "2026-12-23T17:19:44Z",
  "lessons": [
   {
    "at": "2026-12-17T15:34:10Z",
@@ -1812,7 +1835,7 @@
   }
  ],
  "live": {
-  "at": "2026-12-23T01:05:18Z",
+  "at": "2026-12-23T17:19:44Z",
   "cash": 100534.42,
   "equity": 100534.42,
   "positions": []
@@ -6222,6 +6245,7 @@
  },
  "report_events": [
   "1 other email(s) ignored (not from the authorised sender; contents not stored).",
+  "3 other email(s) ignored (not from the authorised sender; contents not stored).",
   "3 other email(s) ignored (not from the authorised sender; contents not stored)."
  ],
  "rule_log": [
@@ -6309,7 +6333,10 @@
   "<WLwVL9xpT963Daou5Geskw@geopod-ismtpd-39>",
   "<CAPx=1EQ0nZV_qtB1Gi8PTOm_kAzJTa0agO_3=d9e2=Ptbdnktw@mail.gmail.com>",
   "<tPD7Hbk-QWClUlrrbYJRyQ@geopod-ismtpd-56>",
-  "<LB3vCcHA2NE_bPgTiKfbjQ@notifications.google.com>"
+  "<LB3vCcHA2NE_bPgTiKfbjQ@notifications.google.com>",
+  "<CAKhMLfshLU=D=-zuu7aLG3+tcvY9dXb1D1AwJ51XWzNGmk=b5A@mail.gmail.com>",
+  "<CAM2BF1nxTe9s+r11huy14eO0ATSFODDAdRNArk6ENG5WfPgkAw@mail.gmail.com>",
+  "<CAL6wEPQU4DfgGs2Gpy+A0fi_hx2zv19ekAMQgsyjTpho6wdsVw@mail.gmail.com>"
  ],
  "seen_news": {
   "alp-145520959": "2026-12-16T15:11:34Z",
