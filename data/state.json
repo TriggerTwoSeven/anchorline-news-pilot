@@ -1280,6 +1280,18 @@
     "market closed": 1
    },
    "sold": 0
+  },
+  {
+   "at": "2026-12-25T20:45:13Z",
+   "bought": 0,
+   "errors": [],
+   "market_open": false,
+   "scanned": 0,
+   "screened": 0,
+   "skips": {
+    "market closed": 1
+   },
+   "sold": 0
   }
  ],
  "equity": [
@@ -2514,14 +2526,26 @@
    "equity": 100534.42,
    "spy": 740.08,
    "t": "2026-12-25T20:15:15Z"
+  },
+  {
+   "cash": 100534.42,
+   "equity": 100534.42,
+   "spy": 740.08,
+   "t": "2026-12-25T20:45:13Z"
+  },
+  {
+   "cash": 100534.42,
+   "equity": 100534.42,
+   "spy": 740.08,
+   "t": "2026-12-25T20:45:13Z"
   }
  ],
  "final_sent": "2026-12-18T21:07:07Z",
  "ignored_mail_total": 77,
  "last_error": null,
- "last_ok_at": "2026-12-25T20:15:19Z",
+ "last_ok_at": "2026-12-25T20:45:16Z",
  "last_report_at": "2026-12-25T19:25:40Z",
- "last_started_at": "2026-12-25T20:15:15Z",
+ "last_started_at": "2026-12-25T20:45:13Z",
  "lessons": [
   {
    "at": "2026-12-17T15:34:10Z",
@@ -2549,7 +2573,7 @@
   }
  ],
  "live": {
-  "at": "2026-12-25T20:15:15Z",
+  "at": "2026-12-25T20:45:13Z",
   "cash": 100534.42,
   "equity": 100534.42,
   "positions": []
