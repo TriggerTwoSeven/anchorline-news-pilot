@@ -90,6 +90,13 @@
    "llm_usd": 0.0,
    "tokens_in": 0,
    "tokens_out": 0
+  },
+  "2026-12-31": {
+   "calls": 0,
+   "infra_usd": 0.0,
+   "llm_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0
   }
  },
  "cycles": [
@@ -1568,6 +1575,18 @@
    "scanned": 0,
    "screened": 0,
    "skips": {},
+   "sold": 0
+  },
+  {
+   "at": "2026-12-31T01:30:47Z",
+   "bought": 0,
+   "errors": [],
+   "market_open": false,
+   "scanned": 0,
+   "screened": 0,
+   "skips": {
+    "market closed": 1
+   },
    "sold": 0
   }
  ],
@@ -3097,14 +3116,26 @@
    "equity": 100534.42,
    "spy": 729.55,
    "t": "2026-12-30T20:35:25Z"
+  },
+  {
+   "cash": 100534.42,
+   "equity": 100534.42,
+   "spy": 729.65,
+   "t": "2026-12-31T01:30:47Z"
+  },
+  {
+   "cash": 100534.42,
+   "equity": 100534.42,
+   "spy": 729.65,
+   "t": "2026-12-31T01:30:47Z"
   }
  ],
  "final_sent": "2026-12-18T21:07:07Z",
  "ignored_mail_total": 89,
  "last_error": null,
- "last_ok_at": "2026-12-30T20:35:29Z",
+ "last_ok_at": "2026-12-31T01:30:50Z",
  "last_report_at": "2026-12-30T20:24:00Z",
- "last_started_at": "2026-12-30T20:35:25Z",
+ "last_started_at": "2026-12-31T01:30:47Z",
  "lessons": [
   {
    "at": "2026-12-17T15:34:10Z",
@@ -3132,7 +3163,7 @@
   }
  ],
  "live": {
-  "at": "2026-12-30T20:35:25Z",
+  "at": "2026-12-31T01:30:47Z",
   "cash": 100534.42,
   "equity": 100534.42,
   "positions": []
