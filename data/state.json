@@ -3352,7 +3352,7 @@
   }
  ],
  "final_sent": "2026-12-18T21:07:07Z",
- "ignored_mail_total": 91,
+ "ignored_mail_total": 92,
  "last_error": null,
  "last_ok_at": "2027-01-01T01:47:57Z",
  "last_report_at": "2026-12-31T20:39:06Z",
@@ -7792,7 +7792,9 @@
  "replies": {
   "2026-12-18": 1
  },
- "report_events": [],
+ "report_events": [
+  "1 other email(s) ignored (not from the authorised sender; contents not stored)."
+ ],
  "rule_log": [
   {
    "applied": {
@@ -7900,7 +7902,8 @@
   "<6UfVY0dpT2ulQTKMsHhckw@geopod-ismtpd-101>",
   "<COB1sRTWQ9aot7nN8jD4JQ@geopod-ismtpd-13>",
   "<BKXXUcD0RsefnHGftdOoZA@geopod-ismtpd-2>",
-  "<20261231100000.c68580471041b74d@cio139555.bolna.ai>"
+  "<20261231100000.c68580471041b74d@cio139555.bolna.ai>",
+  "<wvYTNpCESMCutZZHtmTmWA@geopod-ismtpd-84>"
  ],
  "seen_news": {
   "alp-145520959": "2026-12-16T15:11:34Z",
