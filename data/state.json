@@ -3565,14 +3565,20 @@
    "equity": 100534.42,
    "spy": 722.28,
    "t": "2027-01-01T18:41:17Z"
+  },
+  {
+   "cash": 100534.42,
+   "equity": 100534.42,
+   "spy": 722.28,
+   "t": "2027-01-01T20:58:14Z"
   }
  ],
  "final_sent": "2026-12-18T21:07:07Z",
  "ignored_mail_total": 92,
  "last_error": null,
- "last_ok_at": "2027-01-01T18:41:19Z",
- "last_report_at": "2026-12-31T20:39:06Z",
- "last_started_at": "2027-01-01T18:41:17Z",
+ "last_ok_at": "2027-01-01T20:58:17Z",
+ "last_report_at": "2027-01-01T20:58:14Z",
+ "last_started_at": "2027-01-01T20:58:14Z",
  "lessons": [
   {
    "at": "2026-12-17T15:34:10Z",
@@ -3600,7 +3606,7 @@
   }
  ],
  "live": {
-  "at": "2027-01-01T18:41:17Z",
+  "at": "2027-01-01T20:58:14Z",
   "cash": 100534.42,
   "equity": 100534.42,
   "positions": []
@@ -8008,9 +8014,7 @@
  "replies": {
   "2026-12-18": 1
  },
- "report_events": [
-  "1 other email(s) ignored (not from the authorised sender; contents not stored)."
- ],
+ "report_events": [],
  "rule_log": [
   {
    "applied": {
